@@ -4,9 +4,11 @@
 
 **2026-11-17: "Hvor handler du?" (090801b) og flueben-CSS'en (4211735) er RULLET TILBAGE** – main var rød (kontrol.py FEJLET i Chromium: sammenlign_browser.py går ned på de nye målinger fra sammenlign_side.js). Siden er tilbage på butiksvalget fra før 2026-11-16 kl. 14.
 
-HELBRED.md: GRØN (2026-11-29 06:57 UTC). BROWSER.md: GRØN (2026-11-29).
+HELBRED.md: GRØN (2026-11-29 07:37 UTC, begge domæner). BROWSER.md: GRØN (2026-11-29).
 
-**Sidst kontrolleret: 2026-11-29, kørsel 2** (GitHub Actions med Chromium, Python- og node-Playwright, udløst af push på ai/2026-11-29-ux). main df05ddd BESTÅET (0 fejl, 5 adv.), regression BESTÅET; HELBRED GRØN (06:57 UTC), BROWSER GRØN; udgivet retter.json identisk med main, sw.js v6. Ingen tilbagerulning.
+**Sidst kontrolleret: 2026-11-29, kørsel 3** (ca. 09:15 UTC, sky, planlagt). main 4de8509 BESTÅET (0 fejl, 6 adv. – sidefodens Chromium-test IKKE kørt, Python-Playwright mangler i sessionen; søgetesten kørt via node), regression BESTÅET. HELBRED GRØN (07:37 UTC, begge domæner, retter.json identisk med main, sw.js v6), BROWSER GRØN (2026-11-29; mob_1_forside.png set og i orden). Ingen nye eller ændrede grene: ai/2026-11-29-ux stadig ca10f72 (parkeret i kørsel 2), øvrige uændrede – intet nyt forsøg talt. Intet slået sammen, intet afvist, ingen tilbagerulning.
+
+Kørsel 2: 2026-11-29, kørsel 2 (GitHub Actions med Chromium, Python- og node-Playwright, udløst af push på ai/2026-11-29-ux). main df05ddd BESTÅET (0 fejl, 5 adv.), regression BESTÅET; HELBRED GRØN (06:57 UTC), BROWSER GRØN; udgivet retter.json identisk med main, sw.js v6. Ingen tilbagerulning.
 **ai/2026-11-29-ux (A) AFVIST – indholdsfejl, forsøg 3 af 3 → PARKERET, Ejeren har "Nye tilbud siden sidst".** Accept (5) er brudt: linjen er 109 px på 390 px (grænse 90) for Kvickly / SuperBrugsen, Min Købmand, alle valg med 2+ butikker og tocifrede antal (teksten brydes, og knapperne ryger på 3. linje). Testen måler kun 1 butik med 5 nye (præcis 90 px). Linjen flytter også #sim-plads 12 px mere end sin højde. Rettelsen af "Se ugens forslag" (går til forsiden) er i orden. Prøve-sammenlægning med main: kontrol BESTÅET, regression, budget, sammenlign, sammenlign_browser og nyt_browser er BESTÅET, og rød-hold 1–4 er bestået. Se ai/rapporter/2026-11-29-kontrol.md, kørsel 2.
 
 Kørsel 1: 2026-11-29, kørsel 1 (GitHub Actions med Chromium, Python-Playwright og node, udløst af push på ai/2026-11-29-backend). main c39aa2a før: FEJLET (de samme 4 fejl fra uge 49-data, ingen tilbagerulning), regression BESTÅET. HELBRED GRØN (05:16 UTC, begge domæner, retter.json identisk med main), BROWSER GRØN (2026-11-29; mob_1_forside.png set og i orden).
