@@ -1391,9 +1391,8 @@ function lukNytLinje() {
 document.addEventListener('click', e => {
   if (e.target.closest('[data-nyt-luk]')) lukNytLinje();
   else if (e.target.closest('[data-nyt-se]')) {
-    const mål = document.getElementById('sim-plads');
-    if (mål) mål.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    else { state.trin = 'plan'; render(); }
+    if (state.trin !== 'butik') { state.trin = 'butik'; render(); }  // ugens forslag bor på forsiden; aldrig 'plan' (låst uden madplan)
+    document.getElementById('sim-plads')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 });
 function render() {

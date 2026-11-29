@@ -52,6 +52,14 @@ const t = (ok, tekst) => { if (!ok) fejl.push(tekst); };
     await p.emulateMedia({ media: 'print' });
     t(await p.$eval('#nyt-siden-sidst', e => getComputedStyle(e).display) === 'none', 'linjen kommer med på udskriften');
     await p.emulateMedia({ media: 'screen' });
+    // (2c) "Se ugens forslag" fra et senere trin går til forsiden og ugeforslaget, aldrig til låst trin 6
+    for (const trin of ['retter', 'liste', 'seddel']) {
+      await p.evaluate(x => { state.trin = x; render(); }, trin);
+      if (await skjult(p)) continue;
+      await p.$eval('[data-nyt-se]', e => e.click()); await p.waitForTimeout(300);
+      t(await p.evaluate(() => state.trin) === 'butik', 'Se ugens forslag fra ' + trin + ' gik ikke til forsiden');
+      t(await p.evaluate(() => !!document.getElementById('sim-plads')), 'ugeforslaget (#sim-plads) mangler efter Se ugens forslag fra ' + trin);
+    }
     // (3) mindre end 3 nye: ingen linje
     await p.evaluate(() => { const g = JSON.parse(localStorage.getItem('mj-set')); const k = state.butikker[0]; g.n[k] = data.butikker[k].retter.map(r => r.navn).slice(2); localStorage.setItem('mj-set', JSON.stringify(g)); render(); });
     t(await skjult(p), 'linjen vises ved kun 2 nye retter');
