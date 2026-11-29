@@ -4,9 +4,12 @@
 
 **2026-11-17: "Hvor handler du?" (090801b) og flueben-CSS'en (4211735) er RULLET TILBAGE** – main var rød (kontrol.py FEJLET i Chromium: sammenlign_browser.py går ned på de nye målinger fra sammenlign_side.js). Siden er tilbage på butiksvalget fra før 2026-11-16 kl. 14.
 
-HELBRED.md: GRØN (2026-11-29 05:16 UTC). BROWSER.md: GRØN (2026-11-29).
+HELBRED.md: GRØN (2026-11-29 06:57 UTC). BROWSER.md: GRØN (2026-11-29).
 
-**Sidst kontrolleret: 2026-11-29, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node, udløst af push på ai/2026-11-29-backend). main c39aa2a før: FEJLET (de samme 4 fejl fra uge 49-data, ingen tilbagerulning), regression BESTÅET. HELBRED GRØN (05:16 UTC, begge domæner, retter.json identisk med main), BROWSER GRØN (2026-11-29; mob_1_forside.png set og i orden).
+**Sidst kontrolleret: 2026-11-29, kørsel 2** (GitHub Actions med Chromium, Python- og node-Playwright, udløst af push på ai/2026-11-29-ux). main df05ddd BESTÅET (0 fejl, 5 adv.), regression BESTÅET; HELBRED GRØN (06:57 UTC), BROWSER GRØN; udgivet retter.json identisk med main, sw.js v6. Ingen tilbagerulning.
+**ai/2026-11-29-ux (A) AFVIST – indholdsfejl, forsøg 3 af 3 → PARKERET, Ejeren har "Nye tilbud siden sidst".** Accept (5) er brudt: linjen er 109 px på 390 px (grænse 90) for Kvickly / SuperBrugsen, Min Købmand, alle valg med 2+ butikker og tocifrede antal (teksten brydes, og knapperne ryger på 3. linje). Testen måler kun 1 butik med 5 nye (præcis 90 px). Linjen flytter også #sim-plads 12 px mere end sin højde. Rettelsen af "Se ugens forslag" (går til forsiden) er i orden. Prøve-sammenlægning med main: kontrol BESTÅET, regression, budget, sammenlign, sammenlign_browser og nyt_browser er BESTÅET, og rød-hold 1–4 er bestået. Se ai/rapporter/2026-11-29-kontrol.md, kørsel 2.
+
+Kørsel 1: 2026-11-29, kørsel 1 (GitHub Actions med Chromium, Python-Playwright og node, udløst af push på ai/2026-11-29-backend). main c39aa2a før: FEJLET (de samme 4 fejl fra uge 49-data, ingen tilbagerulning), regression BESTÅET. HELBRED GRØN (05:16 UTC, begge domæner, retter.json identisk med main), BROWSER GRØN (2026-11-29; mob_1_forside.png set og i orden).
 **ai/2026-11-29-backend (H, forsøg 3) SLÅET SAMMEN** (merge 4670326, dagens 1. H). Kontrol på grenen og på main efter: BESTÅET (0 fejl, 5 adv., alle Chromium-tests kørt). Regression, budget, sammenlign, sammenlign_browser og den nye pool_pris er BESTÅET. Genbygningen er identisk. Før/efter er genskabt: ugepris, ugeforslag og indkøbslister er uændrede i 9 butikker, og kun bilka 82→80 og spar 92→88 retter ændres. Rød-hold 5/5: gammel regel → fanges, gamle spar-retter → fanges, 36 butikspar → ingen over 450 kr, forældede id'er → ingen fejl, kunstig ret → fanges. Revert er prøvet. Accept (1)–(6) og [TEST]-kravets (1)–(4) er opfyldt. Bemærkning: hovedkommentaren i pool_pris.js er forkert (kopieret fra regression.js) – lille [TEST]-opfølgning. Til brugerprøve: nej. Se ai/rapporter/2026-11-29-kontrol.md.
 
 Kørsel 3: 2026-11-28, kørsel 3 (sky, planlagt). main 0a9c8d3 FEJLET (de samme 4 fejl fra uge 49-data: bilka og spar over 450 kr – ikke en sammenlægning, ingen tilbagerulning; 6 adv., sidefodens Chromium-test IKKE kørt, Playwright mangler i sessionen), regression BESTÅET. HELBRED GRØN (07:57 UTC, begge domæner, retter.json identisk med main), BROWSER GRØN (2026-11-28; mob_1_forside.png set og i orden). Ingen nye eller ændrede grene: ai/2026-11-28-ux stadig e78c43c, ai/2026-11-28-dyre-retter stadig e69a2de (begge afvist i dag), øvrige uændrede – intet nyt forsøg talt. Intet slået sammen, intet afvist, ingen tilbagerulning.
@@ -58,7 +61,7 @@ Bemærk: søgetesten (soeg_browser.js) kræver node-Playwright; uden den giver k
 
 ## Afvist – udvikleren retter
 - ai/2026-11-28-dyre-retter (e69a2de, forsøg 2, klasse H) – AFLØST: forsøg 3 (ai/2026-11-29-backend) slået sammen 2026-11-29 (merge 4670326).
-- ai/2026-11-28-ux (e78c43c, forsøg 2 på "Nye tilbud siden sidst", klasse A): AFVIST 2026-11-28 kørsel 2 – indholdsfejl, ét forsøg tilbage.
+- ai/2026-11-28-ux (e78c43c, forsøg 2 på "Nye tilbud siden sidst", klasse A) – AFLØST af ai/2026-11-29-ux (forsøg 3, afvist og parkeret 2026-11-29). Oprindeligt: AFVIST 2026-11-28 kørsel 2 – indholdsfejl, ét forsøg tilbage.
   - Reserven i "Se ugens forslag" (`else { state.trin = 'plan'; render(); }`) sender brugeren fra trin 2–5 til et låst trin 6 med tom side eller login-væg.
   - Ret: gå til forsiden (`trin 'butik'`) og scroll til `#sim-plads`. Test knappen fra et andet trin i nyt_browser.js.
   - Procedural (tæller ikke): kontrol.py skal være BESTÅET.
@@ -78,6 +81,7 @@ Bemærk: søgetesten (soeg_browser.js) kræver node-Playwright; uden den giver k
 - ai/2026-11-16-datafejl (4f2dd38, forsøg 1, klasse H; uændret også 2026-11-17 – intet nyt forsøg): før/efter-tal mangler ugepris og indkøbslinjer for de 9 butikker (H-punkt 2); dagens H-plads var brugt (H-punkt 5); accept (1) kun delvist (16 ty-advarsler tilbage). Bygget korrekt (kun tidsstempel ændres ved genbygning).
 
 ## Parkeret – Ejeren har dem (to forsøg brugt)
+- ai/2026-11-29-ux (ca10f72, forsøg 3 af 3 på "Nye tilbud siden sidst", klasse A): PARKERET 2026-11-29. Accept (5) er brudt: linjen er 109 px på 390 px (grænse 90), når teksten er længere end "5 nye retter hos Netto …" (Kvickly / SuperBrugsen, Min Købmand, 2+ butikker, tocifret antal), og den flytter #sim-plads sin højde + 12 px. Alt andet er bestået: knappen "Se ugens forslag", print, blokeret lager, første besøg, luk. Afløser ai/2026-11-28-ux og ai/2026-11-27-nye-tilbud.
 - ai/2026-11-15-fravalg-budget (7ad8866, klasse H): fravalg lader stadig igennem: mayonnaise/remoulade under "Æg" (6 butikker), pesto under "Mælkeprodukter", "hakket kød 8-12%" (svin+kalv) under "Okse og kalv". Budgetdelen er i orden (8/9 under 600 kr) – foreslås bygget som egen gren.
 - ai/2026-11-16-mobil-tryk-flader (cccb0f6, klasse A): forsiden 36 → 1 element under 40 px, men "Om Måltidsjagten" i sidefoden er 95 × 14 px, og accept (4) (madplan-hero.png 405 KB) er ikke gjort. Forslag: flyt (4) til eget H-krav. Erstatter ai/2026-11-15-mobil-tryk-flader.
 
