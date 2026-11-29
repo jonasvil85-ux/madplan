@@ -176,6 +176,14 @@ if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests',
     if p.returncode: fejl.append('Test af budget fejlede:' + chr(10) + chr(10).join((p.stdout + p.stderr).strip().splitlines()[:12]))
     else: ok.append('budget bestået')
 
+# ---------- 7c. Pris-loft i "Vælg selv": ingen ret, som pool() viser (også biblioteksopskrifter), over 450 kr (node, LIVE data; se scripts/tests/pool_pris.js) ----------
+if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'pool_pris.js')):
+    p = subprocess.run([shutil.which('node'), os.path.join(ROD, 'scripts', 'tests', 'pool_pris.js'), ROD], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300)
+    if p.returncode: fejl.append('Pris-loftet i "Vælg selv" (pool_pris.js) fejlede:' + chr(10) + chr(10).join((p.stdout + p.stderr).strip().splitlines()[:12]))
+    else: ok.append('"Vælg selv" har ingen ret over 450 kr (også biblioteksretter) bestået')
+elif os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'pool_pris.js')):
+    advarsler.append('node findes ikke her – pris-loftet i "Vælg selv" er IKKE kørt')
+
 # ---------- 8. Regressionstest af pris, indkøbsliste og ugeforslag (node, gemt datakopi, se scripts/tests/regression.py) ----------
 if shutil.which('node'):
     p = subprocess.run([sys.executable, '-I', os.path.join(ROD, 'scripts', 'tests', 'regression.py')], capture_output=True, text=True, encoding='utf-8', errors='replace')
