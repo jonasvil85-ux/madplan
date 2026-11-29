@@ -1,4119 +1,4350 @@
 {
- "avis": "N5G6t9tv",
- "top": [
-  {
-   "id": "R39",
-   "hvorfor": "Hel and 125 kr"
-  },
-  {
-   "id": "R137",
-   "hvorfor": "Svinemørbrad 20 kr pr. ½ kg"
-  },
-  {
-   "id": "R16",
-   "hvorfor": "Kyllingelår 10 kr"
-  }
- ],
- "retter": [
-  {
-   "navn": "Ovnbagte kyllingelår med rodfrugter og appelsin",
-   "beskrivelse": "Sprøde kyllingelår bagt på et leje af rodfrugter og saftig appelsin.",
-   "niveau": "student",
-   "kategori": "kylling",
-   "tid_minutter": 55,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "kyllingelår",
-     1200,
-     "g",
-     0,
-     [
-      "R16"
-     ]
-    ],
-    [
-     "rodfrugtmix",
-     700,
-     "g",
-     0,
-     [
-      "R77"
-     ]
-    ],
-    [
-     "appelsin",
-     2,
-     "stk",
-     0,
-     [
-      "R133"
-     ]
-    ],
-    [
-     "løg",
-     2,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "timian",
-     1,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "olie",
-     2,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Tænd ovnen på 200 grader. Skær løg i både og appelsin i skiver.",
-    "Vend rodfrugter og løg med olie, salt, peber og timian i et stort fad, og læg appelsinskiverne imellem.",
-    "Gnid kyllingelårene med salt og peber, og læg dem ovenpå.",
-    "Bag i 45 minutter, til huden er sprød og kødet er helt gennemstegt (75 grader), og server direkte fra fadet."
-   ],
-   "koekken": "dansk"
-  },
-  {
-   "navn": "Kyllingelår i tomat med kikærter og løg",
-   "beskrivelse": "Mørke kyllingelår simret i tomatsovs med kikærter og røget paprika.",
-   "niveau": "student",
-   "kategori": "kylling",
-   "tid_minutter": 50,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "kyllingelår",
-     1000,
-     "g",
-     0,
-     [
-      "R16"
-     ]
-    ],
-    [
-     "hakkede tomater",
-     400,
-     "g",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "kikærter",
-     400,
-     "g",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "løg",
-     2,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "hvidløg",
-     3,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "røget paprika",
-     2,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "ris",
-     250,
-     "g",
-     1,
-     []
-    ],
-    [
-     "olie",
-     2,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Brun kyllingelårene i olie i en bred gryde, og tag dem op.",
-    "Svits hakket løg og hvidløg med paprika i samme gryde i 3 minutter.",
-    "Tilsæt tomater og skyllede kikærter, læg kyllingen tilbage, og lad det simre under låg i 30 minutter.",
-    "Kog imens ris, og server kyllingen med ris og saucen."
-   ],
-   "koekken": "middelhav"
-  },
-  {
-   "navn": "Kyllingekebab i pita med hummus, agurk og tomat",
-   "beskrivelse": "Hurtig kebab-aften med hummus, friske grøntsager og varme pitabrød.",
-   "niveau": "student",
-   "kategori": "kylling",
-   "tid_minutter": 25,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "kyllingekebab",
-     600,
-     "g",
-     0,
-     [
-      "R52"
-     ]
-    ],
-    [
-     "pitabrød",
-     8,
-     "stk",
-     0,
-     [
-      "R18"
-     ]
-    ],
-    [
-     "hummus",
-     150,
-     "g",
-     0,
-     [
-      "R51"
-     ]
-    ],
-    [
-     "agurk",
-     1,
-     "stk",
-     0,
-     [
-      "R71"
-     ]
-    ],
-    [
-     "cherrytomater",
-     250,
-     "g",
-     0,
-     [
-      "R72"
-     ]
-    ],
-    [
-     "rødløg",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "yoghurt naturel",
-     200,
-     "g",
-     0,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Steg kebabkødet på en varm pande i 8-10 minutter, til det er varmt og gyldent.",
-    "Skær agurk, tomater og rødløg, og rør yoghurt med salt og peber.",
-    "Varm pitabrødene i ovn ved 180 grader i 3 minutter.",
-    "Fyld pitaerne med hummus, kebab, grønt og yoghurtdressing."
-   ],
-   "koekken": "middelhav"
-  },
-  {
-   "navn": "Wok med kyllingestrimler, hoisin og wokblanding",
-   "beskrivelse": "Sød-salt wok med kylling, wokgrøntsager og hoisinsauce.",
-   "niveau": "student",
-   "kategori": "kylling",
-   "tid_minutter": 25,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "kyllingestrimler",
-     600,
-     "g",
-     0,
-     [
-      "R52"
-     ]
-    ],
-    [
-     "wokblanding",
-     700,
-     "g",
-     0,
-     [
-      "R77"
-     ]
-    ],
-    [
-     "hoisinsauce",
-     80,
-     "g",
-     0,
-     [
-      "R74"
-     ]
-    ],
-    [
-     "ris",
-     300,
-     "g",
-     1,
-     []
-    ],
-    [
-     "sojasauce",
-     3,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "olie",
-     2,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "ingefær",
-     1,
-     "spsk",
-     0,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Kog ris efter anvisningen.",
-    "Steg kyllingestrimlerne i olie på en varm pande til de er gennemstegte, og tag dem op.",
-    "Wok grøntsager og ingefær i 5 minutter, til de er møre, men sprøde.",
-    "Tilsæt kylling, hoisin og sojasauce, varm igennem, og server med ris."
-   ],
-   "koekken": "asiatisk"
-  },
-  {
-   "navn": "Hoisinglaserede kyllingelår med ris og grønt",
-   "beskrivelse": "Klistrede, glaserede kyllingelår med grøntsagsblanding og ris.",
-   "niveau": "student",
-   "kategori": "kylling",
-   "tid_minutter": 50,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "kyllingelår",
-     1000,
-     "g",
-     0,
-     [
-      "R16"
-     ]
-    ],
-    [
-     "hoisinsauce",
-     80,
-     "g",
-     0,
-     [
-      "R74"
-     ]
-    ],
-    [
-     "grøntsagsblanding",
-     500,
-     "g",
-     0,
-     [
-      "R17"
-     ]
-    ],
-    [
-     "ris",
-     300,
-     "g",
-     1,
-     []
-    ],
-    [
-     "sojasauce",
-     2,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Rør hoisin, sojasauce og knust hvidløg sammen, og vend kyllingelårene i marinaden.",
-    "Bag ved 200 grader i 40 minutter, og pensl undervejs med marinade.",
-    "Kog ris, og damp eller steg grøntsagsblandingen 6-8 minutter.",
-    "Server kyllingen med ris, grønt og pandesaften."
-   ],
-   "koekken": "asiatisk"
-  },
-  {
-   "navn": "Tacos med hakket oksekød, tomat, agurk og majs",
-   "beskrivelse": "Fredagstacos med krydret oksekød og masser af friske farver.",
-   "niveau": "familie",
-   "kategori": "okse",
-   "tid_minutter": 30,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "hakket oksekød",
-     400,
-     "g",
-     0,
-     [
-      "R134"
-     ]
-    ],
-    [
-     "taco shells eller tortillas",
-     12,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "cherrytomater",
-     250,
-     "g",
-     0,
-     [
-      "R72"
-     ]
-    ],
-    [
-     "agurk",
-     1,
-     "stk",
-     0,
-     [
-      "R71"
-     ]
-    ],
-    [
-     "majs",
-     200,
-     "g",
-     0,
-     [
-      "R61"
-     ]
-    ],
-    [
-     "iceberg",
-     0.5,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "creme fraiche",
-     150,
-     "g",
-     0,
-     []
-    ],
-    [
-     "revet ost",
-     100,
-     "g",
-     0,
-     []
-    ],
-    [
-     "tacokrydderi",
-     2,
-     "spsk",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Brun oksekødet på en varm pande, tilsæt tacokrydderi og 1 dl vand, og lad det simre 5 minutter.",
-    "Skær tomater, agurk og iceberg, og dryp majsene af.",
-    "Varm shells eller tortillas efter anvisningen.",
-    "Sæt alt på bordet, og lad alle bygge deres egne tacos med ost og creme fraiche."
-   ],
-   "koekken": "amerikansk"
-  },
-  {
-   "navn": "Chili con carne med kidneybønner, majs og ris",
-   "beskrivelse": "Mættende chili på hakket oksekød og bønner med en rolig varme.",
-   "niveau": "student",
-   "kategori": "okse",
-   "tid_minutter": 45,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "hakket oksekød",
-     400,
-     "g",
-     0,
-     [
-      "R134"
-     ]
-    ],
-    [
-     "hakkede tomater",
-     400,
-     "g",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "kidneybønner",
-     400,
-     "g",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "majs",
-     200,
-     "g",
-     0,
-     [
-      "R61"
-     ]
-    ],
-    [
-     "løg",
-     2,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "chilipulver",
-     2,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "spidskommen",
-     1,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "ris",
-     300,
-     "g",
-     1,
-     []
-    ],
-    [
-     "olie",
-     2,
-     "spsk",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Svits løg og hvidløg i olie, tilsæt oksekød og chilipulver og spidskommen, og brun det.",
-    "Tilsæt tomater og skyllede bønner, og lad det simre 25 minutter.",
-    "Rør majs i de sidste 5 minutter, og smag til med salt.",
-    "Kog ris, og server chilien med ris og evt. en klat creme fraiche."
-   ],
-   "koekken": "amerikansk"
-  },
-  {
-   "navn": "Spaghetti bolognese med hakket oksekød og tomater",
-   "beskrivelse": "Langtidskogt kødsovs med løg og gulerod over spaghetti.",
-   "niveau": "student",
-   "kategori": "okse",
-   "tid_minutter": 50,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "hakket oksekød",
-     400,
-     "g",
-     0,
-     [
-      "R134"
-     ]
-    ],
-    [
-     "hakkede tomater",
-     800,
-     "g",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "pasta",
-     400,
-     "g",
-     0,
-     []
-    ],
-    [
-     "løg",
-     2,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "gulerødder",
-     2,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "tomatpure",
-     2,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "oregano",
-     1,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "olie",
-     2,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Svits hakket løg, gulerod og hvidløg i olie, og brun så kødet.",
-    "Tilsæt tomatpure, tomater og oregano, og lad saucen simre 30 minutter.",
-    "Kog spaghetti efter anvisningen.",
-    "Smag saucen til, og server med pastaen."
-   ],
-   "koekken": "italiensk"
-  },
-  {
-   "navn": "Medisterpølse med porre i fløde og kartofler",
-   "beskrivelse": "Stegt medister med blød porresovs og kogte kartofler.",
-   "niveau": "familie",
-   "kategori": "svin",
-   "tid_minutter": 40,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "medister",
-     500,
-     "g",
-     0,
-     [
-      "R35"
-     ]
-    ],
-    [
-     "porre",
-     3,
-     "stk",
-     0,
-     [
-      "R75"
-     ]
-    ],
-    [
-     "kartofler",
-     800,
-     "g",
-     0,
-     []
-    ],
-    [
-     "piskefløde",
-     2,
-     "dl",
-     0,
-     []
-    ],
-    [
-     "smør",
-     20,
-     "g",
-     1,
-     []
-    ],
-    [
-     "sennep",
-     1,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Kog kartoflerne møre i letsaltet vand.",
-    "Steg medisteren ved middel varme i 15-18 minutter, til den er gennemstegt.",
-    "Svits porreringe i smør 5 minutter, tilsæt fløde og sennep, og lad det koge ind til en tyk sovs.",
-    "Server medisteren med porresovs og kartofler."
-   ],
-   "koekken": "dansk"
-  },
-  {
-   "navn": "Stegte frikadeller med rosenkål og kartofler",
-   "beskrivelse": "Saftige hakkebøffer af hakket svin med stegt rosenkål og kartofler.",
-   "niveau": "familie",
-   "kategori": "svin",
-   "tid_minutter": 45,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "hakket svinekød",
-     500,
-     "g",
-     0,
-     [
-      "R35"
-     ]
-    ],
-    [
-     "rosenkål",
-     400,
-     "g",
-     0,
-     [
-      "R76"
-     ]
-    ],
-    [
-     "kartofler",
-     800,
-     "g",
-     0,
-     []
-    ],
-    [
-     "løg",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "æg",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "mel",
-     3,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "mælk",
-     1,
-     "dl",
-     1,
-     []
-    ],
-    [
-     "smør",
-     30,
-     "g",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Ælt farsen med revet løg, æg, mel, mælk, salt og peber, og lad den hvile 10 minutter.",
-    "Steg frikadellerne i smør 4-5 minutter på hver side.",
-    "Kog kartofler, og steg halverede rosenkål i smør i 8 minutter til de er gyldne.",
-    "Server frikadellerne med rosenkål og kartofler."
-   ],
-   "koekken": "dansk"
-  },
-  {
-   "navn": "Flæskesteg med stegt rosenkål og kartofler",
-   "beskrivelse": "Sprød svær, saftigt kød og brun sovs – julefavoritten på hverdagstid.",
-   "niveau": "weekend",
-   "kategori": "svin",
-   "tid_minutter": 120,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "ovnklar flæskesteg",
-     1000,
-     "g",
-     0,
-     [
-      "R79"
-     ]
-    ],
-    [
-     "rosenkål",
-     400,
-     "g",
-     0,
-     [
-      "R76"
-     ]
-    ],
-    [
-     "kartofler",
-     1000,
-     "g",
-     0,
-     []
-    ],
-    [
-     "salt",
-     2,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "laurbærblade",
-     2,
-     "stk",
-     1,
-     []
-    ],
-    [
-     "sovsebinder",
-     2,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "smør",
-     30,
-     "g",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Tænd ovnen på 200 grader. Gnid sværen med salt, og læg laurbær i bunden af fadet med lidt vand.",
-    "Steg 1,5-2 time, til kernetemperaturen er 70 grader, og sværen er sprød.",
-    "Kog kartofler, og steg rosenkål i smør til de er møre.",
-    "Lav sovs af fedtet og lidt vand, jævn med sovsebinder, og server."
-   ],
-   "koekken": "dansk"
-  },
-  {
-   "navn": "Svinemørbrad med appelsin og ovnbagt rodfrugtmix",
-   "beskrivelse": "Mørt mørbrad med frisk appelsinglasur og bagte rodfrugter.",
-   "niveau": "familie",
-   "kategori": "svin",
-   "tid_minutter": 45,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "svinemørbrad",
-     700,
-     "g",
-     0,
-     [
-      "R137"
-     ]
-    ],
-    [
-     "appelsin",
-     2,
-     "stk",
-     0,
-     [
-      "R133"
-     ]
-    ],
-    [
-     "rodfrugtmix",
-     700,
-     "g",
-     0,
-     [
-      "R77"
-     ]
-    ],
-    [
-     "honning",
-     2,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "sennep",
-     1,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "olie",
-     2,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Bag rodfrugterne med olie og salt ved 200 grader i 35 minutter.",
-    "Brun mørbraden i olie, og pensl den med blandingen af appelsinsaft, honning og sennep.",
-    "Steg i ovnen 15-18 minutter, til kernen er 68 grader, og lad den hvile 5 minutter.",
-    "Skær i skiver, og server med rodfrugterne og saften."
-   ],
-   "koekken": "dansk"
-  },
-  {
-   "navn": "Wok med svinemørbrad, hoisin og wokgrøntsager",
-   "beskrivelse": "Hurtig wok med mørbradstrimler og sød hoisinsauce.",
-   "niveau": "student",
-   "kategori": "svin",
-   "tid_minutter": 30,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "svinemørbrad",
-     500,
-     "g",
-     0,
-     [
-      "R137"
-     ]
-    ],
-    [
-     "wokblanding",
-     700,
-     "g",
-     0,
-     [
-      "R77"
-     ]
-    ],
-    [
-     "hoisinsauce",
-     80,
-     "g",
-     0,
-     [
-      "R74"
-     ]
-    ],
-    [
-     "ris",
-     300,
-     "g",
-     1,
-     []
-    ],
-    [
-     "sojasauce",
-     2,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "olie",
-     2,
-     "spsk",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Skær mørbraden i tynde strimler, og kog ris.",
-    "Steg kødet i olie ved høj varme, og tag det op.",
-    "Wok grøntsagerne i 5 minutter, tilsæt kød, hoisin og sojasauce.",
-    "Server straks med ris."
-   ],
-   "koekken": "asiatisk"
-  },
-  {
-   "navn": "Langtidsbraiserede grisekæber i tomat med pasta",
-   "beskrivelse": "Mørt, trævlet kød fra grisekæber i en dyb tomatsovs.",
-   "niveau": "weekend",
-   "kategori": "svin",
-   "tid_minutter": 150,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "grisekæber",
-     800,
-     "g",
-     0,
-     [
-      "R31"
-     ]
-    ],
-    [
-     "hakkede tomater",
-     400,
-     "g",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "løg",
-     2,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "gulerødder",
-     2,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "hvidløg",
-     3,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "bouillon",
-     3,
-     "dl",
-     1,
-     []
-    ],
-    [
-     "pasta",
-     400,
-     "g",
-     0,
-     []
-    ],
-    [
-     "olie",
-     2,
-     "spsk",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Brun kæberne i olie i en stor gryde, og tag dem op.",
-    "Svits løg, gulerod og hvidløg, tilsæt tomater og bouillon, og læg kødet tilbage.",
-    "Lad det simre under låg i 2 timer, til kødet kan trækkes fra hinanden.",
-    "Træk kødet i stykker, vend det i saucen, og server med kogt pasta."
-   ],
-   "koekken": "italiensk"
-  },
-  {
-   "navn": "Kalveschnitzler med citron, bønner og ovnkartofler",
-   "beskrivelse": "Møre kalveschnitzler stegt i smør med citron og grønt.",
-   "niveau": "weekend",
-   "kategori": "okse",
-   "tid_minutter": 40,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "kalveschnitzler",
-     600,
-     "g",
-     0,
-     [
-      "R31"
-     ]
-    ],
-    [
-     "hvedemel",
-     3,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "æg",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "rasp",
-     100,
-     "g",
-     1,
-     []
-    ],
-    [
-     "kartofler",
-     800,
-     "g",
-     0,
-     []
-    ],
-    [
-     "citron",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "grønne bønner",
-     400,
-     "g",
-     0,
-     []
-    ],
-    [
-     "smør",
-     40,
-     "g",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Bag kartoffelbåde med olie ved 200 grader i 35 minutter.",
-    "Vend schnitzlerne i mel, pisket æg og rasp, og steg dem gyldne i smør 2-3 minutter på hver side.",
-    "Kog bønnerne 5 minutter, og vend dem i smør.",
-    "Server med citronbåde, bønner og kartofler."
-   ],
-   "koekken": "italiensk"
-  },
-  {
-   "navn": "Langtidsstegt kalvespidsbryst med rodfrugter",
-   "beskrivelse": "Weekendsteg, der får lov at stege længe til den er helt mør.",
-   "niveau": "weekend",
-   "kategori": "okse",
-   "tid_minutter": 180,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "kalvespidsbryst",
-     1000,
-     "g",
-     0,
-     [
-      "R32"
-     ]
-    ],
-    [
-     "rodfrugtmix",
-     700,
-     "g",
-     0,
-     [
-      "R77"
-     ]
-    ],
-    [
-     "løg",
-     2,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "bouillon",
-     4,
-     "dl",
-     1,
-     []
-    ],
-    [
-     "timian",
-     2,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Tænd ovnen på 160 grader. Brun kødet i en gryde, og læg det i et fad med løg og bouillon.",
-    "Dæk med folie, og steg i 2,5 time.",
-    "Tilsæt rodfrugter, og steg uden folie 40 minutter mere.",
-    "Skær kødet i skiver, og server med rodfrugter og reduceret sky."
-   ],
-   "koekken": "dansk"
-  },
-  {
-   "navn": "Hel and med appelsin og rodfrugter",
-   "beskrivelse": "Klassisk ovnstegt and med appelsin, sprød skind og bagte rodfrugter.",
-   "niveau": "weekend",
-   "kategori": "and",
-   "tid_minutter": 180,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "hel and",
-     3200,
-     "g",
-     0,
-     [
-      "R39"
-     ]
-    ],
-    [
-     "appelsin",
-     2,
-     "stk",
-     0,
-     [
-      "R133"
-     ]
-    ],
-    [
-     "rodfrugtmix",
-     800,
-     "g",
-     0,
-     [
-      "R77"
-     ]
-    ],
-    [
-     "salt",
-     2,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "timian",
-     1,
-     "tsk",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Tø anden helt op. Tænd ovnen på 180 grader, og gnid anden med salt og timian. Fyld den med appelsinbåde.",
-    "Steg anden på rist i ca. 2,5 time, til indre temperatur 85 grader i låret.",
-    "Bag rodfrugter i fedtet fra anden de sidste 40 minutter.",
-    "Skær anden op, og server med rodfrugter og sovs af stegesaften."
-   ],
-   "koekken": "dansk"
-  },
-  {
-   "navn": "Laksefilet med porre og citronsovs og kartofler",
-   "beskrivelse": "Saftig laks med blød porre og frisk citronsovs.",
-   "niveau": "familie",
-   "kategori": "fisk",
-   "tid_minutter": 35,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "laksefilet",
-     450,
-     "g",
-     0,
-     [
-      "R53"
-     ]
-    ],
-    [
-     "porre",
-     2,
-     "stk",
-     0,
-     [
-      "R75"
-     ]
-    ],
-    [
-     "kartofler",
-     800,
-     "g",
-     0,
-     []
-    ],
-    [
-     "piskefløde",
-     1.5,
-     "dl",
-     0,
-     []
-    ],
-    [
-     "citron",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "smør",
-     20,
-     "g",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Kog kartoflerne møre.",
-    "Svits porre i smør, tilsæt fløde og citronsaft, og lad det koge ind.",
-    "Steg laksen 3-4 minutter på hver side, til den er netop gennemstegt.",
-    "Server laksen på porresovsen med kartoflerne."
-   ],
-   "koekken": "dansk"
-  },
-  {
-   "navn": "Pasta med røget laks, porre og citron",
-   "beskrivelse": "Cremet pasta med røget laks, porre og frisk citron.",
-   "niveau": "student",
-   "kategori": "fisk",
-   "tid_minutter": 25,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "røget laks",
-     230,
-     "g",
-     0,
-     [
-      "R47"
-     ]
-    ],
-    [
-     "porre",
-     2,
-     "stk",
-     0,
-     [
-      "R75"
-     ]
-    ],
-    [
-     "pasta",
-     400,
-     "g",
-     0,
-     []
-    ],
-    [
-     "piskefløde",
-     2,
-     "dl",
-     0,
-     []
-    ],
-    [
-     "citron",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "dild",
-     1,
-     "bundt",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Kog pastaen efter anvisningen.",
-    "Svits porre i olie 4 minutter, tilsæt fløde og citronskal, og lad det småkoge.",
-    "Vend pasta og laks i, og smag til med citronsaft og peber.",
-    "Drys med dild, og server."
-   ],
-   "koekken": "italiensk"
-  },
-  {
-   "navn": "Stegt rødspætte med remoulade og kartofler",
-   "beskrivelse": "Dansk klassiker med sprød fisk, remoulade og citron.",
-   "niveau": "student",
-   "kategori": "fisk",
-   "tid_minutter": 30,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "rødspætteefileter",
-     600,
-     "g",
-     0,
-     [
-      "R48"
-     ]
-    ],
-    [
-     "remoulade",
-     150,
-     "g",
-     0,
-     [
-      "R41"
-     ]
-    ],
-    [
-     "kartofler",
-     800,
-     "g",
-     0,
-     []
-    ],
-    [
-     "hvedemel",
-     4,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "æg",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "rasp",
-     100,
-     "g",
-     1,
-     []
-    ],
-    [
-     "citron",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "smør",
-     40,
-     "g",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Kog kartoflerne, og tø fisken op.",
-    "Vend fileterne i mel, æg og rasp, og steg dem gyldne i smør 2-3 minutter på hver side.",
-    "Server med remoulade, citronbåde og kartofler."
-   ],
-   "koekken": "dansk"
-  },
-  {
-   "navn": "Ovnbagt mørksejfilet med tomat og oliven",
-   "beskrivelse": "Mørsej bagt med cherrytomater, oliven og citron.",
-   "niveau": "familie",
-   "kategori": "fisk",
-   "tid_minutter": 30,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "mørksejfilet",
-     450,
-     "g",
-     0,
-     [
-      "R53"
-     ]
-    ],
-    [
-     "cherrytomater",
-     250,
-     "g",
-     0,
-     [
-      "R72"
-     ]
-    ],
-    [
-     "oliven",
-     100,
-     "g",
-     0,
-     [
-      "R60"
-     ]
-    ],
-    [
-     "citron",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "ris",
-     250,
-     "g",
-     1,
-     []
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "olivenolie",
-     3,
-     "spsk",
-     0,
-     [
-      "R57"
-     ]
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Tænd ovnen på 200 grader. Læg fisk, halverede tomater, oliven og hvidløg i et fad.",
-    "Dryp med olivenolie og citronsaft, og salt og peber.",
-    "Bag 15-18 minutter, til fisken er hvid og mør.",
-    "Server med kogt ris."
-   ],
-   "koekken": "middelhav"
-  },
-  {
-   "navn": "Tunpasta med cherrytomater og oliven",
-   "beskrivelse": "Hurtig pasta med tun, friske tomater og salte oliven.",
-   "niveau": "student",
-   "kategori": "fisk",
-   "tid_minutter": 20,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "tun",
-     390,
-     "g",
-     0,
-     [
-      "R49"
-     ]
-    ],
-    [
-     "cherrytomater",
-     250,
-     "g",
-     0,
-     [
-      "R72"
-     ]
-    ],
-    [
-     "oliven",
-     100,
-     "g",
-     0,
-     [
-      "R60"
-     ]
-    ],
-    [
-     "pasta",
-     400,
-     "g",
-     0,
-     []
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "olivenolie",
-     3,
-     "spsk",
-     0,
-     [
-      "R57"
-     ]
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Kog pasta efter anvisningen.",
-    "Svits hvidløg i olivenolie, tilsæt halverede tomater og oliven, og varm i 3 minutter.",
-    "Vend drænet tun og pasta i, og smag til."
-   ],
-   "koekken": "italiensk"
-  },
-  {
-   "navn": "Røget ørred med agurkesalat og kartofler",
-   "beskrivelse": "Let sommerlig aftensmad med røget ørred, peberrodscreme og agurk.",
-   "niveau": "familie",
-   "kategori": "fisk",
-   "tid_minutter": 30,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "røget ørred",
-     450,
-     "g",
-     0,
-     [
-      "R42"
-     ]
-    ],
-    [
-     "agurk",
-     1,
-     "stk",
-     0,
-     [
-      "R71"
-     ]
-    ],
-    [
-     "kartofler",
-     800,
-     "g",
-     0,
-     []
-    ],
-    [
-     "creme fraiche",
-     150,
-     "g",
-     0,
-     []
-    ],
-    [
-     "peberrod",
-     1,
-     "spsk",
-     0,
-     []
-    ],
-    [
-     "eddike",
-     2,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "sukker",
-     1,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "dild",
-     1,
-     "bundt",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Kog kartoflerne.",
-    "Skær agurk tyndt, og lad den trække i eddike, sukker og salt.",
-    "Rør creme fraiche med peberrod og dild.",
-    "Server ørreden med kartofler, agurkesalat og peberrodscreme."
-   ],
-   "koekken": "dansk"
-  },
-  {
-   "navn": "Kikærtecurry med grøntsager og ris",
-   "beskrivelse": "Cremet vegetarisk curry på kikærter og grøntsagsblanding.",
-   "niveau": "student",
-   "kategori": "vegetar",
-   "tid_minutter": 35,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "kikærter",
-     800,
-     "g",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "grøntsagsblanding",
-     500,
-     "g",
-     0,
-     [
-      "R17"
-     ]
-    ],
-    [
-     "hakkede tomater",
-     400,
-     "g",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "løg",
-     2,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "karry",
-     2,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "kokosmælk",
-     400,
-     "ml",
-     0,
-     []
-    ],
-    [
-     "ris",
-     300,
-     "g",
-     1,
-     []
-    ],
-    [
-     "olie",
-     2,
-     "spsk",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Svits løg og karry i olie 2 minutter.",
-    "Tilsæt tomater, kokosmælk, skyllede kikærter og grønt, og lad det simre 20 minutter.",
-    "Kog ris, og server curryen med ris."
-   ],
-   "koekken": "vegetar"
-  },
-  {
-   "navn": "Hummus-bowl med kikærter, agurk, tomat og oliven",
-   "beskrivelse": "Farverig bowl med varme kikærter, hummus og friske grøntsager.",
-   "niveau": "student",
-   "kategori": "vegetar",
-   "tid_minutter": 20,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "hummus",
-     300,
-     "g",
-     0,
-     [
-      "R51"
-     ]
-    ],
-    [
-     "kikærter",
-     400,
-     "g",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "agurk",
-     1,
-     "stk",
-     0,
-     [
-      "R71"
-     ]
-    ],
-    [
-     "cherrytomater",
-     250,
-     "g",
-     0,
-     [
-      "R72"
-     ]
-    ],
-    [
-     "oliven",
-     100,
-     "g",
-     0,
-     [
-      "R60"
-     ]
-    ],
-    [
-     "pitabrød",
-     8,
-     "stk",
-     0,
-     [
-      "R18"
-     ]
-    ],
-    [
-     "olivenolie",
-     2,
-     "spsk",
-     0,
-     [
-      "R57"
-     ]
-    ],
-    [
-     "paprika",
-     1,
-     "tsk",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Steg kikærterne i olivenolie med paprika, til de er varme og lidt sprøde.",
-    "Skær agurk og tomater.",
-    "Fordel hummus, kikærter, grønt og oliven i skåle, og server med varme pitabrød."
-   ],
-   "koekken": "vegetar"
-  },
-  {
-   "navn": "Hjemmelavet pizza med mozzarella, tomat og oliven",
-   "beskrivelse": "Pizza på færdig dej med masser af ost og friske tomater.",
-   "niveau": "student",
-   "kategori": "vegetar",
-   "tid_minutter": 35,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "pizzadej",
-     800,
-     "g",
-     0,
-     [
-      "R2"
-     ]
-    ],
-    [
-     "mozzarella",
-     300,
-     "g",
-     0,
-     [
-      "R15"
-     ]
-    ],
-    [
-     "hakkede tomater",
-     400,
-     "g",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "cherrytomater",
-     250,
-     "g",
-     0,
-     [
-      "R72"
-     ]
-    ],
-    [
-     "oliven",
-     80,
-     "g",
-     0,
-     [
-      "R60"
-     ]
-    ],
-    [
-     "oregano",
-     1,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "olivenolie",
-     2,
-     "spsk",
-     0,
-     [
-      "R57"
-     ]
-    ]
-   ],
-   "fremgangsmaade": [
-    "Tænd ovnen på 250 grader. Rul dejen ud, og læg den på bageplader.",
-    "Smør med tomatsauce kogt ind med oregano.",
-    "Top med mozzarella, halverede tomater og oliven.",
-    "Bag 10-12 minutter, til kanten er gylden."
-   ],
-   "koekken": "vegetar"
-  },
-  {
-   "navn": "Porre-kartoffelsuppe med sprød bacon",
-   "beskrivelse": "Cremet suppe med porre, kartofler og sprød bacon på toppen.",
-   "niveau": "student",
-   "kategori": "svin",
-   "tid_minutter": 40,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "porre",
-     4,
-     "stk",
-     0,
-     [
-      "R75"
-     ]
-    ],
-    [
-     "bacon",
-     200,
-     "g",
-     0,
-     [
-      "R81"
-     ]
-    ],
-    [
-     "kartofler",
-     600,
-     "g",
-     0,
-     []
-    ],
-    [
-     "bouillon",
-     1,
-     "l",
-     1,
-     []
-    ],
-    [
-     "piskefløde",
-     1,
-     "dl",
-     0,
-     []
-    ],
-    [
-     "rugbrød",
-     1,
-     "pakke",
-     0,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Svits porre i olie, tilsæt tern af kartofler og bouillon, og kog 20 minutter.",
-    "Blend suppen, og tilsæt fløde.",
-    "Steg bacon sprødt, og server suppen med baconstykker og rugbrød."
-   ],
-   "koekken": "dansk"
-  },
-  {
-   "navn": "Pasta med stegt rosenkål, bacon og citron",
-   "beskrivelse": "Salt bacon, sprød rosenkål og frisk citron i en nem pasta.",
-   "niveau": "student",
-   "kategori": "svin",
-   "tid_minutter": 25,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "rosenkål",
-     400,
-     "g",
-     0,
-     [
-      "R76"
-     ]
-    ],
-    [
-     "bacon",
-     150,
-     "g",
-     0,
-     [
-      "R81"
-     ]
-    ],
-    [
-     "pasta",
-     400,
-     "g",
-     0,
-     []
-    ],
-    [
-     "citron",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "parmesan",
-     50,
-     "g",
-     0,
-     []
-    ],
-    [
-     "olie",
-     2,
-     "spsk",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Kog pasta.",
-    "Steg bacon sprødt, tilsæt halverede rosenkål og hvidløg, og steg 8 minutter.",
-    "Vend pasta, citronsaft og parmesan i, og server."
-   ],
-   "koekken": "italiensk"
-  },
-  {
-   "navn": "Ovnstegt rullepølse med kartofler og sovs",
-   "beskrivelse": "Dansk weekendsteg med sprød svær og brun sovs.",
-   "niveau": "weekend",
-   "kategori": "svin",
-   "tid_minutter": 120,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "rå rullepølse",
-     1100,
-     "g",
-     0,
-     [
-      "R43"
-     ]
-    ],
-    [
-     "kartofler",
-     1000,
-     "g",
-     0,
-     []
-    ],
-    [
-     "sovsebinder",
-     2,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "salt",
-     2,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "bouillon",
-     3,
-     "dl",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Tænd ovnen på 200 grader. Gnid rullepølsen med salt, og læg den i et fad med bouillon.",
-    "Steg 1,5 time, til kernen er 72 grader.",
-    "Kog kartofler, og jævn sovsen af stegesaften.",
-    "Skær i skiver, og server."
-   ],
-   "koekken": "dansk"
-  },
-  {
-   "navn": "Stegt ris med grøntsager og æg",
-   "beskrivelse": "Hurtigt og billigt med rester af ris, grønt og spejlæg.",
-   "niveau": "student",
-   "kategori": "vegetar",
-   "tid_minutter": 20,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "grøntsagsblanding",
-     500,
-     "g",
-     0,
-     [
-      "R17"
-     ]
-    ],
-    [
-     "ris",
-     300,
-     "g",
-     1,
-     []
-    ],
-    [
-     "æg",
-     4,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "sojasauce",
-     3,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "hoisinsauce",
-     40,
-     "g",
-     0,
-     [
-      "R74"
-     ]
-    ],
-    [
-     "olie",
-     2,
-     "spsk",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Kog ris, og lad dem køle lidt af.",
-    "Steg grøntsagerne i olie 5 minutter, tilsæt ris og sauce, og steg til varm.",
-    "Steg æg, og server oven på risen."
-   ],
-   "koekken": "vegetar"
-  },
-  {
-   "navn": "Kyllingelår i fad med pitabrød og hummus",
-   "beskrivelse": "Ovnbagte kyllingelår med krydderier, pitabrød og hummus.",
-   "niveau": "student",
-   "kategori": "kylling",
-   "tid_minutter": 50,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "kyllingelår",
-     1000,
-     "g",
-     0,
-     [
-      "R16"
-     ]
-    ],
-    [
-     "hummus",
-     150,
-     "g",
-     0,
-     [
-      "R51"
-     ]
-    ],
-    [
-     "pitabrød",
-     8,
-     "stk",
-     0,
-     [
-      "R18"
-     ]
-    ],
-    [
-     "cherrytomater",
-     250,
-     "g",
-     0,
-     [
-      "R72"
-     ]
-    ],
-    [
-     "agurk",
-     1,
-     "stk",
-     0,
-     [
-      "R71"
-     ]
-    ],
-    [
-     "paprika",
-     2,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "olie",
-     2,
-     "spsk",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Gnid kyllingelårene med olie og paprika, og bag ved 200 grader i 40 minutter.",
-    "Skær grønt, og varm pitabrød.",
-    "Server kyllingen med hummus, grønt og pita."
-   ],
-   "koekken": "middelhav"
-  },
-  {
-   "navn": "Hakkebøf af oksekød med bløde løg og kartofler",
-   "beskrivelse": "Klassisk hakkebøf med stegte løg og brun sovs.",
-   "niveau": "familie",
-   "kategori": "okse",
-   "tid_minutter": 40,
-   "spis_tidligt": false,
-   "ingredienser": [
-    [
-     "hakket oksekød",
-     400,
-     "g",
-     0,
-     [
-      "R134"
-     ]
-    ],
-    [
-     "løg",
-     3,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "kartofler",
-     800,
-     "g",
-     0,
-     []
-    ],
-    [
-     "smør",
-     40,
-     "g",
-     1,
-     []
-    ],
-    [
-     "mel",
-     2,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "bouillon",
-     3,
-     "dl",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "fremgangsmaade": [
-    "Form kødet til bøffer, salt og peber, og steg i smør 3-4 minutter på hver side.",
-    "Steg løg langsomt bløde i samme pande, drys med mel, og tilsæt bouillon til sovs.",
-    "Kog kartofler, og server."
-   ],
-   "koekken": "dansk"
-  },
-  {
-   "som": "Mørbradgryde med porrer og ris",
-   "tilbud": {
-    "svinemørbrad": [
-     "R137"
-    ],
-    "porrer": [
-     "R75"
-    ],
-    "jasminris": []
-   }
-  },
-  {
-   "som": "Kartoffel-porresuppe med sprød bacon",
-   "tilbud": {
-    "porrer": [
-     "R75"
-    ],
-    "bacon": [
-     "R81"
-    ],
-    "Schulstad Det Gode brød": [
-     "R18"
-    ]
-   }
-  },
-  {
-   "som": "Kyllingesalat med mango, agurk og lunt brød",
-   "tilbud": {
-    "Xtra! kyllingeinderfilet": [
-     "R52"
-    ],
-    "agurk": [
-     "R71"
-    ],
-    "græsk yoghurt": [
-     "R66"
-    ],
-    "Schulstad Signaturbrød": [
-     "R18"
-    ]
-   }
-  },
-  {
-   "som": "Frikadeller af gris og kalv med pastinak-kartoffelmos",
-   "tilbud": {
-    "Coop hakket gris & kalv": [
-     "R35"
-    ],
-    "Thise økologisk skyr": [
-     "R66"
-    ]
-   }
-  },
-  {
-   "som": "Pastinaksuppe med sprød bacon og surdejsbrød",
-   "tilbud": {
-    "Steff Houlberg bacon": [
-     "R81"
-    ],
-    "Schulstad levebrød": [
-     "R18"
-    ]
-   }
-  },
-  {
-   "som": "Fiskefileter i ovn med pastinak og skyrdressing",
-   "tilbud": {
-    "Hirtshals store fiskefileter": [
-     "R48"
-    ],
-    "Thise økologisk skyr": [
-     "R66"
-    ]
-   }
-  },
-  {
-   "som": "Æggekage med bacon, kartofler og porre",
-   "tilbud": {
-    "bacon": [
-     "R81"
-    ],
-    "porre": [
-     "R75"
-    ],
-    "rugbrød": [
-     "R18"
-    ]
-   }
-  },
-  {
-   "navn": "Burrito bowl med hakket oksekød og ris",
-   "beskrivelse": "Skål med krydret kød, ris, bønner og majs.",
-   "kategori": "okse",
-   "koekken": "amerikansk",
-   "tid_minutter": 30,
-   "spis_tidligt": false,
-   "fremgangsmaade": [
-    "Kog risene. Brun kødet med tacokrydderi og 1 dl vand.",
-    "Varm bønner og majs op.",
-    "Anret ris, kød, bønner, majs, tomatterninger og creme fraiche i skåle."
-   ],
-   "niveau": "student",
-   "ingredienser": [
-    [
-     "hakket oksekød",
-     500,
-     "g",
-     0,
-     [
-      "R134"
-     ]
-    ],
-    [
-     "ris",
-     300,
-     "g",
-     0,
-     []
-    ],
-    [
-     "kidneybønner",
-     1,
-     "dåse",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "majs",
-     1,
-     "dåse",
-     0,
-     []
-    ],
-    [
-     "tomater",
-     3,
-     "stk",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "creme fraiche",
-     100,
-     "ml",
-     0,
-     []
-    ],
-    [
-     "tacokrydderi",
-     1,
-     "pakke",
-     1,
-     []
-    ],
-    [
-     "olie",
-     1,
-     "spsk",
-     1,
-     []
-    ]
-   ],
-   "auto": true
-  },
-  {
-   "navn": "Chili con carne med magert oksekød og bønner",
-   "beskrivelse": "Kraftig chili med magert hakket oksekød, bønner og majs – serveres med ris.",
-   "kategori": "okse",
-   "koekken": "amerikansk",
-   "tid_minutter": 45,
-   "spis_tidligt": false,
-   "fremgangsmaade": [
-    "Kog risene efter pakken. Varm 1 spsk olie i en gryde, og brun løg, hvidløg og kød, til kødet er gennemstegt.",
-    "Tilsæt krydderier, tomater og skyllede bønner, og lad det simre 25 minutter.",
-    "Vend majs i til sidst, og smag til med salt og peber.",
-    "Server med ris."
-   ],
-   "niveau": "student",
-   "ingredienser": [
-    [
-     "hakket oksekød",
-     500,
-     "g",
-     0,
-     [
-      "R134"
-     ]
-    ],
-    [
-     "kidneybønner",
-     2,
-     "dåse",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "hakkede tomater",
-     2,
-     "dåse",
-     0,
-     []
-    ],
-    [
-     "majs",
-     1,
-     "dåse",
-     0,
-     []
-    ],
-    [
-     "ris",
-     250,
-     "g",
-     0,
-     []
-    ],
-    [
-     "løg",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "chilipulver",
-     1,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "spidskommen",
-     1,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ],
-    [
-     "olie",
-     1,
-     "spsk",
-     1,
-     []
-    ]
-   ],
-   "auto": true
-  },
-  {
-   "navn": "Laks med soja og honning, ris og broccoli",
-   "beskrivelse": "Mørbagt laks med blank sojaglasur, serveret med ris og dampet broccoli.",
-   "kategori": "fisk",
-   "koekken": "asiatisk",
-   "tid_minutter": 30,
-   "spis_tidligt": true,
-   "fremgangsmaade": [
-    "Tænd ovnen på 200 °C. Rør soja, honning, revet ingefær og hvidløg til en glasur, og hæld halvdelen over i en lille kasserolle.",
-    "Smør et fad med olie, læg laksen i, og pensl den med glasuren fra skålen. Bag i 12-15 minutter.",
-    "Kog risene, og damp eller kog broccolien i 3 minutter.",
-    "Kog glasuren i kasserollen op i 1-2 minutter, til den er let sirupsagtig.",
-    "Server laksen med ris, broccoli og den kogte glasur."
-   ],
-   "niveau": "weekend",
-   "ingredienser": [
-    [
-     "laksefilet",
-     600,
-     "g",
-     0,
-     [
-      "R53"
-     ]
-    ],
-    [
-     "ris",
-     300,
-     "g",
-     0,
-     []
-    ],
-    [
-     "broccoli",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "sojasauce",
-     3,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "honning",
-     2,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "frisk ingefær",
-     20,
-     "g",
-     0,
-     []
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "olie",
-     1,
-     "spsk",
-     1,
-     []
-    ]
-   ],
-   "auto": true
-  },
-  {
-   "navn": "Chili con carne med ris",
-   "beskrivelse": "Krydret gryde med hakket oksekød, kidneybønner og tomat – serveret med ris og creme fraiche.",
-   "kategori": "okse",
-   "koekken": "amerikansk",
-   "tid_minutter": 45,
-   "spis_tidligt": false,
-   "fremgangsmaade": [
-    "Brun kødet med hakket løg og hvidløg i olie.",
-    "Tilsæt krydderier og tomatpuré, og steg et minut.",
-    "Hæld tomater og afdryppede bønner i, og lad det simre i 25 minutter. Kog risene imens.",
-    "Smag til, og server med ris og creme fraiche."
-   ],
-   "niveau": "familie",
-   "ingredienser": [
-    [
-     "hakket oksekød",
-     500,
-     "g",
-     0,
-     [
-      "R134"
-     ]
-    ],
-    [
-     "kidneybønner",
-     2,
-     "dåse",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "hakkede tomater",
-     2,
-     "dåse",
-     0,
-     []
-    ],
-    [
-     "ris",
-     300,
-     "g",
-     0,
-     []
-    ],
-    [
-     "creme fraiche",
-     200,
-     "g",
-     0,
-     []
-    ],
-    [
-     "løg",
-     2,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "tomatpuré",
-     2,
-     "spsk",
-     0,
-     []
-    ],
-    [
-     "chilikrydderi og spidskommen",
-     2,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "olie",
-     1,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "auto": true
-  },
-  {
-   "navn": "Kylling satay med peanutsauce og ris",
-   "beskrivelse": "Møre kyllingestrimler i cremet peanutsauce med agurk og ris.",
-   "kategori": "kylling",
-   "koekken": "asiatisk",
-   "tid_minutter": 30,
-   "spis_tidligt": false,
-   "fremgangsmaade": [
-    "Kog risene. Skær kyllingen i strimler, og steg dem i olie med karry i 5-6 minutter, til de er gennemstegte.",
-    "Rør peanutbutter, kokosmælk, sojasauce, 1 tsk sukker, 1 tsk eddike og 1 dl vand sammen, og hæld på panden.",
-    "Lad saucen simre 3-4 minutter, til den er cremet.",
-    "Server med ris og agurk i tern."
-   ],
-   "niveau": "familie",
-   "ingredienser": [
-    [
-     "kyllingebryst",
-     600,
-     "g",
-     0,
-     [
-      "R52"
-     ]
-    ],
-    [
-     "peanutbutter",
-     4,
-     "spsk",
-     0,
-     []
-    ],
-    [
-     "kokosmælk",
-     200,
-     "ml",
-     0,
-     []
-    ],
-    [
-     "ris",
-     300,
-     "g",
-     0,
-     []
-    ],
-    [
-     "agurk",
-     1,
-     "stk",
-     0,
-     [
-      "R71"
-     ]
-    ],
-    [
-     "sojasauce",
-     3,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "karry",
-     1,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "olie",
-     1,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "sukker",
-     1,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "eddike",
-     1,
-     "tsk",
-     1,
-     []
-    ]
-   ],
-   "auto": true
-  },
-  {
-   "navn": "Kylling gyros i pita med tzatziki",
-   "beskrivelse": "Pita fyldt med krydret kylling, tomat og tzatziki.",
-   "kategori": "kylling",
-   "koekken": "middelhav",
-   "tid_minutter": 30,
-   "spis_tidligt": false,
-   "fremgangsmaade": [
-    "Vend kyllingestrimler i olie, oregano og salt, og steg dem 6-8 minutter, til de er gennemstegte.",
-    "Riv agurken, og pres vandet grundigt fra. Rør den med yoghurt, hvidløg, salt og 1 tsk eddike til tzatziki.",
-    "Varm pitabrød, og fyld med kylling, tomat og tzatziki."
-   ],
-   "niveau": "student",
-   "ingredienser": [
-    [
-     "kyllingebryst",
-     600,
-     "g",
-     0,
-     [
-      "R52"
-     ]
-    ],
-    [
-     "pitabrød",
-     8,
-     "stk",
-     0,
-     [
-      "R18"
-     ]
-    ],
-    [
-     "yoghurt naturel",
-     250,
-     "g",
-     0,
-     [
-      "R66"
-     ]
-    ],
-    [
-     "agurk",
-     1,
-     "stk",
-     0,
-     [
-      "R71"
-     ]
-    ],
-    [
-     "tomater",
-     3,
-     "stk",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "tørret oregano",
-     1,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "olie",
-     1,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ],
-    [
-     "eddike",
-     1,
-     "tsk",
-     1,
-     []
-    ]
-   ],
-   "auto": true
-  },
-  {
-   "navn": "Falafler af kikærter i pita med tzatziki",
-   "beskrivelse": "Sprøde hjemmelavede falafler i pitabrød med tzatziki, tomat og agurk.",
-   "kategori": "vegetar",
-   "koekken": "vegetar",
-   "tid_minutter": 40,
-   "spis_tidligt": false,
-   "fremgangsmaade": [
-    "Mos de afdryppede kikærter groft, og rør dem med revet løg, hvidløg, mel, krydderier og 1 tsk salt. Lad blandingen hvile 15 minutter i køleskabet, så den binder.",
-    "Form små flade falafler (ca. 3 cm), og steg dem i 4 spsk olie 3-4 minutter pr. side, til de er sprøde og gyldne. Lad dem dryppe af på køkkenrulle.",
-    "Tzatziki: Riv agurk, pres væden ud, og rør med yoghurt, hvidløg og salt.",
-    "Fyld lune pitabrød med falafler, tomat og tzatziki."
-   ],
-   "niveau": "student",
-   "ingredienser": [
-    [
-     "kikærter",
-     2,
-     "dåse",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "pitabrød",
-     1,
-     "pakke",
-     0,
-     [
-      "R18"
-     ]
-    ],
-    [
-     "yoghurt naturel",
-     250,
-     "g",
-     0,
-     [
-      "R66"
-     ]
-    ],
-    [
-     "agurk",
-     1,
-     "stk",
-     0,
-     [
-      "R71"
-     ]
-    ],
-    [
-     "tomater",
-     250,
-     "g",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "løg",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "hvedemel",
-     4,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "spidskommen og koriander",
-     2,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "olie",
-     4,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "auto": true
-  },
-  {
-   "navn": "Pita med krydret svinekød og tzatziki",
-   "beskrivelse": "Hakket svinekød med spidskommen i lune pitabrød med tomat, agurk og tzatziki.",
-   "kategori": "svin",
-   "koekken": "middelhav",
-   "tid_minutter": 25,
-   "spis_tidligt": false,
-   "fremgangsmaade": [
-    "Brun kødet med krydderier og salt i olie, til det er sprødt.",
-    "Tzatziki: Riv agurk, pres væden ud, og rør med yoghurt, revet hvidløg og salt.",
-    "Varm pitabrødene, og skær tomat og løg.",
-    "Fyld pita med kød, grønt og tzatziki."
-   ],
-   "niveau": "student",
-   "ingredienser": [
-    [
-     "hakket svinekød",
-     500,
-     "g",
-     0,
-     [
-      "R35"
-     ]
-    ],
-    [
-     "pitabrød",
-     1,
-     "pakke",
-     0,
-     [
-      "R18"
-     ]
-    ],
-    [
-     "yoghurt naturel",
-     250,
-     "g",
-     0,
-     [
-      "R66"
-     ]
-    ],
-    [
-     "agurk",
-     1,
-     "stk",
-     0,
-     [
-      "R71"
-     ]
-    ],
-    [
-     "tomater",
-     250,
-     "g",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "løg",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "spidskommen og oregano",
-     2,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "olie",
-     1,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "auto": true
-  },
-  {
-   "navn": "Shawarma-kyllingelår med gule ris og tomat-agurksalat",
-   "beskrivelse": "Ovnstegte kyllingelår i shawarma-krydderier med gyldne ris, frisk salat og kold hvidløgsdressing.",
-   "kategori": "kylling",
-   "koekken": "middelhav",
-   "tid_minutter": 55,
-   "spis_tidligt": false,
-   "fremgangsmaade": [
-    "Tænd ovnen på 200 grader. Vend kyllingelårene med paprika, spidskommen, 2 spsk olie, saften fra en halv citron og 1 tsk salt.",
-    "Læg dem i et fad med skindsiden op, og steg dem i 40-45 minutter, til skindet er sprødt og kødet er gennemstegt (saften skal være klar, ikke rosa).",
-    "Kog risene efter anvisningen på posen med gurkemeje og lidt salt i vandet, så de bliver gule.",
-    "Skær tomater og agurk i tern og rødløget i tynde skiver. Vend dem med resten af citronsaften, 1 spsk olie og salt.",
-    "Rør yoghurt med knust hvidløg og lidt salt. Server kyllingen på de gule ris med salat og dressing."
-   ],
-   "niveau": "familie",
-   "ingredienser": [
-    [
-     "kyllingelår",
-     1000,
-     "g",
-     0,
-     [
-      "R16"
-     ]
-    ],
-    [
-     "ris",
-     300,
-     "g",
-     0,
-     []
-    ],
-    [
-     "tomater",
-     4,
-     "stk",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "agurk",
-     1,
-     "stk",
-     0,
-     [
-      "R71"
-     ]
-    ],
-    [
-     "yoghurt naturel",
-     200,
-     "g",
-     0,
-     [
-      "R66"
-     ]
-    ],
-    [
-     "rødløg",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "citron",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "paprika",
-     2,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "spidskommen",
-     2,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "gurkemeje",
-     1,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "olie",
-     1,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "auto": true
-  },
-  {
-   "navn": "Osso buco med tomat og ris",
-   "beskrivelse": "Møre kalveskanker simret i tomat og grøntsager, serveret med ris.",
-   "kategori": "okse",
-   "koekken": "italiensk",
-   "tid_minutter": 130,
-   "spis_tidligt": false,
-   "fremgangsmaade": [
-    "Krydr skiverne med salt og peber, vend dem i mel, og brun dem i olie i en gryde. Tag dem op.",
-    "Svits hakket løg, gulerod og selleri, og tilsæt tomater, bouillon, timian og 2 dl vand.",
-    "Læg kødet tilbage, og lad det simre under låg i 1,5-2 timer, til det er mørt. Smag til med salt og peber.",
-    "Kog ris, og server med kødet og sovsen."
-   ],
-   "niveau": "weekend",
-   "ingredienser": [
-    [
-     "osso buco",
-     1000,
-     "g",
-     0,
-     [
-      "R31"
-     ]
-    ],
-    [
-     "hakkede tomater",
-     1,
-     "dåse",
-     0,
-     []
-    ],
-    [
-     "gulerødder",
-     2,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "løg",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "selleri",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "ris",
-     300,
-     "g",
-     0,
-     []
-    ],
-    [
-     "bouillon",
-     1,
-     "stk",
-     1,
-     []
-    ],
-    [
-     "hvedemel",
-     2,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "olie",
-     1,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ],
-    [
-     "sort peber",
-     1,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "tørret timian",
-     1,
-     "tsk",
-     1,
-     []
-    ]
-   ],
-   "auto": true
-  },
-  {
-   "navn": "Kyllingelår i sojagryde med ingefær",
-   "beskrivelse": "Langsomt simrede kyllingelår i soja, ingefær og hvidløg – serveres med ris.",
-   "kategori": "kylling",
-   "koekken": "asiatisk",
-   "tid_minutter": 50,
-   "spis_tidligt": false,
-   "fremgangsmaade": [
-    "Brun kyllingelårene i olie i en gryde, og tag dem op.",
-    "Svits løg i både, hvidløg og ingefær, og tilsæt gulerødder i stykker.",
-    "Hæld soja, sukker og 3 dl vand i, kom lårene tilbage, og lad det simre under låg i 30 minutter.",
-    "Kog risene, og server med saucen."
-   ],
-   "niveau": "familie",
-   "ingredienser": [
-    [
-     "kyllingelår",
-     1200,
-     "g",
-     0,
-     [
-      "R16"
-     ]
-    ],
-    [
-     "ris",
-     300,
-     "g",
-     0,
-     []
-    ],
-    [
-     "gulerødder",
-     2,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "løg",
-     2,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "sojasauce",
-     4,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "sukker",
-     2,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "frisk ingefær",
-     20,
-     "g",
-     0,
-     []
-    ],
-    [
-     "olie",
-     1,
-     "spsk",
-     1,
-     []
-    ]
-   ],
-   "auto": true
-  },
-  {
-   "navn": "Skyrmarineret kylling med agurkesalat",
-   "beskrivelse": "Mør kylling, marineret i skyr og hvidløg, med frisk agurkesalat og pitabrød.",
-   "kategori": "kylling",
-   "koekken": "middelhav",
-   "tid_minutter": 35,
-   "spis_tidligt": false,
-   "fremgangsmaade": [
-    "Rør halvdelen af skyren med hvidløg, citronsaft, salt og peber. Vend kyllingen i marinaden, og lad den stå 20 minutter.",
-    "Steg eller grill kyllingen i olie ved middelhøj varme, ca. 6-7 minutter på hver side, til den er gennemstegt (kernetemperatur 75 °C), og lad den hvile 3 minutter, inden den skæres i skiver.",
-    "Hak agurk og tomater, og rør dem med resten af skyren og lidt salt til en salat.",
-    "Varm pitabrødene, og server med kylling og salat."
-   ],
-   "niveau": "familie",
-   "ingredienser": [
-    [
-     "kyllingebryst",
-     700,
-     "g",
-     0,
-     [
-      "R52"
-     ]
-    ],
-    [
-     "skyr",
-     250,
-     "g",
-     0,
-     [
-      "R66"
-     ]
-    ],
-    [
-     "agurk",
-     1,
-     "stk",
-     0,
-     [
-      "R71"
-     ]
-    ],
-    [
-     "pitabrød",
-     4,
-     "stk",
-     0,
-     [
-      "R18"
-     ]
-    ],
-    [
-     "cherrytomater",
-     250,
-     "g",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "citron",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ],
-    [
-     "olie",
-     1,
-     "spsk",
-     1,
-     []
-    ]
-   ],
-   "auto": true
-  },
-  {
-   "navn": "Stegt ris med æg og bacon",
-   "beskrivelse": "Fantastisk restemad: kold ris stegt med æg, bacon og grøntsager.",
-   "kategori": "svin",
-   "koekken": "asiatisk",
-   "tid_minutter": 20,
-   "spis_tidligt": false,
-   "fremgangsmaade": [
-    "Kog risene, og lad dem køle af (eller brug rester fra dagen før).",
-    "Steg bacon sprødt, og tilsæt løg og revet gulerod.",
-    "Skub til side, og rør æggene sammen på panden.",
-    "Tilsæt ris, ærter og soja, og steg 5 minutter, til alt er varmt og lidt sprødt."
-   ],
-   "niveau": "student",
-   "ingredienser": [
-    [
-     "bacon i tern",
-     200,
-     "g",
-     0,
-     [
-      "R81"
-     ]
-    ],
-    [
-     "ris (gerne kogt dagen før)",
-     300,
-     "g",
-     0,
-     []
-    ],
-    [
-     "æg",
-     3,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "gulerødder",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "løg",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "frosne ærter",
-     150,
-     "g",
-     0,
-     []
-    ],
-    [
-     "sojasauce",
-     3,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "olie",
-     1,
-     "spsk",
-     1,
-     []
-    ]
-   ],
-   "auto": true
-  },
-  {
-   "navn": "Kyllingespyd med tzatziki og pitabrød",
-   "beskrivelse": "Marinerede kyllingespyd med hjemmelavet tzatziki, tomat og lune pitabrød.",
-   "kategori": "kylling",
-   "koekken": "middelhav",
-   "tid_minutter": 40,
-   "spis_tidligt": false,
-   "fremgangsmaade": [
-    "Skær kyllingen i tern, og lad den marinere i citronsaft, olie, oregano, paprika og lidt hvidløg i 20 minutter.",
-    "Tzatziki: Riv agurken, pres væden ud, og rør med yoghurt, revet hvidløg og salt.",
-    "Træk kyllingen på spyd, og steg dem 10-12 minutter på pande eller grill.",
-    "Server med lune pitabrød, tomat og tzatziki."
-   ],
-   "niveau": "familie",
-   "ingredienser": [
-    [
-     "kyllingebryst",
-     600,
-     "g",
-     0,
-     [
-      "R52"
-     ]
-    ],
-    [
-     "pitabrød",
-     1,
-     "pakke",
-     0,
-     [
-      "R18"
-     ]
-    ],
-    [
-     "yoghurt naturel",
-     300,
-     "g",
-     0,
-     [
-      "R66"
-     ]
-    ],
-    [
-     "agurk",
-     1,
-     "stk",
-     0,
-     [
-      "R71"
-     ]
-    ],
-    [
-     "tomater",
-     250,
-     "g",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "citron",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "oregano og paprika",
-     2,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "olie",
-     1,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "auto": true
-  },
-  {
-   "navn": "Koreansk-inspireret oksekødsbowl",
-   "beskrivelse": "Krydret hakket oksekød over ris med agurk, gulerod og spejlæg.",
-   "kategori": "okse",
-   "koekken": "asiatisk",
-   "tid_minutter": 25,
-   "spis_tidligt": false,
-   "fremgangsmaade": [
-    "Kog risene. Brun kødet i olie med hvidløg og ingefær, til det er gennemstegt og smuldrer.",
-    "Tilsæt soja og honning, og lad det stege ind, til det er blankt (2-3 minutter).",
-    "Skær agurk og gulerod i tynde stave, og vend dem med eddike, en knivspids sukker og salt. Lad dem trække, mens du steger æggene.",
-    "Steg æggene som spejlæg.",
-    "Anret ris, kød, grønt og et spejlæg i dybe skåle."
-   ],
-   "niveau": "student",
-   "ingredienser": [
-    [
-     "hakket oksekød",
-     500,
-     "g",
-     0,
-     [
-      "R134"
-     ]
-    ],
-    [
-     "ris",
-     300,
-     "g",
-     0,
-     []
-    ],
-    [
-     "agurk",
-     1,
-     "stk",
-     0,
-     [
-      "R71"
-     ]
-    ],
-    [
-     "gulerødder",
-     2,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "æg",
-     4,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "sojasauce",
-     3,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "honning eller sukker",
-     1,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "frisk ingefær",
-     20,
-     "g",
-     0,
-     []
-    ],
-    [
-     "olie",
-     1,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "eddike",
-     1,
-     "spsk",
-     1,
-     []
-    ]
-   ],
-   "auto": true
-  },
-  {
-   "navn": "Græske frikadeller med tzatziki",
-   "beskrivelse": "Krydrede frikadeller med oregano og spidskommen, serveret med pita og tzatziki.",
-   "kategori": "okse",
-   "koekken": "middelhav",
-   "tid_minutter": 35,
-   "spis_tidligt": false,
-   "fremgangsmaade": [
-    "Rør kød med æg, revet løg, 1 presset fed hvidløg, rasp, krydderier, salt og peber. Form små frikadeller.",
-    "Steg dem gyldne i olie, 3-4 minutter på hver side, til de er gennemstegte.",
-    "Tzatziki: Riv agurken, pres væden ud, og rør med yoghurt, 1 presset fed hvidløg, 1 tsk olie og salt.",
-    "Varm pitabrødene, og server med frikadeller, tomat og tzatziki."
-   ],
-   "niveau": "student",
-   "ingredienser": [
-    [
-     "hakket oksekød",
-     500,
-     "g",
-     0,
-     [
-      "R134"
-     ]
-    ],
-    [
-     "pitabrød",
-     1,
-     "pakke",
-     0,
-     [
-      "R18"
-     ]
-    ],
-    [
-     "yoghurt naturel",
-     250,
-     "g",
-     0,
-     [
-      "R66"
-     ]
-    ],
-    [
-     "agurk",
-     1,
-     "stk",
-     0,
-     [
-      "R71"
-     ]
-    ],
-    [
-     "æg",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "løg",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "tomater",
-     200,
-     "g",
-     0,
-     [
-      "R5"
-     ]
-    ],
-    [
-     "oregano og spidskommen",
-     2,
-     "tsk",
-     1,
-     []
-    ],
-    [
-     "rasp eller hvedemel",
-     3,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "olie",
-     1,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "auto": true
-  },
-  {
-   "navn": "Kyllingekarry med kokosmælk og ris",
-   "beskrivelse": "Mild og cremet karry med kylling, gulerødder og løg i kokosmælk.",
-   "kategori": "kylling",
-   "koekken": "asiatisk",
-   "tid_minutter": 35,
-   "spis_tidligt": false,
-   "fremgangsmaade": [
-    "Kog risene. Skær kylling i tern, og brun den i olie. Tag den op.",
-    "Svits løg, gulerødder i skiver, hvidløg, ingefær og karry i 3 minutter.",
-    "Tilsæt kokosmælk og kylling, og lad det simre i 15 minutter.",
-    "Smag til med salt, og server med ris."
-   ],
-   "niveau": "familie",
-   "ingredienser": [
-    [
-     "kyllingebryst",
-     600,
-     "g",
-     0,
-     [
-      "R52"
-     ]
-    ],
-    [
-     "kokosmælk",
-     400,
-     "ml",
-     0,
-     []
-    ],
-    [
-     "ris",
-     300,
-     "g",
-     0,
-     []
-    ],
-    [
-     "gulerødder",
-     3,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "løg",
-     1,
-     "stk",
-     0,
-     []
-    ],
-    [
-     "hvidløg",
-     2,
-     "fed",
-     0,
-     []
-    ],
-    [
-     "frisk ingefær",
-     20,
-     "g",
-     0,
-     []
-    ],
-    [
-     "karry",
-     2,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "olie",
-     1,
-     "spsk",
-     1,
-     []
-    ],
-    [
-     "salt og peber",
-     0,
-     "efter smag",
-     1,
-     []
-    ]
-   ],
-   "auto": true
-  }
- ]
+  "avis": "RgqFXMK4",
+  "top": [
+    {
+      "id": "R11",
+      "hvorfor": "Hel and 79 kr"
+    },
+    {
+      "id": "R2",
+      "hvorfor": "Ovnklar flæskesteg 6,95 kr pr. ½ kg"
+    },
+    {
+      "id": "R13",
+      "hvorfor": "Hel laksefilet 89 kr"
+    }
+  ],
+  "retter": [
+    {
+      "navn": "Ovnklar flæskesteg med persillerod-selleristappe og bagte rødbeder",
+      "beskrivelse": "Sprød svær, cremet stappe af persillerod og selleri og søde rødbeder fra ovnen.",
+      "niveau": "weekend",
+      "kategori": "svinekød",
+      "tid_minutter": 100,
+      "spis_tidligt": false,
+      "ingredienser": [
+        [
+          "flæskesteg",
+          1,
+          "kg",
+          0,
+          [
+            "R2"
+          ]
+        ],
+        [
+          "persillerod",
+          400,
+          "g",
+          0,
+          [
+            "R25"
+          ]
+        ],
+        [
+          "selleri",
+          400,
+          "g",
+          0,
+          [
+            "R26"
+          ]
+        ],
+        [
+          "rødbeder",
+          500,
+          "g",
+          0,
+          [
+            "R9"
+          ]
+        ],
+        [
+          "kartofler",
+          400,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "smør",
+          30,
+          "g",
+          1,
+          []
+        ],
+        [
+          "mælk",
+          1,
+          "dl",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "fremgangsmaade": [
+        "Tænd ovnen på 200 grader, og tag flæskestegen ud af indpakningen. Steg den 60-75 minutter, til kernetemperaturen er 70 grader og svinget er sprødt.",
+        "Skær rødbeder i både, vend dem med olie og salt, og bag dem ved siden af stegen de sidste 40 minutter.",
+        "Kog persillerod, selleri og kartofler i letsaltet vand i 20 minutter, og mos dem med smør og varm mælk.",
+        "Lad stegen hvile 10 minutter, skær den i skiver, og server med stappe og rødbeder."
+      ],
+      "koekken": "dansk"
+    },
+    {
+      "navn": "Andebryst med appelsinsovs, selleristappe og broccoli",
+      "beskrivelse": "Rosastegt andebryst med frisk appelsinsovs og cremet selleri.",
+      "niveau": "weekend",
+      "kategori": "and",
+      "tid_minutter": 45,
+      "spis_tidligt": false,
+      "ingredienser": [
+        [
+          "andebryst",
+          4,
+          "stk",
+          0,
+          [
+            "R10"
+          ]
+        ],
+        [
+          "appelsin",
+          2,
+          "stk",
+          0,
+          [
+            "R64"
+          ]
+        ],
+        [
+          "selleri",
+          500,
+          "g",
+          0,
+          [
+            "R26"
+          ]
+        ],
+        [
+          "broccoli",
+          1,
+          "stk",
+          0,
+          [
+            "R19"
+          ]
+        ],
+        [
+          "kartofler",
+          300,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "creme fraiche",
+          1,
+          "dl",
+          0,
+          [
+            "R59"
+          ]
+        ],
+        [
+          "smør",
+          20,
+          "g",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "fremgangsmaade": [
+        "Tør andebrysterne, og snit svinget i tern. Steg dem med svinget nedad på en kold pande, tænd for middel varme, og steg 8 minutter, til fedtet er smeltet og svinget sprødt.",
+        "Vend dem, steg 3 minutter, og læg dem i ovn ved 180 grader i 8-10 minutter, til kernen er 62 grader. Lad dem hvile.",
+        "Kog selleri og kartofler møre i 20 minutter, og mos dem med smør og salt. Kog broccoli i 3 minutter.",
+        "Kog saften af to appelsiner ind til det halve med lidt af andefedtet, rør creme fraiche i, og smag til. Server andebryst i skiver med sovsen."
+      ],
+      "koekken": "dansk"
+    },
+    {
+      "navn": "Hel kylling med persillerod, selleri og kartofler fra ovnen",
+      "beskrivelse": "En hel kylling bagt på et leje af rodfrugter, så alt får smag af stegesaften.",
+      "niveau": "familie",
+      "kategori": "kylling",
+      "tid_minutter": 90,
+      "spis_tidligt": false,
+      "ingredienser": [
+        [
+          "hel kylling",
+          1,
+          "stk",
+          0,
+          [
+            "R8"
+          ]
+        ],
+        [
+          "persillerod",
+          300,
+          "g",
+          0,
+          [
+            "R25"
+          ]
+        ],
+        [
+          "selleri",
+          300,
+          "g",
+          0,
+          [
+            "R26"
+          ]
+        ],
+        [
+          "kartofler",
+          700,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "løg",
+          2,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "timian",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "smør",
+          30,
+          "g",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "fremgangsmaade": [
+        "Tænd ovnen på 200 grader. Skær rodfrugter og kartofler i store stykker, og vend dem med olie, salt og timian i et dybt fad.",
+        "Gnid kyllingen med smør, salt og peber, og læg den ovenpå.",
+        "Steg i 70-80 minutter, til kernen er 75 grader og saften er klar.",
+        "Lad kyllingen hvile 10 minutter, og server den skåret ud sammen med rodfrugterne."
+      ],
+      "koekken": "dansk"
+    },
+    {
+      "navn": "Ribbensteg med bagte rødbeder og kartofler",
+      "beskrivelse": "Sprød ribbensteg med syrlige rødbeder og kartofler.",
+      "niveau": "weekend",
+      "kategori": "svinekød",
+      "tid_minutter": 90,
+      "spis_tidligt": false,
+      "ingredienser": [
+        [
+          "ribbensteg",
+          1,
+          "kg",
+          0,
+          [
+            "R62"
+          ]
+        ],
+        [
+          "rødbeder",
+          600,
+          "g",
+          0,
+          [
+            "R9"
+          ]
+        ],
+        [
+          "kartofler",
+          800,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "rødvinseddike",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "fremgangsmaade": [
+        "Tænd ovnen på 200 grader. Salt stegen, og steg den 70-80 minutter, til svinget er sprødt og kernen er 70 grader.",
+        "Skræl og skær rødbeder i både, vend dem med olie, salt og eddike, og bag dem med de sidste 40 minutter.",
+        "Kog kartoflerne møre i 20 minutter.",
+        "Lad stegen hvile, skær ud, og server med kartofler og rødbeder."
+      ],
+      "koekken": "dansk"
+    },
+    {
+      "navn": "Kalvegryde med persillerod, selleri og kartofler",
+      "beskrivelse": "Mørt kalvekød simret med rodfrugter i en let flødebunden sovs.",
+      "niveau": "familie",
+      "kategori": "kalv",
+      "tid_minutter": 75,
+      "spis_tidligt": false,
+      "ingredienser": [
+        [
+          "kalvekød i tern",
+          800,
+          "g",
+          0,
+          [
+            "R6"
+          ]
+        ],
+        [
+          "persillerod",
+          300,
+          "g",
+          0,
+          [
+            "R25"
+          ]
+        ],
+        [
+          "selleri",
+          300,
+          "g",
+          0,
+          [
+            "R26"
+          ]
+        ],
+        [
+          "kartofler",
+          600,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "løg",
+          2,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "bouillon",
+          5,
+          "dl",
+          1,
+          []
+        ],
+        [
+          "hvedemel",
+          2,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "fremgangsmaade": [
+        "Brun kalvekødet i olie i en gryde, og drys med mel.",
+        "Tilsæt hakket løg og bouillon, og lad det simre under låg i 40 minutter.",
+        "Skær rodfrugter og kartofler i tern, og tilsæt dem. Simr 25 minutter, til alt er mørt.",
+        "Smag til med salt og peber, og server i dybe tallerkener."
+      ],
+      "koekken": "dansk"
+    },
+    {
+      "navn": "Ovnbagt laksefilet med broccoli og citronkartofler",
+      "beskrivelse": "Saftig laks med friske grønne buketter og kartofler med citron.",
+      "niveau": "familie",
+      "kategori": "fisk",
+      "tid_minutter": 40,
+      "spis_tidligt": false,
+      "ingredienser": [
+        [
+          "laksefilet",
+          600,
+          "g",
+          0,
+          [
+            "R13"
+          ]
+        ],
+        [
+          "broccoli",
+          1,
+          "stk",
+          0,
+          [
+            "R19"
+          ]
+        ],
+        [
+          "kartofler",
+          800,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "citron",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "smør",
+          30,
+          "g",
+          1,
+          []
+        ],
+        [
+          "dild",
+          1,
+          "bundt",
+          0,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "fremgangsmaade": [
+        "Tænd ovnen på 200 grader. Kog kartoflerne møre i 15 minutter, og vend dem med smør, citronskal og dild.",
+        "Læg laksen i et fad, salt og peber, og bag 12-15 minutter, til den lige akkurat er gennemstegt.",
+        "Kog broccolibuketter i 3 minutter, og dryp med citronsaft.",
+        "Server laksen med broccoli og kartofler."
+      ],
+      "koekken": "dansk"
+    },
+    {
+      "navn": "Rødspættefilet med persillerod-mos og remoulade",
+      "beskrivelse": "Paneret og friskstegt rødspætte med cremet mos af persillerod.",
+      "niveau": "familie",
+      "kategori": "fisk",
+      "tid_minutter": 40,
+      "spis_tidligt": false,
+      "ingredienser": [
+        [
+          "rødspættefilet",
+          600,
+          "g",
+          0,
+          [
+            "R12"
+          ]
+        ],
+        [
+          "persillerod",
+          400,
+          "g",
+          0,
+          [
+            "R25"
+          ]
+        ],
+        [
+          "kartofler",
+          500,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "remoulade",
+          150,
+          "g",
+          0,
+          [
+            "R45"
+          ]
+        ],
+        [
+          "æg",
+          1,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "rasp",
+          100,
+          "g",
+          1,
+          []
+        ],
+        [
+          "smør",
+          40,
+          "g",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "fremgangsmaade": [
+        "Kog persillerod og kartofler møre i 20 minutter, og mos dem med smør og salt.",
+        "Vend fiskefileterne i pisket æg og rasp.",
+        "Steg fileterne gyldne i smør 2-3 minutter på hver side.",
+        "Server med mos, remoulade og citronbåde."
+      ],
+      "koekken": "dansk"
+    },
+    {
+      "navn": "Skinkeculotte med selleri-kartoffelmos og stegt broccoli",
+      "beskrivelse": "Mør culotte fra ovnen med cremet mos og sprød broccoli.",
+      "niveau": "weekend",
+      "kategori": "svinekød",
+      "tid_minutter": 75,
+      "spis_tidligt": false,
+      "ingredienser": [
+        [
+          "skinkeculotte",
+          1,
+          "kg",
+          0,
+          [
+            "R17"
+          ]
+        ],
+        [
+          "selleri",
+          400,
+          "g",
+          0,
+          [
+            "R26"
+          ]
+        ],
+        [
+          "kartofler",
+          500,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "broccoli",
+          1,
+          "stk",
+          0,
+          [
+            "R19"
+          ]
+        ],
+        [
+          "smør",
+          30,
+          "g",
+          1,
+          []
+        ],
+        [
+          "mælk",
+          1,
+          "dl",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "fremgangsmaade": [
+        "Tænd ovnen på 180 grader. Steg culotten på panden 2-3 minutter på hver side, og bag den derefter 40-50 minutter, til kernen er 68 grader.",
+        "Kog selleri og kartofler møre, og mos med smør og varm mælk.",
+        "Steg broccolibuketter i olie på panden i 5 minutter, til de får farve.",
+        "Skær kødet i skiver, og server med mos og broccoli."
+      ],
+      "koekken": "dansk"
+    },
+    {
+      "navn": "Filet a la mørbrad med broccoli og ris",
+      "beskrivelse": "Mørt svinekød i en cremet sovs med friske grønne buketter.",
+      "niveau": "familie",
+      "kategori": "svinekød",
+      "tid_minutter": 35,
+      "spis_tidligt": false,
+      "ingredienser": [
+        [
+          "filet a la mørbrad",
+          500,
+          "g",
+          0,
+          [
+            "R27"
+          ]
+        ],
+        [
+          "broccoli",
+          1,
+          "stk",
+          0,
+          [
+            "R19"
+          ]
+        ],
+        [
+          "creme fraiche",
+          2,
+          "dl",
+          0,
+          [
+            "R59"
+          ]
+        ],
+        [
+          "ris",
+          300,
+          "g",
+          1,
+          []
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "bouillon",
+          1,
+          "dl",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "fremgangsmaade": [
+        "Kog riset efter anvisningen.",
+        "Brun kødet i olie sammen med hakket løg i 6-8 minutter.",
+        "Tilsæt bouillon og creme fraiche, og lad det simre 5 minutter. Kog broccoli i 3 minutter, og vend den i.",
+        "Smag til med salt og peber, og server over riset."
+      ],
+      "koekken": "dansk"
+    },
+    {
+      "navn": "Wok med hakket svinekød, broccoli og ris",
+      "beskrivelse": "Hurtig wok med sojasovs, ingefær og masser af grønt.",
+      "niveau": "student",
+      "kategori": "svinekød",
+      "tid_minutter": 25,
+      "spis_tidligt": false,
+      "ingredienser": [
+        [
+          "hakket svinekød",
+          400,
+          "g",
+          0,
+          [
+            "R29"
+          ]
+        ],
+        [
+          "broccoli",
+          1,
+          "stk",
+          0,
+          [
+            "R19"
+          ]
+        ],
+        [
+          "gulerødder",
+          3,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "ris",
+          300,
+          "g",
+          1,
+          []
+        ],
+        [
+          "sojasovs",
+          4,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "ingefær",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "hvidløg",
+          2,
+          "fed",
+          1,
+          []
+        ],
+        [
+          "olie",
+          2,
+          "spsk",
+          1,
+          []
+        ]
+      ],
+      "fremgangsmaade": [
+        "Kog riset efter anvisningen.",
+        "Steg det hakkede kød i olie i en stor pande, til det er gennemstegt og krymmeligt.",
+        "Tilsæt strimlet gulerod, broccolibuketter, ingefær og hvidløg, og wok 5-6 minutter.",
+        "Vend sojasovs i, og server over riset."
+      ],
+      "koekken": "asiatisk"
+    },
+    {
+      "navn": "Pasta med chorizo, tomat og broccoli",
+      "beskrivelse": "Krydret chorizo, tomatsovs og grønne buketter.",
+      "niveau": "student",
+      "kategori": "pasta",
+      "tid_minutter": 30,
+      "spis_tidligt": false,
+      "ingredienser": [
+        [
+          "chorizo",
+          120,
+          "g",
+          0,
+          [
+            "R42"
+          ]
+        ],
+        [
+          "broccoli",
+          1,
+          "stk",
+          0,
+          [
+            "R19"
+          ]
+        ],
+        [
+          "hakkede tomater",
+          800,
+          "g",
+          1,
+          []
+        ],
+        [
+          "pasta",
+          400,
+          "g",
+          1,
+          []
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "hvidløg",
+          2,
+          "fed",
+          1,
+          []
+        ],
+        [
+          "parmesan",
+          40,
+          "g",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "fremgangsmaade": [
+        "Kog pasta efter anvisningen, og kog broccolibuketter med de sidste 3 minutter.",
+        "Steg tern af chorizo sprøde i en gryde, og svits løg og hvidløg med.",
+        "Tilsæt hakkede tomater, og simr 12 minutter.",
+        "Vend pasta og broccoli i sovsen, og server med parmesan."
+      ],
+      "koekken": "italiensk"
+    },
+    {
+      "navn": "Pasta med røget laks, broccoli og creme fraiche",
+      "beskrivelse": "Cremet pasta med røget laks og friske grønne buketter.",
+      "niveau": "student",
+      "kategori": "pasta",
+      "tid_minutter": 25,
+      "spis_tidligt": false,
+      "ingredienser": [
+        [
+          "røget laks",
+          300,
+          "g",
+          0,
+          [
+            "R46"
+          ]
+        ],
+        [
+          "broccoli",
+          1,
+          "stk",
+          0,
+          [
+            "R19"
+          ]
+        ],
+        [
+          "creme fraiche",
+          2,
+          "dl",
+          0,
+          [
+            "R59"
+          ]
+        ],
+        [
+          "pasta",
+          400,
+          "g",
+          1,
+          []
+        ],
+        [
+          "citron",
+          1,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "dild",
+          1,
+          "bundt",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "fremgangsmaade": [
+        "Kog pasta efter anvisningen, og kog broccoli med de sidste 3 minutter.",
+        "Rør creme fraiche med citronsaft, dild, salt og peber.",
+        "Vend pasta og broccoli med saucen, og top med strimler af røget laks.",
+        "Server straks."
+      ],
+      "koekken": "italiensk"
+    },
+    {
+      "navn": "Bagte kartofler med bacon, lagret ost og broccoli",
+      "beskrivelse": "Store bagte kartofler fyldt med sprød bacon, smeltet ost og grønt.",
+      "niveau": "student",
+      "kategori": "kartofler",
+      "tid_minutter": 70,
+      "spis_tidligt": false,
+      "ingredienser": [
+        [
+          "kartofler",
+          1200,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "bacon",
+          200,
+          "g",
+          0,
+          [
+            "R3"
+          ]
+        ],
+        [
+          "lagret ost",
+          150,
+          "g",
+          0,
+          [
+            "R40"
+          ]
+        ],
+        [
+          "broccoli",
+          1,
+          "stk",
+          0,
+          [
+            "R19"
+          ]
+        ],
+        [
+          "creme fraiche",
+          1,
+          "dl",
+          0,
+          [
+            "R59"
+          ]
+        ],
+        [
+          "purløg",
+          1,
+          "bundt",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "fremgangsmaade": [
+        "Tænd ovnen på 200 grader. Prik kartoflerne, og bag dem 50-60 minutter, til de er bløde.",
+        "Steg baconen sprød, og kog broccoli i 3 minutter.",
+        "Skær kartoflerne op, og fyld dem med creme fraiche, broccoli, revet ost og bacon.",
+        "Gratiner 5 minutter, og drys med purløg."
+      ],
+      "koekken": "amerikansk"
+    },
+    {
+      "navn": "Ovnbagte rødbeder og persillerod med lagret ost og appelsin",
+      "beskrivelse": "Farverig vegetarret med sød rodfrugt, appelsin og salte oste-flager.",
+      "niveau": "familie",
+      "kategori": "vegetar",
+      "tid_minutter": 55,
+      "spis_tidligt": false,
+      "ingredienser": [
+        [
+          "rødbeder",
+          600,
+          "g",
+          0,
+          [
+            "R9"
+          ]
+        ],
+        [
+          "persillerod",
+          400,
+          "g",
+          0,
+          [
+            "R25"
+          ]
+        ],
+        [
+          "lagret ost",
+          120,
+          "g",
+          0,
+          [
+            "R40"
+          ]
+        ],
+        [
+          "appelsin",
+          2,
+          "stk",
+          0,
+          [
+            "R64"
+          ]
+        ],
+        [
+          "hjertesalat",
+          2,
+          "stk",
+          0,
+          [
+            "R20"
+          ]
+        ],
+        [
+          "nødder",
+          50,
+          "g",
+          1,
+          []
+        ],
+        [
+          "olivenolie",
+          3,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "pasta",
+          300,
+          "g",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "fremgangsmaade": [
+        "Tænd ovnen på 200 grader. Skær rødbeder og persillerod i både, vend med olie og salt, og bag 40 minutter.",
+        "Kog pasta efter anvisningen.",
+        "Skær appelsiner i både, og pil hjertesalaten fra hinanden.",
+        "Vend pasta, rodfrugter, appelsin og salat sammen, og top med flager af ost og hakkede nødder."
+      ],
+      "koekken": "vegetar"
+    },
+    {
+      "navn": "Tunsalat-bowl med kartofler, hjertesalat og æg",
+      "beskrivelse": "Frisk bowl med tun, kogte æg og kartofler.",
+      "niveau": "student",
+      "kategori": "fisk",
+      "tid_minutter": 30,
+      "spis_tidligt": false,
+      "ingredienser": [
+        [
+          "tun",
+          300,
+          "g",
+          0,
+          [
+            "R43"
+          ]
+        ],
+        [
+          "hjertesalat",
+          2,
+          "stk",
+          0,
+          [
+            "R20"
+          ]
+        ],
+        [
+          "kartofler",
+          600,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "æg",
+          4,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "cherrytomater",
+          250,
+          "g",
+          1,
+          []
+        ],
+        [
+          "oliven",
+          100,
+          "g",
+          1,
+          []
+        ],
+        [
+          "olivenolie",
+          3,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "citron",
+          1,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "fremgangsmaade": [
+        "Kog kartoflerne møre i 15-20 minutter, og kog æggene hårdkogte i 9 minutter.",
+        "Skær kartofler i skiver, æg i både og tomater i halve.",
+        "Anret hjertesalat, kartofler, tomater, oliven, æg og drænet tun i skåle.",
+        "Dryp med olivenolie og citronsaft, og smag til."
+      ],
+      "koekken": "middelhav"
+    },
+    {
+      "navn": "Kalvespareribs med bagte kartofler og rødbeder",
+      "beskrivelse": "Møre kalveribs med glaze, kartofler og søde rødbeder.",
+      "niveau": "weekend",
+      "kategori": "kalv",
+      "tid_minutter": 120,
+      "spis_tidligt": false,
+      "ingredienser": [
+        [
+          "kalvespareribs",
+          1,
+          "kg",
+          0,
+          [
+            "R126"
+          ]
+        ],
+        [
+          "kartofler",
+          800,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "rødbeder",
+          500,
+          "g",
+          0,
+          [
+            "R9"
+          ]
+        ],
+        [
+          "honning",
+          2,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "sojasovs",
+          3,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "ketchup",
+          1,
+          "dl",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "fremgangsmaade": [
+        "Tænd ovnen på 160 grader. Salt ribsene, og bag dem tildækket med folie i 90 minutter.",
+        "Rør ketchup, honning og sojasovs til glaze, og pensl ribsene. Bag uden folie ved 200 grader i 15 minutter.",
+        "Skær kartofler og rødbeder i både, og bag dem ved siden af de sidste 40 minutter.",
+        "Server ribs med kartofler og rødbeder."
+      ],
+      "koekken": "amerikansk"
+    },
+    {
+      "som": "Æggekage med chorizo og kartofler",
+      "tilbud": {
+        "Aalbæk chorizo": [
+          "R42"
+        ],
+        "Alexandra kartofler": [
+          "R5"
+        ],
+        "økologisk mælk": [
+          "R59"
+        ],
+        "Schulstad Signaturbrød": [
+          "R48"
+        ]
+      }
+    },
+    {
+      "som": "Kartoffel-porresuppe med sprød bacon",
+      "tilbud": {
+        "kartofler": [
+          "R5"
+        ],
+        "bacon": [
+          "R3"
+        ],
+        "Schulstad Det Gode brød": [
+          "R48"
+        ]
+      }
+    },
+    {
+      "som": "Svinemørbrad i bacon med hasselbackkartofler",
+      "tilbud": {
+        "svinemørbrad": [
+          "R27"
+        ],
+        "bacon i skiver": [
+          "R3"
+        ],
+        "kartofler": [
+          "R5"
+        ]
+      }
+    },
+    {
+      "som": "Gammeldags brun kødsovs med kartofler og gulerødder",
+      "tilbud": {
+        "hakket oksekød 4-7 %": [
+          "R30"
+        ],
+        "Alexandra kartofler": [
+          "R5"
+        ],
+        "økologisk mælk": [
+          "R59"
+        ]
+      }
+    },
+    {
+      "som": "Laks med sellerimos og dildcreme",
+      "tilbud": {
+        "laksefilet med skind": [
+          "R13"
+        ],
+        "knoldselleri med top": [
+          "R26"
+        ],
+        "økologiske kartofler": [
+          "R5"
+        ],
+        "creme fraiche": [
+          "R59"
+        ]
+      }
+    },
+    {
+      "som": "Biksemad med spejlæg",
+      "tilbud": {
+        "hakket oksekød 15-18 %": [
+          "R30"
+        ],
+        "kartofler": [
+          "R5"
+        ]
+      }
+    },
+    {
+      "som": "Pastinaksuppe med sprød bacon og surdejsbrød",
+      "tilbud": {
+        "Steff Houlberg bacon": [
+          "R3"
+        ],
+        "Schulstad levebrød": [
+          "R48"
+        ]
+      }
+    },
+    {
+      "som": "Svinemørbrad med svampesauce og kartoffelmos",
+      "tilbud": {
+        "Coop mørbrad af gris": [
+          "R27"
+        ],
+        "Coop portobellosvampe": [
+          "R123"
+        ]
+      }
+    },
+    {
+      "som": "Æggekage med bacon, kartofler og porre",
+      "tilbud": {
+        "bacon": [
+          "R3"
+        ],
+        "friske kartofler": [
+          "R5"
+        ],
+        "rugbrød": [
+          "R48"
+        ]
+      }
+    },
+    {
+      "som": "Frikadeller af grise- og kalvekød med broccoli og kartofler",
+      "tilbud": {
+        "Madværket hakket grise- og kalvekød": [
+          "R29"
+        ],
+        "danske kartofler": [
+          "R5"
+        ],
+        "broccoli": [
+          "R19"
+        ]
+      }
+    },
+    {
+      "navn": "Laks med soja og honning, ris og broccoli",
+      "beskrivelse": "Mørbagt laks med blank sojaglasur, serveret med ris og dampet broccoli.",
+      "kategori": "fisk",
+      "koekken": "asiatisk",
+      "tid_minutter": 30,
+      "spis_tidligt": true,
+      "fremgangsmaade": [
+        "Tænd ovnen på 200 °C. Rør soja, honning, revet ingefær og hvidløg til en glasur, og hæld halvdelen over i en lille kasserolle.",
+        "Smør et fad med olie, læg laksen i, og pensl den med glasuren fra skålen. Bag i 12-15 minutter.",
+        "Kog risene, og damp eller kog broccolien i 3 minutter.",
+        "Kog glasuren i kasserollen op i 1-2 minutter, til den er let sirupsagtig.",
+        "Server laksen med ris, broccoli og den kogte glasur."
+      ],
+      "niveau": "weekend",
+      "ingredienser": [
+        [
+          "laksefilet",
+          600,
+          "g",
+          0,
+          [
+            "R13"
+          ]
+        ],
+        [
+          "ris",
+          300,
+          "g",
+          0,
+          []
+        ],
+        [
+          "broccoli",
+          1,
+          "stk",
+          0,
+          [
+            "R19"
+          ]
+        ],
+        [
+          "sojasauce",
+          3,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "honning",
+          2,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "frisk ingefær",
+          20,
+          "g",
+          0,
+          []
+        ],
+        [
+          "hvidløg",
+          2,
+          "fed",
+          0,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Laks i fad med tomater, oliven og kartofler",
+      "beskrivelse": "Laks bagt på tomat og oliven – en nem middelhavsret i ét fad.",
+      "kategori": "fisk",
+      "koekken": "middelhav",
+      "tid_minutter": 40,
+      "spis_tidligt": true,
+      "fremgangsmaade": [
+        "Tænd ovnen på 200 °C. Kog kartoflerne møre, og skær dem i skiver.",
+        "Læg kartofler, halverede tomater og oliven i et fad, og vend med olie, hvidløg, krydderier og salt.",
+        "Læg laksen ovenpå, og pres citron over. Bag i 12-15 minutter.",
+        "Server direkte fra fadet."
+      ],
+      "niveau": "weekend",
+      "ingredienser": [
+        [
+          "laksefilet",
+          600,
+          "g",
+          0,
+          [
+            "R13"
+          ]
+        ],
+        [
+          "tomater",
+          300,
+          "g",
+          0,
+          []
+        ],
+        [
+          "oliven",
+          70,
+          "g",
+          0,
+          []
+        ],
+        [
+          "kartofler",
+          800,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "citron",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "hvidløg",
+          2,
+          "fed",
+          0,
+          []
+        ],
+        [
+          "tørret timian eller oregano",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Broccolisuppe med ost og brød",
+      "beskrivelse": "Grøn broccolisuppe med smeltet ost.",
+      "kategori": "vegetar",
+      "koekken": "vegetar",
+      "tid_minutter": 30,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Hak løget, og svits det i 1 spsk olie i 3 minutter. Tilsæt kartofler i tern, bouillon og 7 dl vand, og kog 10 minutter.",
+        "Tilsæt broccoli i buketter, og kog 5-6 minutter mere, til den er mør, men stadig grøn.",
+        "Blend suppen med flødeosten, og smag til med salt, peber og lidt muskat.",
+        "Server med baguette."
+      ],
+      "niveau": "student",
+      "ingredienser": [
+        [
+          "broccoli",
+          600,
+          "g",
+          0,
+          [
+            "R19"
+          ]
+        ],
+        [
+          "kartofler",
+          300,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "bouillon",
+          1,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "flødeost",
+          100,
+          "g",
+          0,
+          []
+        ],
+        [
+          "baguette",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "muskatnød",
+          0.5,
+          "tsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Pasta med røget laks, creme fraiche og citron",
+      "beskrivelse": "Cremet pasta med røget laks og citron – klar på 20 minutter.",
+      "kategori": "fisk",
+      "koekken": "italiensk",
+      "tid_minutter": 20,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Kog pastaen i saltet vand.",
+        "Rør creme fraiche med saft og revet skal fra citronen.",
+        "Vend pastaen med saucen, spinat og røget laks i strimler. Smag til med peber."
+      ],
+      "niveau": "student",
+      "ingredienser": [
+        [
+          "røget laks",
+          200,
+          "g",
+          0,
+          [
+            "R46"
+          ]
+        ],
+        [
+          "pasta",
+          400,
+          "g",
+          0,
+          []
+        ],
+        [
+          "creme fraiche",
+          200,
+          "g",
+          0,
+          [
+            "R59"
+          ]
+        ],
+        [
+          "citron",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "frisk spinat",
+          100,
+          "g",
+          0,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "sort peber",
+          1,
+          "tsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Spareribs med ovnkartofler og coleslaw",
+      "beskrivelse": "Møre ribs i ovnen med BBQ-glasur – tålmodighed der betaler sig.",
+      "kategori": "svin",
+      "koekken": "amerikansk",
+      "tid_minutter": 120,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Tænd ovnen på 160 °C. Træk den tynde hinde af ribbenenes underside. Gnid ribbene med salt, peber og paprika, læg dem i et fad, dæk med folie, og bag i 1½ time.",
+        "Efter 1 time: Skær kartoflerne i både, vend dem med olie og salt, og læg dem på en plade i ovnen ved siden af ribbene.",
+        "Rør ketchup og honning til en glasur. Tag folien af ribbene, pensl dem med glasuren, og skru op til 220 °C. Bag 20 minutter mere, til glasuren er klistret og kartoflerne er gyldne og møre.",
+        "Lav coleslaw: Snit hvidkålen fint, riv guleroden, og vend med creme fraiche, 1 spsk eddike, 1 tsk sukker, salt og peber. Lad den trække, mens ribbene bager.",
+        "Server ribs med kartofler og coleslaw."
+      ],
+      "niveau": "weekend",
+      "ingredienser": [
+        [
+          "spareribs",
+          1500,
+          "g",
+          0,
+          [
+            "R126"
+          ]
+        ],
+        [
+          "kartofler",
+          900,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "hvidkål",
+          300,
+          "g",
+          0,
+          []
+        ],
+        [
+          "gulerødder",
+          2,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "creme fraiche",
+          150,
+          "g",
+          0,
+          [
+            "R59"
+          ]
+        ],
+        [
+          "ketchup",
+          5,
+          "spsk",
+          0,
+          []
+        ],
+        [
+          "honning eller sukker",
+          2,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "paprika",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "eddike",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "sukker",
+          1,
+          "tsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Sticky ribs med ris og agurk",
+      "beskrivelse": "Møre ribs i sød-salt glasur med ris og frisk agurk.",
+      "kategori": "svin",
+      "koekken": "asiatisk",
+      "tid_minutter": 110,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Tænd ovnen på 160 °C. Træk den tynde hinde af ribbenenes underside, og krydr med salt og peber. Bag ribbene tildækket med folie i 1½ time.",
+        "Rør soja, honning, hvidløg og ingefær sammen til en glasur.",
+        "Tag folien af, pensl ribbene med glasuren, og skru op til 200 °C. Bag 15 minutter, og pensl en gang mere undervejs, til de er klistrede og blanke.",
+        "Kog risene. Skær agurken i tynde skiver, og vend med 1 spsk eddike, 1 tsk sukker og en knivspids salt.",
+        "Server ribs med ris og agurkesalat."
+      ],
+      "niveau": "weekend",
+      "ingredienser": [
+        [
+          "spareribs",
+          1100,
+          "g",
+          0,
+          [
+            "R126"
+          ]
+        ],
+        [
+          "ris",
+          300,
+          "g",
+          0,
+          []
+        ],
+        [
+          "agurk",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "soja",
+          4,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "honning",
+          3,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "hvidløg",
+          3,
+          "fed",
+          0,
+          []
+        ],
+        [
+          "ingefær",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "peber",
+          0.5,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "eddike",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "sukker",
+          1,
+          "tsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Spanske kødboller i tomatsauce",
+      "beskrivelse": "Saftige kødboller af hakket svinekød i en røget tomatsauce – serveres med brød.",
+      "kategori": "svin",
+      "koekken": "middelhav",
+      "tid_minutter": 45,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Rør kød med æg, rasp, krydderier, salt og peber. Rul små kødboller, og brun dem i olie.",
+        "Svits hakket løg og hvidløg, tilsæt paprika og tomater, og lad saucen simre i 10 minutter.",
+        "Læg kødbollerne i saucen, og lad dem simre under låg i 15 minutter.",
+        "Server med brød."
+      ],
+      "niveau": "student",
+      "ingredienser": [
+        [
+          "hakket svinekød",
+          500,
+          "g",
+          0,
+          [
+            "R29"
+          ]
+        ],
+        [
+          "hakkede tomater",
+          2,
+          "dåse",
+          0,
+          []
+        ],
+        [
+          "brød",
+          1,
+          "stk",
+          0,
+          [
+            "R48"
+          ]
+        ],
+        [
+          "æg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "hvidløg",
+          2,
+          "fed",
+          0,
+          []
+        ],
+        [
+          "paprika (røget) og spidskommen",
+          2,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "rasp eller hvedemel",
+          3,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Broccoligratin med ost og kartofler",
+      "beskrivelse": "Broccoli og kartofler bagt i cremet ostesauce med sprød top.",
+      "kategori": "vegetar",
+      "koekken": "vegetar",
+      "tid_minutter": 60,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Tænd ovnen på 200 °C. Skær kartofler i tynde skiver og broccoli i buketter.",
+        "Varm madlavningsfløde med knust hvidløg, muskat, salt og peber.",
+        "Lag kartofler og broccoli i et smurt fad, hæld saucen over, og drys med ost.",
+        "Dæk med folie, og bag 25 minutter. Tag folien af, og bag 20 minutter mere, til kartoflerne er møre, og osten er gylden."
+      ],
+      "niveau": "student",
+      "ingredienser": [
+        [
+          "broccoli",
+          2,
+          "stk",
+          0,
+          [
+            "R19"
+          ]
+        ],
+        [
+          "kartofler",
+          700,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "madlavningsfløde",
+          330,
+          "ml",
+          0,
+          []
+        ],
+        [
+          "revet ost",
+          200,
+          "g",
+          0,
+          []
+        ],
+        [
+          "hvidløg",
+          2,
+          "fed",
+          0,
+          []
+        ],
+        [
+          "muskatnød",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Fisk i tomatsauce med kapers og kartofler",
+      "beskrivelse": "Hvid fisk bagt i en frisk tomatsauce med oliven og kapers – italiensk fiskeret i ét fad.",
+      "kategori": "fisk",
+      "koekken": "italiensk",
+      "tid_minutter": 35,
+      "spis_tidligt": true,
+      "fremgangsmaade": [
+        "Tænd ovnen på 200 °C, og sæt kartoflerne over at koge.",
+        "Svits hakket løg og hvidløg i olie, tilsæt tomater, oliven og kapers, og lad saucen koge ind i 8 minutter. Kom den i et ovnfast fad.",
+        "Læg fisken ovenpå, krydr med salt, peber og citronskal, og bag i 12-15 minutter.",
+        "Server med kartoflerne og citronbåde."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "fiskefilet",
+          600,
+          "g",
+          0,
+          [
+            "R12"
+          ]
+        ],
+        [
+          "hakkede tomater",
+          2,
+          "dåse",
+          0,
+          []
+        ],
+        [
+          "oliven",
+          60,
+          "g",
+          0,
+          []
+        ],
+        [
+          "kartofler",
+          800,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "hvidløg",
+          2,
+          "fed",
+          0,
+          []
+        ],
+        [
+          "citron",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "kapers",
+          2,
+          "spsk",
+          0,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Nakkesteaks med coleslaw og ovnkartofler",
+      "beskrivelse": "Saftige nakkesteaks med cremet coleslaw og krydrede ovnkartofler.",
+      "kategori": "svin",
+      "koekken": "amerikansk",
+      "tid_minutter": 45,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Skær kartoflerne i både, vend dem med olie og paprika, og bag dem ved 220 grader i 35 minutter.",
+        "Riv kål og gulerødder, og vend dem med creme fraiche, 1 spsk eddike, 1 tsk sukker og salt til coleslaw. Lad den trække, mens resten laves.",
+        "Skær nakken i ca. 2 cm tykke steaks, krydr med salt og peber, og steg dem i 1 spsk olie ved middelhøj varme i 4-5 minutter på hver side, til de er gennemstegte.",
+        "Server steaks med coleslaw og kartofler."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "nakkefilet",
+          800,
+          "g",
+          0,
+          [
+            "R17"
+          ]
+        ],
+        [
+          "hvidkål",
+          400,
+          "g",
+          0,
+          []
+        ],
+        [
+          "gulerødder",
+          2,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "creme fraiche",
+          100,
+          "g",
+          0,
+          [
+            "R59"
+          ]
+        ],
+        [
+          "kartofler",
+          1000,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "paprika",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "eddike",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "sukker",
+          1,
+          "tsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Wok med andebryst, broccoli og nudler",
+      "beskrivelse": "Hurtig wok med tynde skiver andebryst, grønt og nudler i sojasauce.",
+      "kategori": "and",
+      "koekken": "asiatisk",
+      "tid_minutter": 30,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Skær andebrystet i tynde skiver, og steg dem sprøde i en tør wok, til fedtet er stegt ud. Tag dem op.",
+        "Kog nudlerne efter pakken.",
+        "Steg broccoli, hvidløg og ingefær i lidt af andefedtet i 4 minutter.",
+        "Vend nudler og and i, og smag til med sojasauce."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "andebryst",
+          500,
+          "g",
+          0,
+          [
+            "R11"
+          ]
+        ],
+        [
+          "broccoli",
+          300,
+          "g",
+          0,
+          [
+            "R19"
+          ]
+        ],
+        [
+          "nudler",
+          250,
+          "g",
+          0,
+          []
+        ],
+        [
+          "frisk ingefær",
+          15,
+          "g",
+          0,
+          []
+        ],
+        [
+          "sojasauce",
+          3,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "hvidløg",
+          2,
+          "fed",
+          0,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Kyllingefrikadeller med tzatziki og kartofler",
+      "beskrivelse": "Lette frikadeller af hakket kylling med hjemmelavet tzatziki af skyr og agurk.",
+      "kategori": "kylling",
+      "koekken": "middelhav",
+      "tid_minutter": 40,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Ælt kylling, æg, havregryn, 1 dl vand, oregano, paprika, salt og peber sammen, og lad farsen hvile 10 minutter. Form frikadeller.",
+        "Bag dem på bagepapir ved 200 grader i 20 minutter, til de er gennemstegte, eller steg dem i olie 5 minutter på hver side.",
+        "Kog kartoflerne møre.",
+        "Riv agurken, pres væden ud, og rør den med skyr, knust hvidløg, 1 tsk eddike og salt til tzatziki. Server til frikadeller og kartofler."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "hakket kylling",
+          600,
+          "g",
+          0,
+          [
+            "R29"
+          ]
+        ],
+        [
+          "æg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "havregryn",
+          4,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "kartofler",
+          800,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "skyr",
+          200,
+          "g",
+          0,
+          []
+        ],
+        [
+          "agurk",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "hvidløg",
+          2,
+          "fed",
+          0,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "oregano",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "paprika",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "eddike",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Pestobagt laks med cherrytomater, grønne bønner og små kartofler",
+      "beskrivelse": "Laks bagt under et lag grøn pesto sammen med søde tomater, bønner og kartofler – hele retten på én bageplade.",
+      "kategori": "fisk",
+      "koekken": "italiensk",
+      "tid_minutter": 45,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Tænd ovnen på 200 grader. Halvér kartoflerne, vend dem med 2 spsk olie og salt, og bag dem på en bageplade i 20 minutter.",
+        "Nip bønnerne. Skub kartoflerne lidt til side, og læg bønner og tomater på pladen. Vend dem i olien, og drys med salt.",
+        "Læg laksestykkerne midt på pladen, krydr med salt og peber, og smør et tykt lag pesto på hvert stykke.",
+        "Bag det hele i 12-15 minutter mere, til laksen er lys og fast og let kan skilles i flager.",
+        "Pres citronsaft over, og server direkte fra pladen."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "laksefilet",
+          600,
+          "g",
+          0,
+          [
+            "R13"
+          ]
+        ],
+        [
+          "små kartofler",
+          800,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "cherrytomater",
+          400,
+          "g",
+          0,
+          []
+        ],
+        [
+          "grønne bønner",
+          300,
+          "g",
+          0,
+          []
+        ],
+        [
+          "pesto",
+          1,
+          "glas",
+          0,
+          []
+        ],
+        [
+          "citron",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Ovnbagt fish and chips med ærtemos og remoulade",
+      "beskrivelse": "Sprød ovnbagt fisk i rasp med kartoffelbåde, cremet ærtemos og remoulade.",
+      "kategori": "fisk",
+      "koekken": "amerikansk",
+      "tid_minutter": 50,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Tænd ovnen på 220 grader. Skær kartoflerne i både, vend dem med 3 spsk olie og salt, og bag dem på en bageplade i 35-40 minutter, til de er gyldne og møre. Vend dem halvvejs.",
+        "Skær fisken i 4 stykker, og krydr med salt og peber. Vend dem i mel, derefter i sammenpisket æg, og til sidst i rasp blandet med 2 spsk olie.",
+        "Læg fisken på en separat bageplade med bagepapir, og bag den de sidste 12-15 minutter, til den er gylden og kan skilles i flager.",
+        "Kog ærterne 3 minutter i letsaltet vand. Mos dem groft med 1 spsk olie, citronsaft, salt og peber.",
+        "Server fisk og kartoffelbåde med ærtemos, remoulade og citronbåde."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "torskefilet",
+          700,
+          "g",
+          0,
+          [
+            "R12"
+          ]
+        ],
+        [
+          "kartofler",
+          1000,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "ærter",
+          400,
+          "g",
+          0,
+          []
+        ],
+        [
+          "rasp",
+          100,
+          "g",
+          0,
+          []
+        ],
+        [
+          "æg",
+          2,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "hvedemel",
+          3,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "remoulade",
+          6,
+          "spsk",
+          0,
+          []
+        ],
+        [
+          "citron",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "olie",
+          6,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Svinekød i soja med ris og broccoli",
+      "beskrivelse": "Hurtig wok med svinemørbrad, soja og broccoli.",
+      "kategori": "svin",
+      "koekken": "asiatisk",
+      "tid_minutter": 30,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Kog risene. Skær mørbraden i strimler, og steg den i olie.",
+        "Tilsæt broccoli, hvidløg og ingefær, og steg 4 minutter.",
+        "Hæld soja og lidt vand over, og lad det simre 2 minutter. Server med ris."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "svinemørbrad",
+          500,
+          "g",
+          0,
+          [
+            "R27"
+          ]
+        ],
+        [
+          "ris",
+          300,
+          "g",
+          0,
+          []
+        ],
+        [
+          "broccoli",
+          400,
+          "g",
+          0,
+          [
+            "R19"
+          ]
+        ],
+        [
+          "soja",
+          4,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "hvidløg",
+          2,
+          "fed",
+          0,
+          []
+        ],
+        [
+          "ingefær",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Fiskesuppe med laks, tomat og kartofler",
+      "beskrivelse": "Cremet middelhavsinspireret suppe med laks, tomat og kartofler.",
+      "kategori": "fisk",
+      "koekken": "middelhav",
+      "tid_minutter": 35,
+      "spis_tidligt": true,
+      "fremgangsmaade": [
+        "Svits hakket løg, porre og hvidløg i olie. Tilsæt kartofler i tern, tomater, bouillon og 8 dl vand, og kog i 15 minutter.",
+        "Rør fløden i, og smag til.",
+        "Skær laksen i tern, og lad den trække i den varme suppe i 4-5 minutter.",
+        "Drys med hakket dild."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "laksefilet",
+          400,
+          "g",
+          0,
+          [
+            "R13"
+          ]
+        ],
+        [
+          "hakkede tomater",
+          1,
+          "dåse",
+          0,
+          []
+        ],
+        [
+          "kartofler",
+          500,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "piskefløde",
+          200,
+          "ml",
+          0,
+          []
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "porre",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "fiskebouillon eller hønsebouillon",
+          2,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "hvidløg",
+          2,
+          "fed",
+          0,
+          []
+        ],
+        [
+          "frisk dild eller persille",
+          1,
+          "bundt",
+          0,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Mørbrad med baconsvøb og kartofler",
+      "beskrivelse": "Svinemørbrad svøbt i bacon, ovnbagt og serveret med brun sovs.",
+      "kategori": "svin",
+      "koekken": "dansk",
+      "tid_minutter": 50,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Varm ovnen op til 200 grader. Krydr mørbraden, og pak den ind i bacon. Brun den hurtigt i smør på panden, og steg den i fad i 25-30 minutter, til kernetemperaturen er 65-68 grader. Lad den hvile 10 minutter.",
+        "Kog kartoflerne.",
+        "Sovs: Svits hakket løg i smør, rør mel i, og spæd med stegefond og ca. 4 dl vand med bouillon. Kog 5 minutter, og smag til med salt og peber.",
+        "Skær kødet i skiver, og server med sovs og kartofler."
+      ],
+      "niveau": "weekend",
+      "ingredienser": [
+        [
+          "svinemørbrad",
+          600,
+          "g",
+          0,
+          [
+            "R27"
+          ]
+        ],
+        [
+          "bacon i skiver",
+          150,
+          "g",
+          0,
+          [
+            "R3"
+          ]
+        ],
+        [
+          "kartofler",
+          900,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "bouillon",
+          1,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "hvedemel",
+          2,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "smør",
+          30,
+          "g",
+          0,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "sort peber",
+          1,
+          "tsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Fyldte kartofler med hakket oksekød og ost",
+      "beskrivelse": "Bagte kartofler fyldt med krydret kød og smeltet ost.",
+      "kategori": "okse",
+      "koekken": "amerikansk",
+      "tid_minutter": 60,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Tænd ovnen på 200 °C. Prik kartoflerne med en gaffel, gnid dem med lidt olie og salt, og bag dem i 50 minutter.",
+        "Brun kød og hakket løg i olie med paprika og spidskommen, til kødet er gennemstegt. Tilsæt tomater, salt og peber, og lad det simre uden låg i 10-15 minutter, til det er tykt.",
+        "Skær kartoflerne op, og fyld dem med kødsovs. Drys med ost, og gratinér i 5 minutter, til osten er smeltet."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "hakket oksekød",
+          500,
+          "g",
+          0,
+          [
+            "R30"
+          ]
+        ],
+        [
+          "kartofler (store)",
+          4,
+          "stk",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "revet ost",
+          150,
+          "g",
+          0,
+          []
+        ],
+        [
+          "hakkede tomater",
+          1,
+          "dåse",
+          0,
+          []
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "paprika",
+          2,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "spidskommen",
+          1,
+          "tsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Ovnbagt torsk med broccoli og kartofler",
+      "beskrivelse": "Mør torsk med citron i ovnen, serveret med kartofler og grønt.",
+      "kategori": "fisk",
+      "koekken": "dansk",
+      "tid_minutter": 35,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Skræl kartoflerne, og kog dem møre i saltet vand, ca. 20 minutter.",
+        "Tænd ovnen på 200 °C. Læg fiskefileterne i en ildfast form smurt med olie, og drys med salt, peber og halvdelen af citronsaften.",
+        "Bag i 12-15 minutter, til fisken kan skilles i flager.",
+        "Damp eller kog broccolien i 4-5 minutter.",
+        "Smelt smørret, og rør resten af citronsaften i. Server torsk, kartofler og broccoli med citronsmørret over."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "torskefilet",
+          700,
+          "g",
+          0,
+          [
+            "R12"
+          ]
+        ],
+        [
+          "kartofler",
+          800,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "broccoli",
+          500,
+          "g",
+          0,
+          [
+            "R19"
+          ]
+        ],
+        [
+          "citron",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "smør",
+          40,
+          "g",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Frikadeller af gris og kalv med kartoffelmos",
+      "beskrivelse": "Møre frikadeller med cremet kartoffelmos og brun sovs.",
+      "kategori": "svin",
+      "koekken": "dansk",
+      "tid_minutter": 45,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Rør farsen med revet løg, æg, 2 spsk mel, 1 dl mælk, salt og peber. Lad den hvile 15 minutter i køleskabet.",
+        "Kog kartoflerne møre i letsaltet vand (ca. 20 minutter).",
+        "Form frikadeller med en våd ske, og steg dem i smør ved middel varme 4-5 minutter pr. side, til de er brune og gennemstegte (kernetemperatur 75 °C). Tag dem op, og hold dem varme.",
+        "Mos kartoflerne med smør, resten af mælken og salt.",
+        "Sovs: Rør 1 spsk mel i pandefonden, og hæld 4 dl vand med bouillonterningen i under omrøring. Lad den koge 5 minutter, og smag til med salt og peber.",
+        "Server frikadeller med mos og sovs."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "hakket grise- og kalvekød",
+          500,
+          "g",
+          0,
+          [
+            "R29"
+          ]
+        ],
+        [
+          "kartofler",
+          1000,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "æg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "mælk",
+          200,
+          "ml",
+          0,
+          [
+            "R59"
+          ]
+        ],
+        [
+          "hvedemel",
+          3,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "bouillon",
+          1,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "smør",
+          30,
+          "g",
+          0,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Chorizo-kartofler med spejlæg",
+      "beskrivelse": "Tapas-hygge: stegte kartofler med chorizo, peberfrugt og spejlæg.",
+      "kategori": "svin",
+      "koekken": "middelhav",
+      "tid_minutter": 35,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Skær kartoflerne i tern, og steg dem møre og gyldne i olie (ca. 15 minutter).",
+        "Tilsæt chorizo i skiver, løg og peberfrugt, og steg 5 minutter.",
+        "Krydr med paprika og salt.",
+        "Steg spejlæg, og læg dem ovenpå."
+      ],
+      "niveau": "student",
+      "ingredienser": [
+        [
+          "chorizo",
+          200,
+          "g",
+          0,
+          [
+            "R42"
+          ]
+        ],
+        [
+          "kartofler",
+          800,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "peberfrugt",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "æg",
+          4,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "paprika",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Andebryst med appelsinsauce og kartoffelmos",
+      "beskrivelse": "Sprødstegt andebryst med frisk appelsinsauce og blød kartoffelmos.",
+      "kategori": "and",
+      "koekken": "dansk",
+      "tid_minutter": 45,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Tag andebrystene ud af køleskabet 20 minutter før. Rids skindet i et tern-mønster, og krydr med salt og peber.",
+        "Læg andebrystene med skindsiden nedad i en kold pande, og steg ved middel varme 8-10 minutter, til skindet er gyldent og sprødt. Vend, og steg 3-4 minutter på kødsiden (kernetemperatur ca. 58 °C for lyserød, 65 °C for gennemstegt). Lad dem hvile under staniol i 5-10 minutter.",
+        "Kog de skrællede kartofler møre i letsaltet vand (ca. 20 minutter), og most dem med smør, mælk, salt og peber.",
+        "Hæld alt fedtet fra panden på nær 1 spsk. Pres appelsinerne, og kog saften ind til det halve. Smag til med 1 tsk sukker, 1 spsk eddike, salt og peber.",
+        "Skær andebrystet i skiver, og server med mos og sauce."
+      ],
+      "niveau": "weekend",
+      "ingredienser": [
+        [
+          "andebryst",
+          700,
+          "g",
+          0,
+          [
+            "R10"
+          ]
+        ],
+        [
+          "kartofler",
+          1000,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "appelsiner",
+          2,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "smør",
+          50,
+          "g",
+          0,
+          []
+        ],
+        [
+          "mælk",
+          100,
+          "ml",
+          0,
+          [
+            "R59"
+          ]
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "sukker",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "eddike",
+          1,
+          "spsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Fiskeburgere med sprød torsk, rødkålsslaw og kartoffelbåde",
+      "beskrivelse": "Sprødpaneret torsk i burgerbolle med syrlig rødkålsslaw og remoulade – med ovnbagte kartoffelbåde til.",
+      "kategori": "fisk",
+      "koekken": "amerikansk",
+      "tid_minutter": 45,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Tænd ovnen på 220 grader. Skær kartoflerne i både, vend dem med 2 spsk olie og salt, og bag dem i 35 minutter, til de er gyldne. Vend dem undervejs.",
+        "Snit rødkålen fint, og riv gulerødderne. Vend dem med creme fraiche, saften fra en halv citron og salt til en slaw.",
+        "Skær fisken i 4 stykker, og krydr med salt og peber. Vend dem i mel, så i sammenpisket æg og til sidst i rasp.",
+        "Steg fisken i 3 spsk olie på en pande ved middel varme, 3-4 minutter på hver side, til raspen er gylden og fisken er hvid og fast hele vejen igennem.",
+        "Lun bollerne i ovnen. Saml burgerne med remoulade, fisk og en god håndfuld slaw. Server med kartoffelbåde, resten af slawen og citronbåde."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "torskefilet",
+          600,
+          "g",
+          0,
+          [
+            "R12"
+          ]
+        ],
+        [
+          "burgerboller",
+          4,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "kartofler",
+          800,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "rødkål",
+          300,
+          "g",
+          0,
+          []
+        ],
+        [
+          "gulerødder",
+          2,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "creme fraiche",
+          100,
+          "g",
+          0,
+          [
+            "R59"
+          ]
+        ],
+        [
+          "rasp",
+          80,
+          "g",
+          0,
+          []
+        ],
+        [
+          "æg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "remoulade",
+          4,
+          "spsk",
+          0,
+          []
+        ],
+        [
+          "hvedemel",
+          3,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "citron",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Helstegt kylling med kartofler og sovs",
+      "beskrivelse": "Sprød helstegt kylling med ovnkartofler og hjemmelavet sovs.",
+      "kategori": "kylling",
+      "koekken": "dansk",
+      "tid_minutter": 100,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Varm ovnen op til 200 grader. Gnid kyllingen med smør, salt og peber, og læg den i et fad med løg og gulerødder.",
+        "Steg i 70-80 minutter, til saften fra låret er klar. Tilsæt kartofler i både de sidste 45 minutter.",
+        "Tag kyllingen op, og lad den hvile 10 minutter under staniol.",
+        "Sovs: Hæld stegefonden fra fadet i en gryde (øs fedtet af), og tilsæt 4 dl vand og bouillon. Rør melet ud i 1 dl koldt vand, pisk det i, og lad sovsen koge 5 minutter. Smag til med salt og peber.",
+        "Skær kyllingen ud, og server med kartofler og sovs."
+      ],
+      "niveau": "weekend",
+      "ingredienser": [
+        [
+          "hel kylling",
+          1500,
+          "g",
+          0,
+          [
+            "R8"
+          ]
+        ],
+        [
+          "kartofler",
+          1000,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "gulerødder",
+          3,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "løg",
+          2,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "smør",
+          30,
+          "g",
+          0,
+          []
+        ],
+        [
+          "hvedemel",
+          2,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "bouillon",
+          1,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "sort peber",
+          1,
+          "tsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Lasagne fra bunden",
+      "beskrivelse": "Lag på lag af kødsovs, cremet ostesauce og lasagneplader – perfekt til en søndag.",
+      "kategori": "okse",
+      "koekken": "italiensk",
+      "tid_minutter": 80,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Brun kødet med hakket løg og revet gulerod. Tilsæt tomater og oregano, og lad saucen simre i 25-30 minutter. Smag til med salt og peber.",
+        "Smelt smør, rør mel i, og spæd med mælk til en jævn hvid sauce. Smag til med salt og peber.",
+        "Lag kødsovs, lasagneplader og hvid sauce i et fad, og slut med hvid sauce og revet mozzarella.",
+        "Bag ved 200 °C i ca. 35 minutter, til toppen er gylden. Lad hvile 10 minutter før servering."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "hakket oksekød",
+          600,
+          "g",
+          0,
+          [
+            "R30"
+          ]
+        ],
+        [
+          "lasagneplader",
+          250,
+          "g",
+          0,
+          []
+        ],
+        [
+          "hakkede tomater",
+          2,
+          "dåse",
+          0,
+          []
+        ],
+        [
+          "mælk",
+          500,
+          "ml",
+          0,
+          [
+            "R59"
+          ]
+        ],
+        [
+          "mozzarella",
+          125,
+          "g",
+          0,
+          []
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "gulerødder",
+          2,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "smør",
+          40,
+          "g",
+          0,
+          []
+        ],
+        [
+          "hvedemel",
+          40,
+          "g",
+          1,
+          []
+        ],
+        [
+          "tørret oregano",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Pølseret med kartofler og tomatsovs",
+      "beskrivelse": "Hurtig panderet med pølser, kartofler og tomat.",
+      "kategori": "svin",
+      "koekken": "dansk",
+      "tid_minutter": 35,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Skær kartoflerne i tynde skiver (ca. 3 mm) og pølserne i stykker. Steg løg og kartofler i olie på en stor pande ved middelvarme i 12-15 minutter, til de er gyldne og næsten møre.",
+        "Tilsæt pølserne, tomaterne, 1 dl vand og 1 tsk paprika, og lad retten simre under låg i 10 minutter, til kartoflerne er møre.",
+        "Smag til med salt, peber og evt. en knivspids sukker."
+      ],
+      "niveau": "student",
+      "ingredienser": [
+        [
+          "pølser",
+          500,
+          "g",
+          0,
+          [
+            "R16"
+          ]
+        ],
+        [
+          "kartofler",
+          800,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "hakkede tomater",
+          1,
+          "dåse",
+          0,
+          []
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "sort peber",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "paprika",
+          1,
+          "tsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Cheeseburger-pasta med hakket oksekød",
+      "beskrivelse": "One-pot pasta med kød, tomat og ost – børnenes favorit.",
+      "kategori": "okse",
+      "koekken": "amerikansk",
+      "tid_minutter": 30,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Brun kød og løg i olie. Tilsæt tomater, bouillon og 6 dl vand.",
+        "Kom pastaen i, og lad den simre under omrøring i 12 minutter.",
+        "Rør ost i, til den smelter."
+      ],
+      "niveau": "student",
+      "ingredienser": [
+        [
+          "hakket oksekød",
+          500,
+          "g",
+          0,
+          [
+            "R30"
+          ]
+        ],
+        [
+          "pasta",
+          350,
+          "g",
+          0,
+          []
+        ],
+        [
+          "hakkede tomater",
+          1,
+          "dåse",
+          0,
+          []
+        ],
+        [
+          "revet ost",
+          150,
+          "g",
+          0,
+          []
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "bouillon",
+          1,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Moussaka med hakket oksekød og squash",
+      "beskrivelse": "Græsk ovnret med kødsauce, skiver af squash og en cremet toplag af ost.",
+      "kategori": "okse",
+      "koekken": "middelhav",
+      "tid_minutter": 80,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Skær squash i skiver, drys med salt, og lad dem trække 10 minutter. Dup dem tørre, og steg dem lysebrune i olie i omgange.",
+        "Brun kødet med hakket løg, tilsæt tomater, kanel og oregano, og lad det simre i 20 minutter. Smag til med salt og peber.",
+        "Lav en hvid sauce af smør, mel og mælk, smag til med salt og peber, og rør halvdelen af osten i.",
+        "Lag squash og kødsauce i et fad, hæld saucen over, drys med resten af osten, og bag ved 200 °C i 30 minutter."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "hakket oksekød",
+          500,
+          "g",
+          0,
+          [
+            "R30"
+          ]
+        ],
+        [
+          "squash",
+          2,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "hakkede tomater",
+          2,
+          "dåse",
+          0,
+          []
+        ],
+        [
+          "mælk",
+          400,
+          "ml",
+          0,
+          [
+            "R59"
+          ]
+        ],
+        [
+          "revet ost",
+          100,
+          "g",
+          0,
+          []
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "smør",
+          40,
+          "g",
+          0,
+          []
+        ],
+        [
+          "hvedemel",
+          40,
+          "g",
+          1,
+          []
+        ],
+        [
+          "kanel og oregano",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Karbonader med løgsovs og kartofler",
+      "beskrivelse": "Saftige karbonader af hakket svinekød med brun løgsovs.",
+      "kategori": "svin",
+      "koekken": "dansk",
+      "tid_minutter": 45,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Skræl kartoflerne, og kog dem i letsaltet vand i 20 minutter.",
+        "Bland fars med æg, rasp, 1 dl vand, salt og peber, og form 4-8 flade karbonader.",
+        "Steg karbonaderne i halvdelen af smørret 6-7 minutter på hver side, til de er gennemstegte og gyldne. Hold dem varme.",
+        "Steg løgskiverne i resten af smørret og lidt olie ved middel varme i 10 minutter, til de er dybt gyldne. Drys mel over, og rør rundt i 1 minut.",
+        "Tilsæt 5 dl vand og bouillon lidt ad gangen under omrøring, og lad sovsen koge i 5 minutter. Smag til med salt og peber.",
+        "Server karbonader med løgsovs og kartofler."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "hakket svinekød",
+          600,
+          "g",
+          0,
+          [
+            "R29"
+          ]
+        ],
+        [
+          "kartofler",
+          900,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "løg",
+          2,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "æg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "rasp",
+          3,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "bouillon",
+          1,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "hvedemel",
+          2,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "smør",
+          30,
+          "g",
+          0,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "sort peber",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Stegt ris med rejer og æg",
+      "beskrivelse": "Hurtig wokret med rejer, æg og grønt – brug gerne dagen-før-risene.",
+      "kategori": "fisk",
+      "koekken": "asiatisk",
+      "tid_minutter": 25,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Kog risene, og spred dem ud på en bakke, så de køler hurtigt af. Stil dem på køl, hvis de ikke bruges inden for ½ time (eller brug ris fra dagen før).",
+        "Snit peberfrugt, varm olien i en wok eller stor pande, og steg peberfrugt og ærter 3 minutter.",
+        "Skub grøntsagerne til siden, og røræg æggene i panden.",
+        "Tilsæt rejer og ris, og steg på høj varme 3-4 minutter, til rejerne er varme igennem (rå rejer skal være lyserøde og faste), og risene er lidt sprøde.",
+        "Smag til med sojasauce og peber."
+      ],
+      "niveau": "student",
+      "ingredienser": [
+        [
+          "rejer",
+          500,
+          "g",
+          0,
+          [
+            "R122"
+          ]
+        ],
+        [
+          "ris",
+          300,
+          "g",
+          0,
+          []
+        ],
+        [
+          "æg",
+          4,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "peberfrugt",
+          2,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "ærter",
+          200,
+          "g",
+          0,
+          []
+        ],
+        [
+          "sojasauce",
+          3,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "olie",
+          2,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "peber",
+          0.5,
+          "tsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Bagte kartofler med chili og ost",
+      "beskrivelse": "Store ovnkartofler fyldt med chili con carne-kød, ost og creme fraiche.",
+      "kategori": "okse",
+      "koekken": "amerikansk",
+      "tid_minutter": 75,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Tænd ovnen på 200 °C. Prik kartoflerne, gnid dem med olie og salt, og bag dem i ca. 60 minutter.",
+        "Brun kødet med hakket løg, tilsæt krydderier, tomater og bønner, og lad det simre i 20 minutter.",
+        "Skær et kryds i kartoflerne, og tryk dem op.",
+        "Fyld med chili, ost og en klat creme fraiche."
+      ],
+      "niveau": "student",
+      "ingredienser": [
+        [
+          "hakket oksekød",
+          400,
+          "g",
+          0,
+          [
+            "R30"
+          ]
+        ],
+        [
+          "kartofler (store)",
+          1200,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "hakkede tomater",
+          1,
+          "dåse",
+          0,
+          []
+        ],
+        [
+          "kidneybønner",
+          1,
+          "dåse",
+          0,
+          []
+        ],
+        [
+          "revet ost",
+          150,
+          "g",
+          0,
+          []
+        ],
+        [
+          "creme fraiche",
+          200,
+          "g",
+          0,
+          [
+            "R59"
+          ]
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "chilikrydderi og spidskommen",
+          2,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Nakkefilet i fad med sennepssauce og kartofler",
+      "beskrivelse": "Mør svinenakke i cremet sennepssauce, bagt i fad med kartofler.",
+      "kategori": "svin",
+      "koekken": "dansk",
+      "tid_minutter": 60,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Skær kartoflerne i både, og kog dem 8-10 minutter i letsaltet vand. Hæld vandet fra. Tænd ovnen på 200 °C.",
+        "Skær nakkefileten i skiver, krydr med salt og peber, og brun dem hurtigt i smør. Læg dem i et ildfast fad med skiveskåret løg og kartoflerne.",
+        "Rør fløde med sennep, og hæld over.",
+        "Bag ved 200 grader i 35 minutter, til kartoflerne er møre og kødet er gennemstegt."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "nakkefilet",
+          1000,
+          "g",
+          0,
+          [
+            "R17"
+          ]
+        ],
+        [
+          "kartofler",
+          1200,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "madlavningsfløde",
+          200,
+          "ml",
+          0,
+          []
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "grov sennep",
+          2,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "smør",
+          30,
+          "g",
+          0,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "sort peber",
+          1,
+          "tsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Ovnbagt fisk med citron og kartofler",
+      "beskrivelse": "Mild hvid fisk i ovnen med citron, persille og kartofler.",
+      "kategori": "fisk",
+      "koekken": "dansk",
+      "tid_minutter": 35,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Kog kartoflerne. Læg fisken i et smurt fad, og drys med salt, peber og citronsaft.",
+        "Bag ved 200 grader i 12-15 minutter. Smelt smør med persille.",
+        "Server fisken med persillesmør og kartofler."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "hvid fisk (fx torsk/sej)",
+          600,
+          "g",
+          0,
+          [
+            "R12"
+          ]
+        ],
+        [
+          "kartofler",
+          800,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "citron",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "persille",
+          1,
+          "bundt",
+          0,
+          []
+        ],
+        [
+          "smør",
+          40,
+          "g",
+          0,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "sort peber",
+          1,
+          "tsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Kalvegryde med svampe og kartofler",
+      "beskrivelse": "Mør kalvegryde med champignon og fløde, serveret med kartofler.",
+      "kategori": "okse",
+      "koekken": "dansk",
+      "tid_minutter": 100,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Brun kødet i smør i en gryde, og tilsæt hakket løg og skårne svampe.",
+        "Drys med mel, og rør bouillon og 4 dl vand i. Lad det simre under låg i 1 time.",
+        "Tilsæt fløden, og lad det småkoge 15 minutter. Kog kartoflerne.",
+        "Smag til med salt og peber, og server."
+      ],
+      "niveau": "weekend",
+      "ingredienser": [
+        [
+          "kalvekød i tern",
+          800,
+          "g",
+          0,
+          [
+            "R6"
+          ]
+        ],
+        [
+          "champignon",
+          300,
+          "g",
+          0,
+          []
+        ],
+        [
+          "kartofler",
+          800,
+          "g",
+          0,
+          [
+            "R5"
+          ]
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "madlavningsfløde",
+          200,
+          "ml",
+          0,
+          []
+        ],
+        [
+          "bouillon",
+          1,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "hvedemel",
+          2,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "smør",
+          30,
+          "g",
+          0,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "sort peber",
+          1,
+          "tsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    }
+  ]
 }
