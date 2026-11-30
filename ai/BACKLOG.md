@@ -82,6 +82,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Hvorfor: en test, der er beskrevet forkert, vildleder den næste, der skal rette den; hullerne i ris/kiks-tjekket er kendte.
   Accept: (1) en ris-ingrediens koblet til en kiksvare fejler, også for risnudler; (2) kommentaren er rettet; (3) advarslen i (c) vises; (4) kontrol.py BESTÅET.
   Ikke-mål: ændre priser, kobling eller 450 kr-grænsen.
+  Kontrol 2026-11-30: ai/2026-11-30-kontrol-rettelser AFVIST, procedural (før/efter-tal mangler i rapporten). Klassen er H (rører byg_retter.py), ikke A. Se ai/rapporter/2026-11-30-kontrol.md.
 
 ## Venter på Jonas / sikkerhedsagenten (tæller ikke med i de 15 åbne)
 Sikkerhedskravene ligger uændrede her. Kun klasse A-kontrollerne (L1, kontrollen i M5) kan holdet tage uden Jonas.
