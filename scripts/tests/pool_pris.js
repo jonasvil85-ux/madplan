@@ -1,9 +1,11 @@
 // Pris-loft i "Vælg selv": ingen ret, som pool() viser (butikkens egne retter OG biblioteksopskrifter), må koste over 450 kr for hele retten.
 // Regner på de LIVE datafiler i rodmappen (ikke den frosne kopi). Køres af kontrol.py. Brug: node pool_pris.js <rodmappe> [--kunstig]
-// --kunstig lægger en opskrift til 500 kr ind i bilka som rød-hold-prøve (testen skal da fejle).
-// Indlæser sidens EGEN JavaScript (ikoner.js, varer.js, pris.js, kategorier.js og scriptet i index.html) i en vm
-// med en minimal DOM-attrap og fastfrosset ur, og regner på en gemt kopi af data (fixtur/*.json.gz).
-// Brug: node regression.js <rodmappe> [fixturmappe]  -> skriver resultatet som JSON på stdout.
+// --kunstig lægger en opskrift med 40 gange så store mængder ind i alle butikkers pool som rød-hold-prøve (testen skal da fejle).
+// Indlæser sidens EGEN JavaScript (ikoner.js, varer.js, pris.js, kategorier.js og scriptet i index.html) i en vm med en minimal
+// DOM-attrap og fastfrosset ur, og kalder sidens pool() for hver butik på de LIVE datafiler (retter.json, opskrifter.json,
+// tilbudsliste.json, naering.json i rodmappen). Fejler, hvis en ret i pool() koster over 450 kr for hele retten.
+// Brug: node pool_pris.js <rodmappe> [--kunstig]. Med --kunstig lægges en opskrift med 40 gange så store mængder ind i
+// opskrifterne (rød-hold: testen skal da fejle).
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), zlib = require('zlib');
 const rod = path.resolve(process.argv[2] || '.');

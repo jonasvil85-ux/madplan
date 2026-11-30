@@ -47,6 +47,10 @@ if retter:
         L = b['retter']; tot += len(L)
         if len(L) < 40:
             fejl.append(f'{kode}: kun {len(L)} retter (mål: mindst 40)')
+        # Vegetarretter (kategori 'vegetar', som i kategorier.js): en kødfri uge kræver mindst 12 pr. butik – advarsel, ikke fejl
+        antal_veg = sum(1 for r in L if r.get('kategori') == 'vegetar')
+        if antal_veg < 12:
+            advarsler.append(f'{kode}: kun {antal_veg} vegetarretter (mål: mindst 12, så en kødfri uge kan laves)')
         navne = [r['navn'] for r in L]
         for n in {n for n in navne if navne.count(n) > 1}:
             fejl.append(f'{kode}: retten "{n}" findes to gange')

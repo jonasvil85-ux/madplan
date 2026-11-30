@@ -143,14 +143,16 @@ def daekning(t, maengde, enhed):
 
 # Forbudte par: (ingrediensord, ord der ikke må stå i tilbuddets titel). Fx "ris" må aldrig kobles til "Nordthy Mini ris- eller majskiks" (R101).
 # Ingrediensordet matches som helt ord eller ordslutning (basmatiris, jasminris), uden \b (æøå-sikkert); "gris" er ikke ris. Tilføj kun nye par, når en ny fejltype er fundet i data.
+# Efter ingrediensordet må der stå en kendt risvare (risnudler, rispapir, risotto), som også må aldrig kobles til riskiks.
 FORBUDTE_PAR = {'ris': 'kiks'}
+FORBUDT_SUFFIKS = r'(?:nudler|papir|otto)?'
 
 
 def forbudt_par(ingrediens, titel):
     """Returnerer (ingrediensord, titelord), hvis koblingen ingrediens -> tilbudstitel er et forbudt par, ellers None."""
     ing, tit = ingrediens.lower(), titel.lower()
     for ord_i, ord_t in FORBUDTE_PAR.items():
-        if re.search(r'(?<![a-zæøå])(?:[a-zæøå]*(?<!g))?' + re.escape(ord_i) + r'(?![a-zæøå])', ing) and ord_t in tit and ord_t not in ing:
+        if re.search(r'(?<![a-zæøå])(?:[a-zæøå]*(?<!g))?' + re.escape(ord_i) + FORBUDT_SUFFIKS + r'(?![a-zæøå])', ing) and ord_t in tit and ord_t not in ing:
             return ord_i, ord_t
     return None
 
