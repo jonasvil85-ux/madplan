@@ -44,7 +44,7 @@ const t = (ok, tekst) => { if (!ok) fejl.push(tekst); };
     p = await ny(sat); await p.goto(U); await klar(p); await vaelg(p);
     t(!(await skjult(p)), 'linjen vises ikke ved nye retter');
     const tekst = await p.innerText('#nyt-siden-sidst');
-    t(/^5 nye retter hos dine butikker siden sidst\./m.test(tekst), 'forkert tekst/tal: ' + tekst);
+    t(/^5 nye retter siden sidst\./m.test(tekst), 'forkert tekst/tal: ' + tekst);
     const m = await p.evaluate(() => ({ h: document.getElementById('nyt-siden-sidst').getBoundingClientRect().height, vs: document.documentElement.scrollWidth > innerWidth, knap: [...document.querySelectorAll('#nyt-siden-sidst button')].map(k => [k.offsetWidth, k.offsetHeight]) }));
     t(m.h <= 110, 'linjen er over 110 px høj: ' + m.h); t(!m.vs, 'vandret scroll'); t(m.knap.every(([w, h]) => w >= 44 && h >= 44), 'knapper under 44 px: ' + JSON.stringify(m.knap));
     // (2b) udskrift: linjen er skjult på indkøbssedlen, men synlig på skærmen
@@ -61,7 +61,7 @@ const t = (ok, tekst) => { if (!ok) fejl.push(tekst); };
       t(await p.evaluate(() => !!document.getElementById('sim-plads')), 'ugeforslaget (#sim-plads) mangler efter Se ugens forslag fra ' + trin);
     }
     // (2d) værste tilfælde: Kvickly / SuperBrugsen + Min Købmand + en tredje butik, tocifret antal; højde ≤ 110 px, højst to tekstlinjer, #sim-plads flyttes højst linjens højde
-    const vaerst = await p.evaluate(() => {
+    const maal = () => p.evaluate(() => {
       const ks = Object.keys(data.butikker); const valg = ['kvickly', 'minkoebmand', ...ks].filter((k, i, a) => data.butikker[k] && a.indexOf(k) === i).slice(0, 3);
       const g = JSON.parse(localStorage.getItem('mj-set')); for (const k of valg) g.n[k] = data.butikker[k].retter.map(r => r.navn).slice(12);
       localStorage.setItem('mj-set', JSON.stringify(g));
@@ -71,15 +71,22 @@ const t = (ok, tekst) => { if (!ok) fejl.push(tekst); };
       const r = el.getBoundingClientRect(); const tk = el.querySelector('.nyt-tekst');
       const lh = parseFloat(getComputedStyle(tk).lineHeight);
       el.hidden = true; const y0 = document.getElementById('sim-plads')?.getBoundingClientRect().top; el.hidden = false;
-      return { valg, h: r.height, linjer: Math.round(tk.getBoundingClientRect().height / lh), skub: y1 - y0, tekst: tk.innerText, vs: document.documentElement.scrollWidth > innerWidth };
+      return { valg, h: r.height, linjer: Math.round(tk.getBoundingClientRect().height / lh), skub: y1 - y0, tekst: tk.innerText, vs: document.documentElement.scrollWidth > innerWidth, knap: [...el.querySelectorAll('button')].map(k => [k.offsetWidth, k.offsetHeight]) };
     });
-    t(vaerst.valg.length === 3, 'værste tilfælde: fandt ikke tre butikker: ' + vaerst.valg);
-    t(/^12 nye retter/.test(vaerst.tekst) || /^\d\d nye retter/.test(vaerst.tekst), 'værste tilfælde: tallet er ikke tocifret: ' + vaerst.tekst);
-    t(vaerst.h <= 110, 'værste tilfælde: linjen er over 110 px høj: ' + vaerst.h);
-    t(vaerst.linjer <= 2, 'værste tilfælde: teksten fylder over to linjer: ' + vaerst.linjer);
-    t(vaerst.skub <= vaerst.h + 0.5, 'værste tilfælde: #sim-plads flyttes mere end linjens højde: ' + vaerst.skub + ' mod ' + vaerst.h);
-    t(!vaerst.vs, 'værste tilfælde: vandret scroll');
-    console.log('værste tilfælde (390 px): højde ' + vaerst.h + ' px, ' + vaerst.linjer + ' tekstlinje(r), #sim-plads flyttet ' + vaerst.skub + ' px');
+    // testen er uafhængig af maskinens skrifttyper: Google Fonts er blokeret, så der måles med reserveskrift; målt ved 390, 360 og 320 px
+    for (const bredde of [390, 360, 320]) {
+      await p.setViewportSize({ width: bredde, height: 844 }); await p.waitForTimeout(200); if (process.env.NYT_DEBUG) console.log(await p.evaluate(() => document.getElementById('nyt-siden-sidst').innerHTML + ' | ' + [...document.querySelectorAll('#nyt-siden-sidst *')].map(e => e.className + ':' + Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height)).join(' ')));
+      const vaerst = await maal(); const hv = bredde + ' px: ';
+      t(vaerst.valg.length === 3, hv + 'fandt ikke tre butikker: ' + vaerst.valg);
+      t(/^\d\d nye retter/.test(vaerst.tekst), hv + 'tallet er ikke tocifret: ' + vaerst.tekst);
+      t(vaerst.h <= 110, hv + 'linjen er over 110 px høj: ' + vaerst.h);
+      t(vaerst.linjer <= 2, hv + 'teksten fylder over to linjer: ' + vaerst.linjer);
+      t(vaerst.skub <= vaerst.h + 0.5, hv + '#sim-plads flyttes mere end linjens højde: ' + vaerst.skub + ' mod ' + vaerst.h);
+      t(!vaerst.vs, hv + 'vandret scroll');
+      t(vaerst.knap.every(([w, h]) => w >= 44 && h >= 44), hv + 'knapper under 44 px: ' + JSON.stringify(vaerst.knap));
+      console.log('værste tilfælde (' + bredde + ' px): højde ' + vaerst.h + ' px, ' + vaerst.linjer + ' tekstlinje(r), #sim-plads flyttet ' + vaerst.skub + ' px');
+    }
+    await p.setViewportSize({ width: 390, height: 844 });
     await p.evaluate(b => localStorage.setItem('mj-set', b), base); await vaelg(p);  // tilbage til én butik og den oprindelige baseline
     // (3) mindre end 3 nye: ingen linje
     await p.evaluate(() => { const g = JSON.parse(localStorage.getItem('mj-set')); const k = state.butikker[0]; g.n[k] = data.butikker[k].retter.map(r => r.navn).slice(2); localStorage.setItem('mj-set', JSON.stringify(g)); render(); });

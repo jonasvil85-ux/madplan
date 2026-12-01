@@ -828,12 +828,13 @@ html body #fb-fod a { color: var(--text-1); }
 .uge-besked button { border-color: var(--border); color: var(--text-2); }
 .nyt-linje { padding-bottom: 12px; }  /* afstanden til indholdet ligger INDE i linjens højde, så #sim-plads flyttes højst linjens egen højde */
 .nyt-linje[hidden] { display: none; }
-.nyt-indre { display: flex; align-items: center; gap: 4px 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius, 12px); padding: 8px 8px 8px 14px; font-size: 14px; line-height: 1.35; color: var(--text-2); }
+.nyt-indre { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius, 12px); padding: 8px 8px 8px 14px; font-size: 14px; line-height: 1.35; color: var(--text-2); }
 .nyt-indre b { color: var(--text-1); }
-.nyt-indre .nyt-tekst { flex: 1 1 0; min-width: 0; }
+.nyt-indre .nyt-tekst { flex: 1 1 150px; min-width: 0; }
 .nyt-indre button { flex: none; min-height: 44px; min-width: 44px; background: transparent; border: 1px solid var(--border); color: var(--text-2); border-radius: 8px; padding: 4px 10px; cursor: pointer; font: inherit; line-height: 1.2; }
 .nyt-indre button:focus-visible { outline: 2px solid var(--valgt); outline-offset: 2px; }
-.nyt-indre [data-nyt-se] { width: 86px; }  /* knaptekst brydes til to linjer, så teksten får plads til højst to linjer */
+.nyt-indre [data-nyt-se] { white-space: nowrap; }  /* bryder linjen, hvis der ikke er plads: knapperne får så egen række, teksten er stadig højst to linjer */
+.nyt-indre .nyt-knapper { display: flex; align-items: center; gap: 4px; margin-left: auto; flex: none; }  /* knapperne bryder sammen, aldrig én ad gangen */
 .nyt-indre .nyt-luk { font-size: 20px; line-height: 1; padding: 0; width: 44px; border-color: transparent; }
 
 /* fitness-søjlen: kraftig protein-del, tyndere kulhydrat og fedt, små mellemrum, kun sekundærfarven i trin */
@@ -1383,8 +1384,7 @@ function visNytLinje() {
   el.hidden = !nye;
   if (!nye) return;
   const tal = nye.antal > 99 ? '99+' : nye.antal;
-  const hvor = 'dine butikker';  // kort tekst: butiksnavne (fx Kvickly / SuperBrugsen) ville give flere linjer på 390 px
-  el.innerHTML = `<div class="nyt-indre"><span class="nyt-tekst"><b>${tal} nye retter</b> hos ${hvor} siden sidst.</span><button type="button" data-nyt-se>Se ugens forslag</button><button type="button" class="nyt-luk" data-nyt-luk aria-label="Luk">×</button></div>`;
+    el.innerHTML = `<div class="nyt-indre"><span class="nyt-tekst"><b>${tal} nye retter</b> siden sidst.</span><span class="nyt-knapper"><button type="button" data-nyt-se>Se ugens forslag</button><button type="button" class="nyt-luk" data-nyt-luk aria-label="Luk">×</button></span></div>`;
 }
 function lukNytLinje() {
   try { localStorage.setItem(SET_GEM, JSON.stringify(setNu())); } catch (e) { /* blokeret lager: linjen skjules blot nu */ }
