@@ -18,9 +18,9 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Ikke-mål: allergi-garantier (siden må aldrig love, at noget er allergensikkert); løg, laktose, fisk alene (senere trin); login-koden.
 - [ ] [UX] [A] Favoritter: gem retter med en stjerne (ROADMAP 5, trin 1; Ejer 2026-11-30)
   Krav: i "Vælg selv" har hvert retkort en stjerne, der gemmer retten som favorit. Øverst i listen kan man vise "Mine favoritter". Favoritter gemmes lokalt på enheden og kræver ikke konto.
-  Hvorfor: giver grund til at komme igen og spare tid på at finde den ret, familien kan lide. Gemte madplaner og forslag, der foretrækker favoritter, er senere trin.
-  Accept: (1) stjernen har tryk-flade mindst 44 px og virker med ét tryk; (2) favoritterne huskes efter genindlæsning; (3) "Mine favoritter" viser kun favoritter, og en tom liste siger, hvordan man får dem; (4) en favorit, som ikke findes i denne uges butik, vises ikke, men glemmes ikke; (5) ugeforslag, priser og indkøbsliste er uændrede (regression og før/efter-tal); (6) blokeret `localStorage` giver ingen fejl; (7) rører ikke `auth.js`; (8) Chromium-test; (9) designfil først.
-  Ikke-mål: konto-synkronisering, "foreslå favoritter oftere" (rører ugeforslaget, eget H-krav).
+  Hvorfor: giver grund til at komme igen og spare tid på at finde den ret, familien kan lide. HYPOTESE: favoritter øger genbesøg; kan først måles med hændelsesmålingen. Gemte madplaner og forslag, der foretrækker favoritter, er senere trin.
+  Accept: (1) stjernen har tryk-flade mindst 44 px og virker med ét tryk; (2) favoritterne huskes efter genindlæsning; (3) "Mine favoritter" viser kun favoritter, og en tom liste siger, hvordan man får dem; (4) en favorit, som ikke findes i denne uges butik, vises ikke i listen, men "Mine favoritter" siger i én linje, hvor mange gemte retter der ikke er med denne uge – de glemmes ikke; (4b) favoritter gemmes med rettens `navn`, ikke id-nummer (id'er er positionelle); (5) ugeforslag, priser og indkøbsliste er uændrede (regression og før/efter-tal); (6) blokeret `localStorage` giver ingen fejl; (7) rører ikke `auth.js`; (8) Chromium-test; (9) designfil først.
+  Ikke-mål: match af retter, der skifter navn; eksport/QR mellem enheder; konto-synkronisering, "foreslå favoritter oftere" (rører ugeforslaget, eget H-krav).
 - [ ] [DATA] [A] Flere vegetarretter, så en kødfri uge kan laves (ROADMAP 15; Ejer 2026-11-30)
   Krav: hver butik har mindst 12 aftensretter uden kød og fisk (kun med den butiks egne tilbud og ærlige priser). Groft talt har bilka 6, 365discount 7, netto 9 og Min Købmand 10 i dag (Ejerens ordsøgning, ikke en kontrol).
   Hvorfor: uden nok vegetarretter kan "Ingen kød eller fisk" ikke give et forslag i alle butikker; vegetar er også en vækstgruppe.
@@ -77,11 +77,12 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Hvorfor: fejl skal fanges automatisk og kunne læses.
   Accept: (1) `git status` ren efter kontrol.py; (2) ændret ingrediens uden genbygning og forældreløs mappe giver hver FEJLET; (3) ødelagt fixtur giver læsbar fejltekst; (4) kontrol.py BESTÅET.
   Ikke-mål: ændre siderne eller facit.
-- [ ] [TEST] [A] Små rettelser til kontrollen (Ejer 2026-11-30; samler kontrollantens opfølgning 2026-11-24/25/29)
+- [ ] [TEST] [H] Små rettelser til kontrollen (Ejer 2026-11-30; samler kontrollantens opfølgning 2026-11-24/25/29)
   Krav: (a) forbudt-par-tjekket (ris → kiks) dækker også risnudler, rispapir og risotto og er med i byggertesten; (b) kommentaren i `scripts/tests/pool_pris.js` beskriver, hvad testen faktisk gør (live data, 40 × mængder med `--kunstig`); (c) kontrol.py advarer, når en butik har under 12 vegetarretter.
   Hvorfor: en test, der er beskrevet forkert, vildleder den næste, der skal rette den; hullerne i ris/kiks-tjekket er kendte.
   Accept: (1) en ris-ingrediens koblet til en kiksvare fejler, også for risnudler; (2) kommentaren er rettet; (3) advarslen i (c) vises; (4) kontrol.py BESTÅET.
   Ikke-mål: ændre priser, kobling eller 450 kr-grænsen.
+  Ejer 2026-12-01: klassen er rettet til H (rører byg_retter.py). Rapporten skal have ugepris og indkøbslinjer for de 9 butikker (kontrollen afviste sidst kun på det).
   Kontrol 2026-11-30: ai/2026-11-30-kontrol-rettelser AFVIST, procedural (før/efter-tal mangler i rapporten). Klassen er H (rører byg_retter.py), ikke A. Se ai/rapporter/2026-11-30-kontrol.md.
 
 ## Venter på Jonas / sikkerhedsagenten (tæller ikke med i de 15 åbne)
