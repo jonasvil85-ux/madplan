@@ -77,7 +77,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Hvorfor: fejl skal fanges automatisk og kunne læses.
   Accept: (1) `git status` ren efter kontrol.py; (2) ændret ingrediens uden genbygning og forældreløs mappe giver hver FEJLET; (3) ødelagt fixtur giver læsbar fejltekst; (4) kontrol.py BESTÅET.
   Ikke-mål: ændre siderne eller facit.
-- [ ] [TEST] [H] Små rettelser til kontrollen (Ejer 2026-11-30; samler kontrollantens opfølgning 2026-11-24/25/29)
+- [x] [TEST] [H] Små rettelser til kontrollen (Ejer 2026-11-30; samler kontrollantens opfølgning 2026-11-24/25/29) (SLÅET SAMMEN 2026-12-01 af kontrollanten: ai/2026-12-01-kontrol-rettelser, merge 3b5455b, forsøg 2. Opfølgning: sammensatte former som "risnudelsalat" fanges ikke; vegetar-advarslen bør bruge kostvalgets ordliste, når den findes – se ai/rapporter/2026-12-01-kontrol.md)
   Krav: (a) forbudt-par-tjekket (ris → kiks) dækker også risnudler, rispapir og risotto og er med i byggertesten; (b) kommentaren i `scripts/tests/pool_pris.js` beskriver, hvad testen faktisk gør (live data, 40 × mængder med `--kunstig`); (c) kontrol.py advarer, når en butik har under 12 vegetarretter.
   Hvorfor: en test, der er beskrevet forkert, vildleder den næste, der skal rette den; hullerne i ris/kiks-tjekket er kendte.
   Accept: (1) en ris-ingrediens koblet til en kiksvare fejler, også for risnudler; (2) kommentaren er rettet; (3) advarslen i (c) vises; (4) kontrol.py BESTÅET.
