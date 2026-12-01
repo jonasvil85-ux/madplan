@@ -145,7 +145,7 @@ def daekning(t, maengde, enhed):
 # Ingrediensordet matches som helt ord eller ordslutning (basmatiris, jasminris), uden \b (æøå-sikkert); "gris" er ikke ris. Tilføj kun nye par, når en ny fejltype er fundet i data.
 # Efter ingrediensordet må der stå en kendt risvare (risnudler, rispapir, risotto), som også må aldrig kobles til riskiks.
 FORBUDTE_PAR = {'ris': 'kiks'}
-FORBUDT_SUFFIKS = r'(?:nudler|papir|otto)?'
+FORBUDT_SUFFIKS = r'(?:nud(?:el|len|ler|lerne)|papir[a-zæøå]*|otto[a-zæøå]*)?'
 
 
 def forbudt_par(ingrediens, titel):
