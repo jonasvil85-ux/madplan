@@ -1,21 +1,20 @@
-# Dagsrapport 2026-11-30
-**Siden i dag:** Sund. Udgivet side grøn, kontrol bestået (0 fejl, 2 advarsler). Intet nyt er udgivet i dag.
+# Dagsrapport 2026-12-01
+**Siden i dag:** Sund. Udgivet side og browser-QA er grønne; kontrollen er bestået med 9 advarsler (se Sundhed).
 ## Ændret på siden (slået sammen)
-- Intet slået sammen på siden i dag. Eneste udgivne ændring: Suppleret avis fra Kvickly (uge 49, 05:10 UTC, automatisk) – tilbuds-id'er flyttet, ingen nye retter. Billeder til nye retter lavet i går 14:33 UTC (automatisk).
+- Forside: lille, lukkebar linje "Nye tilbud siden sidst" til tilbagevendende brugere (kun lokalt i browseren, intet gemt hos os). Hjælper brugeren med at se, at der er nyt. Kontrollanten slog det sammen (klasse A, 8c2dbdc + 98910d6); bestået: regression, budget, sammenlign butikker, test i Chromium ved 390/360/320 px.
+- Kontrol-rettelser (klasse H, 3b5455b): ris/kiks-tjekket fanger flere former (risnudler, rispapir, risotto), og kontrollen advarer nu, når en butik har under 12 vegetarretter. Ingen ændring af priser (regression byte-identisk, 9 butikker uændrede). Se `ai/rapporter/2026-12-01-kontrol.md`.
 ## Afvist eller rullet tilbage
-- ai/2026-11-30-kontrol-rettelser (klasse H, forsøg 1): afvist af kontrollanten, kun proceduremangel (rapporten mangler ugepris og indkøbslinjer for de 9 butikker). Alt indhold bestod; tæller ikke som forsøg.
-- ai/2026-11-30-ux ("Nye tilbud siden sidst", klasse A, forsøg 1 af 3 på det nye krav): afvist, indholdsfejl. Teksten fylder 3 linjer (90 px) ved 390 px med reserveskrift, og grenens egen test fejler.
-- Ingen tilbagerulning.
+- Intet i dag. Ingen tilbagerulning.
 ## Data
-- Retter: Kvickly 94, Meny 93, Lidl 89, Spar 88, Bilka 80, Minkøbmand 77, Rema 60, Netto 50, 365discount 50 (i alt 681). Uden billede: 0. 427 billeder bruges ikke af nogen ret. `retter.json` genereret 2026-11-30 05:09 UTC.
-- Feedback fra brugerne: ingen nye beskeder (seneste i ai/FEEDBACK.md er 25/11, vurderet uklar). Ingen HASTER.
+- Ingen ny avis eller nye retter i de sidste 24 timer (retter.json sidst genereret 2026-11-30 05:09 UTC). Ingen nye billeder.
+- Retter pr. butik: netto 50, meny 93, bilka 80, rema 60, kvickly 94, lidl 89, 365 50, spar 88, minkoebmand 77 (i alt 681). Retter uden billede: 0.
+- Feedback fra brugerne: ingen nye beskeder i `ai/FEEDBACK.md` (seneste punkt 2026-11-25). Intet HASTER.
 ## Sundhed
-- Kontrol (kørt af mig på main 7d31b35): RESULTAT: BESTÅET (0 fejl, 2 advarsler). Udgivet side: nået, matcher main ja (HELBRED GRØN 07:00 UTC, begge domæner). BROWSER GRØN 2026-11-30 (0 JS-fejl, intet vandret scroll; 30 tryk-flader under 40 px på mobil, fx "Byt … ret"-knapperne).
-- Advarsler: 427 ubrugte billeder; sidefodens Chromium-test IKKE kørt her (Playwright mangler i skyen). Kontrollantens kørsler med Chromium i dag: grøn på main.
-- Ikke tjekket af mig: udseende i browser, siden live, Safari/Android.
+- Kontrol: RESULTAT: BESTÅET (0 fejl, 9 advarsler). Udgivet side: nået på begge domæner, retter.json identisk med main (HELBRED GRØN 07:12 UTC; BROWSER GRØN, ingen vandret scroll, 0 JS-fejl). Advarsler af betydning: kun 3–9 vegetarretter pr. butik for 7 butikker (mål 12; rema 3); 427 ubrugte billeder. Små tryk-flader under 40 px: 30 på mobil, 31 på skrivebord (Browser-QA).
+- Ikke tjekket: sidefodens Chromium-test (Playwright mangler her), mørk tilstand, iOS Safari, farvekontrast, tastaturbrug, login.
 ## I morgen
-- Øverste krav i backloggen: "Nye tilbud siden sidst" (forsøg 4, Frontend-udvikleren; rettes efter kontrollantens forslag om skrifttyper/plads). Backend-udvikleren: ret rapporten for kontrol-rettelser (tabel med 9 butikker).
+- Øverste åbne krav: kost "Uden svinekød / Ingen kød eller fisk" (klasse H, design er lavet), derefter favoritter med stjerne. Frontend-udvikleren tager dem; vegetarretter (DATA) tages af backend.
 ## Til prøve hos Jonas
-- Søgefeltet i "Vælg selv": skriv fx "kartoffel" og "kartofler". Er det intuitivt? Finder du det, du leder efter? Er noget forvirrende?
+- Intet. ("Nye tilbud siden sidst" er udgivet, men Ejerens rapport anfører intet til prøve i dag.)
 ## Til Jonas
-- Forslag til grundloven fra Ejeren (gentaget flere gange): Tilbudsrutinen skal køre `byg_retter.py` og `kontrol.py` før commit og fjerne retter over 450 kr, så main ikke bliver rød efter nye aviser. Sikkerhedskravene H2/N1/N2 (workflows/GitHub-indstillinger) kan kun Jonas gennemføre.
+- Intet.
