@@ -17,6 +17,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Accept: (1) ingen ret, der vises eller foreslås, har en ingrediens med svin, gris, flæsk, bacon, skinke, medister, pølse, frikadelle, hakket svin/kalv eller leverpostej i navnet, når "Uden svinekød" er slået til (listen står i én fil; testes i regression for 9 butikker × 3 husstande); (2) "Ingen kød eller fisk" fjerner alt med kød, fjerkræ, fisk og skaldyr, men beholder æg og mejeri; (3) mayonnaise, remoulade og pesto fjernes ikke ved en fejl (det var fejlene i den parkerede gren) – testes; (4) et kostvalg uden nok retter giver en tydelig besked, ikke et tomt forslag; (5) uden valg er alt uændret: regression og før/efter-tal for 9 butikker (ugepris, antal retter, linjer); (6) Chromium-test af begge valg ved 390 px; (7) designfil fra UX-designeren først.
   Ikke-mål: allergi-garantier (siden må aldrig love, at noget er allergensikkert); løg, laktose, fisk alene (senere trin); login-koden.
   Ejer 2026-12-02: designfilen findes (ai/design/2026-12-01-kost-uden-svinekoed-vegetar.md), så accept (7) er opfyldt – UX-udvikleren kan tage kravet nu. Kontrollens vegetar-advarsel (kontrol.py) skal bruge kostvalgets ordliste, når den bygges (opfølgning fra kontrollen 2026-12-01).
+  Sikkerhed uge 49 (N3): grenen ai/2026-12-02-ux sender `kost` med i `gemHusstand()` til Supabase (`updateUser({ data: { husstand } })`), men kravet siger "gemmes lokalt", og privatlivspolitikken nævner det ikke. "Uden svinekød" kan sige noget om religion. Kostvalget skal kun ligge i `localStorage`, før grenen slås sammen (se `[SIKKERHED]`-kravet N3 og ai/rapporter/2026-uge-49-sikkerhed.md).
 - [ ] [UX] [A] Favoritter: gem retter med en stjerne (ROADMAP 5, trin 1; Ejer 2026-11-30)
   Krav: i "Vælg selv" har hvert retkort en stjerne, der gemmer retten som favorit. Øverst i listen kan man vise "Mine favoritter". Favoritter gemmes lokalt på enheden og kræver ikke konto.
   Hvorfor: giver grund til at komme igen og spare tid på at finde den ret, familien kan lide. HYPOTESE: favoritter øger genbesøg; kan først måles med hændelsesmålingen. Gemte madplaner og forslag, der foretrækker favoritter, er senere trin.
@@ -88,7 +89,13 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Kontrol 2026-11-30: ai/2026-11-30-kontrol-rettelser AFVIST, procedural (før/efter-tal mangler i rapporten). Klassen er H (rører byg_retter.py), ikke A. Se ai/rapporter/2026-11-30-kontrol.md.
 
 ## Venter på Jonas / sikkerhedsagenten (tæller ikke med i de 15 åbne)
-Sikkerhedskravene ligger uændrede her. Kun klasse A-kontrollerne (L1, kontrollen i M5) kan holdet tage uden Jonas.
+Sikkerhedskravene ligger her. Klasse A-kontrollerne (L1, kontrollen i M5, kontrollen i N1 (b)) kan holdet tage uden Jonas; ingen er taget i tre uger (sikkerhed uge 49). N3 er nyt i uge 49 og skal rettes i kostgrenen, før den slås sammen.
+
+- [ ] [SIKKERHED] [H] Middel: Kostvalget gemmes kun på enheden, ikke på brugeren i Supabase (N3, uge 49)
+  Krav: `kost` (og senere kostvalg som løg og laktose) gemmes kun i `localStorage` og sendes ikke med `sb.auth.updateUser({ data: { husstand } })` eller på anden måde til Supabase. Vil holdet synkronisere det senere, skal Jonas først opdatere privatlivspolitikken (forslag til grundloven).
+  Hvorfor: kravet om kostvalg siger "Valget gemmes lokalt"; grenen ai/2026-12-02-ux lægger det i brugerens `user_metadata`. "Uden svinekød" kan sige noget om religion (særligt beskyttede oplysninger), og `privatlivspolitik.html:29` nævner kun valgte retter, indkøbsliste, ugeplan og afkrydsninger som det, der gemmes på brugeren.
+  Accept: (1) objektet, der sendes til `updateUser`, indeholder ikke `kost` (læses i koden, og en Chromium-test med en falsk `sb` viser det); (2) kostvalget huskes efter genindlæsning på samme enhed; (3) en bruger, der logger ind på en ny enhed, får `kost: 'alt'`, medmindre valget er sat lokalt dér; (4) en gammel `husstand` i skyen med `kost` overskriver ikke det lokale valg; (5) regression og før/efter-tal for 9 butikker uændrede uden kostvalg; (6) kontrol.py BESTÅET.
+  Ikke-mål: ændre `auth.js` eller privatlivspolitikken (grundlov); fjerne synkroniseringen af husstand og budget.
 
 - [ ] [SIKKERHED] [H] Høj: Supabase-biblioteket fra egen server med fast version (H1)
   Krav: `index.html` og `admin.html` henter ikke længere `supabase-js@2` fra jsDelivr uden fast version; en bestemt version ligger i repoet (fx `vendor/`) eller hentes med præcis version + `integrity` + `crossorigin`.
