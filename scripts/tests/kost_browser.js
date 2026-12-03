@@ -87,7 +87,7 @@ const t = (ok, tekst) => { if (!ok) fejl.push(tekst); };
       if (FA[1] < 5) {
         await vaelg(p, FA[0]); await p.waitForTimeout(1500);
         const m = await p.$eval('.kost-mangel', e => ({ t: e.innerText.replace(/\s+/g, ' '), knap: [...e.querySelectorAll('button')].map(k => [k.getBoundingClientRect().width, k.getBoundingClientRect().height]) })).catch(() => null);
-        t(m && new RegExp('(Kun \\d+ retter?|Ingen retter) hos ' + FA[2].replace(/[()]/g, '.') + '.* ').test(m.t + ' ') && /Ingen kød eller fisk/.test(m.t), hv + 'ærlig besked mangler/forkert: ' + (m && m.t));
+        t(m && new RegExp('(Kun \\d+ (ret|retter)|Ingen retter) hos ' + FA[2].replace(/[()]/g, '.') + '.* ').test(m.t + ' ') && /Ingen kød eller fisk/.test(m.t), hv + 'ærlig besked mangler/forkert: ' + (m && m.t));
         t(m && m.knap.length >= 1 && m.knap.every(([w, h]) => w >= 44 && h >= 44), hv + 'beskedens knapper under 44 px: ' + JSON.stringify(m && m.knap));
         const bn = await kortNavne(p); t(bn.length === FA[1], hv + FA[0] + ' viser ' + bn.length + ' retter, forventede ' + FA[1] + ' (ikke opfyldt med retter, der ikke passer)');
         t(!(await hs(p)), hv + 'vandret scroll med beskeden');

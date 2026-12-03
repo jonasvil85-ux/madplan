@@ -1160,13 +1160,19 @@ function mixFor(S) {  // alle opskrifter som retter for butikkerne S (cachet)
   if (!m) { const liste = MIXOPSKRIFTER.map(o => lavMixRet(o, S)); MIXHUKOMMELSE.set(nk, m = { liste, map: new Map(liste.map(r => [r.id, r])) }); }
   return m;
 }
+let TILBUDTEKST = null, TILBUDDATA = null;
+function tilbudTekst(id) {  // tilbuddets overskrift og beskrivelse (til kostvalget); id'erne er unikke på tværs af butikker
+  if (!TILBUDTEKST || TILBUDDATA !== data) { TILBUDDATA = data; TILBUDTEKST = new Map(); for (const b of Object.values(data.butikker)) for (const [k, t] of Object.entries(b.tilbud || {})) TILBUDTEKST.set(k, (t.navn || '') + ' ' + (t.beskrivelse || '')); }
+  return TILBUDTEKST.get(id);
+}
+const kostRet = (r, kost) => kostPasser(r, kost, tilbudTekst);
 function pool(S) {  // retterne man kan vælge mellem, når man handler i S: opskrifter med tilbud i S + butikkernes egne retter
   const kost = state.kost || 'alt', nk = sNoegle(S) + (kost !== 'alt' ? '|' + kost : '');
   let p = POOLHUKOMMELSE.get(nk);
   if (!p) {
-    const mix = mixFor(S).liste.filter(r => r.ok && kostPasser(r, kost)), mixNavne = new Set(mix.map(r => r.navn));
+    const mix = mixFor(S).liste.filter(r => r.ok && kostRet(r, kost)), mixNavne = new Set(mix.map(r => r.navn));
     // En butiks egen ret, der hedder det samme som en biblioteksopskrift, erstattes af biblioteksversionen (som vælger det billigste tilbud blandt butikkerne) – men kun hvis den kan laves til tilbud
-    const alle = [...mix, ...S.flatMap(k => data.butikker[k].retter.filter(r => kostPasser(r, kost) && (!LIBNAVNE.has(r.navn) || !mixNavne.has(r.navn))))];
+    const alle = [...mix, ...S.flatMap(k => data.butikker[k].retter.filter(r => kostRet(r, kost) && (!LIBNAVNE.has(r.navn) || !mixNavne.has(r.navn))))];
     const bedst = new Map();  // samme ret hos flere butikker vises kun én gang: den billigste udgave
     for (const r of alle) { const x = bedst.get(r.navn); if (!x || prisIAlt(r) < prisIAlt(x)) bedst.set(r.navn, r); }
     POOLHUKOMMELSE.set(nk, p = alle.filter(r => bedst.get(r.navn) === r));
@@ -1812,7 +1818,7 @@ function anvendHusstand(h) {
   if (h.max >= 0) state.maxButikker = Math.min(8, Math.floor(h.max));
   if (h.valgt) state.butikValgt = true;
   if (h.budget >= 0) state.budget = Math.min(20000, Math.round(h.budget));
-  state.kost = h.kost === 'svin' || h.kost === 'veg' ? h.kost : 'alt';  // ugyldig eller tom værdi = Alt
+  if ('kost' in h) state.kost = h.kost === 'svin' || h.kost === 'veg' ? h.kost : 'alt';  // ugyldig værdi = Alt; Supabase har aldrig kostvalget, så en hentet husstand rører det ikke
   if (h.intro) localStorage.setItem(INTRO_GEM, '1');  // rundvisningen er set (også på en anden enhed)
   tilpasButikker();
   return true;
@@ -1822,7 +1828,8 @@ function gemHusstand(kunLokalt = false) {
   localStorage.setItem(HUSSTAND_GEM, JSON.stringify(h));
   if (!kunLokalt && sb && bruger) {
     clearTimeout(husstandTimer);
-    husstandTimer = setTimeout(async () => { try { await sb.auth.updateUser({ data: { husstand: h } }); } catch (e) { /* gemmes i det mindste på enheden */ } }, 1200);
+    const { kost, ...hSky } = h;  // kostvalget kan sige noget om religion eller helbred: det gemmes kun på enheden, aldrig i Supabase
+    husstandTimer = setTimeout(async () => { try { await sb.auth.updateUser({ data: { husstand: hSky } }); } catch (e) { /* gemmes i det mindste på enheden */ } }, 1200);
   }
 }
 function saetHusstand(v, b) {
@@ -2125,7 +2132,7 @@ const kostAktiv = () => state.kost === 'svin' || state.kost === 'veg';
 function saetKost(k) {  // kostvalget skifter: forslaget regnes om (brugerens egne byt ryddes, som ved budgettet), valgte retter, der ikke passer, fjernes
   if (!KOST_NAVN[k] || k === (state.kost || 'alt')) return;
   state.kost = k; nulstilBudget();
-  state.valgte = state.valgte.filter(id => { const r = ret(id); return !r || kostPasser(r, k); });
+  state.valgte = state.valgte.filter(id => { const r = ret(id); return !r || kostRet(r, k); });
   state.koebButikker = [];
   try { gemHusstand(); } catch (e) { /* lageret er blokeret: valget gælder i denne session */ }
   opdaterHusstand();

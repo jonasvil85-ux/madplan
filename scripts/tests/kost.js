@@ -64,7 +64,9 @@ kør(kode, 'index.html');
       try {
         stil(S, v, b, kost);
         const p = pool(S), k = simK(), plan = simPlan(k);
-        for (const r of p) { antalRetterTjekket++; const x = brud(r, kost); if (x.length) fejl.push(navn + ': pulje-ret "' + r.navn + '" bryder kostvalget (' + x.join(', ') + ')'); }
+        for (const r of p) { antalRetterTjekket++; const x = brud(r, kost); if (x.length) fejl.push(navn + ': pulje-ret "' + r.navn + '" bryder kostvalget (' + x.join(', ') + ')');
+          // også varen, der kan komme på indkøbslisten (tilbuddets tekst), må passe (krondyr → "DELUXE Vildtsalami")
+          for (const i of r.ingredienser) for (const id of (i.tilbud || [])) { const t = (tilbudTekst(id) || '').toLowerCase(); if (t && !undtag(t) && (SVIN.test(t) || (kost === 'veg' && KOED.test(t)))) fejl.push(navn + ': "' + r.navn + '" har tilbuddet "' + t.slice(0, 40) + '", som bryder kostvalget'); } }
         for (const x of plan) if (!p.includes(x.r) && !p.some(q => q.navn === x.r.navn)) fejl.push(navn + ': madplanens ret "' + x.r.navn + '" er ikke i den filtrerede pulje');
         if (plan.length !== Math.min(7, p.length)) fejl.push(navn + ': madplanen har ' + plan.length + ' retter, forventede ' + Math.min(7, p.length));
         if (S.length === 1 && v === 2 && b === 2) info.push(kost + ' ' + S[0] + ': pulje ' + p.length + ', madplan ' + plan.length + ' dage');
@@ -98,6 +100,11 @@ kør(kode, 'index.html');
     const gemt = JSON.parse(localStorage.getItem(HUSSTAND_GEM)); if (gemt.kost !== 'svin') fejl.push('kostvalget gemmes ikke');
     state.kost = 'alt'; anvendHusstand(gemt); if (state.kost !== 'svin') fejl.push('kostvalget gendannes ikke');
     for (const ugyldig of [undefined, null, 'vegan', 7, {}]) { anvendHusstand({ ...gemt, kost: ugyldig }); if (state.kost !== 'alt') fejl.push('ugyldig værdi ' + JSON.stringify(ugyldig) + ' blev ikke til Alt'); }
+    // 6a) tilbuddet tæller: en ret, hvis tilbud er en salami, fjernes ved "Uden svinekød"
+    { const tt = id => ({ T1: 'DELUXE Vildtsalami', T2: 'Økologiske gulerødder' })[id]; const Rt = id => ({ navn: 'Krondyrgryde', ingredienser: [{ navn: 'krondyrkød i tern', tilbud: [id] }] });
+      if (kostPasser(Rt('T1'), 'svin', tt)) fejl.push('tilbuddet "Vildtsalami" fjernes ikke ved svin'); if (!kostPasser(Rt('T2'), 'svin', tt)) fejl.push('et uskyldigt tilbud fjernes ved en fejl'); }
+    // 6a2) en husstand hentet fra Supabase (uden kost) rører ikke det lokale kostvalg
+    { stil(['lidl'], 2, 2, 'veg'); const { kost: _k, ...udenKost } = gemt; anvendHusstand(udenKost); if (state.kost !== 'veg') fejl.push('en husstand uden kost nulstillede det lokale kostvalg'); }
     // 6b) blokeret lager: valget virker i denne session (ingen undtagelse)
     { stil(['lidl'], 2, 2, 'alt'); const gem = localStorage.setItem; localStorage.setItem = () => { throw new Error('blocked'); };
       try { saetKost('svin'); if (state.kost !== 'svin') fejl.push('kostvalget virker ikke, når lageret er blokeret'); } catch (e) { fejl.push('blokeret lager giver undtagelse: ' + e.message); } finally { localStorage.setItem = gem; } }
@@ -105,6 +112,8 @@ kør(kode, 'index.html');
     const advar = alle.map(k => [k, data.butikker[k].retter.filter(r => kostPasser(r, 'veg')).length]).filter(([, n]) => n < 12).map(([k, n]) => 'ADVARSEL: ' + k + ': kun ' + n + ' egne retter passer til "Ingen kød eller fisk" (mål: mindst 12, så en kødfri uge kan laves)');
     return { fejl, info, antalRetterTjekket, advar };
   })()`, 'regn');
+  // kostvalget må aldrig sendes til Supabase (kun gemmes på enheden): updateUser må ikke få h med kost
+  { const m = html.match(/function gemHusstand[\s\S]*?\n\}/); if (!m || /husstand: h \}/.test(m[0]) || !/const \{ kost, \.\.\.hSky \} = h/.test(m[0])) ud.fejl.push('gemHusstand sender kostvalget til Supabase'); }
   for (const l of ud.info) console.log('  ' + l);
   for (const l of ud.advar) console.log(l);
   console.log('Tjekkede ' + ud.antalRetterTjekket + ' retter i puljerne (uafhængig kontrolliste).');

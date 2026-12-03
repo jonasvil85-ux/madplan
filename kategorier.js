@@ -175,9 +175,9 @@ const KOST_OK = /grøntsag|vegetar|svampebouillon/;
 const kostRegex = (l) => new RegExp([...(l.del || []).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), ...(l.start || []).map(w => '(?<![a-zæøå])' + w), ...(l.ord || []).map(w => '(?<![a-zæøå])' + w + '(?![a-zæøå])')].join('|'), 'i');
 const KOST_RE_SVIN = kostRegex(KOST_SVIN), KOST_RE_KOED = kostRegex({ del: KOST_SVIN.del.concat(KOST_KOED.del), start: KOST_SVIN.start.concat(KOST_KOED.start), ord: KOST_KOED.ord });
 const KOST_NAVN = { alt: 'Alt', svin: 'Uden svinekød', veg: 'Ingen kød eller fisk' };
-function kostPasser(r, kost) {  // true, hvis retten må vises ved kostvalget ('alt' | 'svin' | 'veg')
+function kostPasser(r, kost, tilbudTekst) {  // true, hvis retten må vises ved kostvalget ('alt' | 'svin' | 'veg'). tilbudTekst(id) giver tilbuddets tekst: også varen, der kan komme på indkøbslisten, må passe (krondyr → vildtsalami)
   if (kost !== 'svin' && kost !== 'veg') return true;
   const re = kost === 'svin' ? KOST_RE_SVIN : KOST_RE_KOED;
-  const tekster = [r.navn || '', ...(r.ingredienser || []).map(i => i.navn || '')];
+  const tekster = [r.navn || '', ...(r.ingredienser || []).map(i => i.navn || ''), ...(tilbudTekst ? (r.ingredienser || []).flatMap(i => (i.tilbud || []).map(id => tilbudTekst(id) || '')) : [])];
   return !tekster.some(t => { t = t.toLowerCase(); if (kost === 'veg' && KOST_OK.test(t)) return false; return re.test(t); });
 }
