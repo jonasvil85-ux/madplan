@@ -6,7 +6,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
 (klistr feedback ind her)
 
 ## Åbne krav
-- [ ] [TEST] [A] Søgetesten må ikke afhænge af dagens tilbud: "pølse"/"pølser" giver 0 retter og gør main rød (Ejer 2026-12-03; HASTER)
+- [x] [TEST] [A] Søgetesten må ikke afhænge af dagens tilbud: "pølse"/"pølser" giver 0 retter og gør main rød (Ejer 2026-12-03; HASTER) (SLÅET SAMMEN 2026-12-03 af kontrollanten: ai/2026-12-03-soegetest, merge 11d670e; se ai/rapporter/2026-12-03-kontrol.md)
   Krav: browsertesten af søgning i Vælg selv (`scripts/tests/soeg_browser.js`, og dens Python-pendant) skal teste ental/flertal med ord, der garanteret findes i retterne i den valgte butik – eller med konstruerede prøveretter – i stedet for at kræve, at "pølse" giver mindst én ret i den aktive butik.
   Hvorfor: efter uge 49-data fra 365 (186d381, 2026-12-03) har den aktive butik ingen retter med pølse; testen kræver `x > 0 && x === y`, får 0 og 0, og kontrol.py er FEJLET (1 fejl). Det er ikke en fejl for brugeren (søgningen giver ens svar for ental og flertal), men en rød main kan stoppe alle sammenlægninger (jf. 2026-11-27 – 2026-11-29).
   Accept: (1) ental/flertal-parrene `kartoffel/kartofler`, `gulerod/gulerødder`, `tomat/tomater`, `pølse/pølser`, `løg/løgene` testes på konstruerede prøveretter (ikke på dagens data) og kræver, at begge former finder prøveretten; (2) en kontrol på de rigtige data må højst være en advarsel, aldrig en fejl, når et ord ikke findes i butikken; (3) kontrol.py BESTÅET på main med nuværende data; (4) søgningens logik i `index.html` er uændret (regression og før/efter-tal for 9 butikker uændrede).
