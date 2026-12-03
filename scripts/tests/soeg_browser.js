@@ -37,6 +37,7 @@ const t = (ok, tekst) => { if (!ok) fejl.push(tekst); };
       t(felt.fs >= 16, m + 'skriftstørrelse under 16 px');
       const alle = await side.evaluate(() => document.querySelectorAll('#ret-indhold .grid .ret').length);
       t(alle > 20, m + 'for få retkort uden søgning: ' + alle);
+      if (bredde === 390) { const prøve = await side.evaluate(() => { const R = pool(aktivS()), n = s => soegRetter(R, s).size; return { kylling: n('kylling'), pasta: n('pasta') }; }); if (!prøve.kylling || !prøve.pasta) console.log('ADVARSEL: søgning: ingen retter med kylling eller pasta i den aktive butik i dag – søgetesten på rigtige data er svagere'); }
       // match direkte mod sidens egen funktion: forventede par
       const par = await side.evaluate(() => {
         const R = pool(aktivS()), n = s => { const x = soegRetter(R, s); return x ? x.size : -1; };
@@ -46,8 +47,8 @@ const t = (ok, tekst) => { if (!ok) fejl.push(tekst); };
           kyllinger: n('kyllinger'), gulerodder: n('gulerødder'), gulerod: n('gulerod'), ost: n('ost'),
           osteForkert: R.filter(r => { const o = soegOrd([r.navn, ...r.ingredienser.map(i => i.navn)].join(' ')); return !o.some(w => w.startsWith('ost')); }).filter(r => soegRetter([r], 'ost').size).length };
       });
-      t(par.kylling > 0 && par.kylling === par.KYLLING, m + 'kylling/KYLLING: ' + par.kylling + '/' + par.KYLLING);
-      t(par.pasta > 0 && par.kp <= Math.min(par.kylling, par.pasta), m + '"kylling pasta" skal være højst så mange som hvert ord');
+      t(par.kylling === par.KYLLING, m + 'kylling/KYLLING: ' + par.kylling + '/' + par.KYLLING);
+      t(par.kp <= Math.min(par.kylling, par.pasta), m + '"kylling pasta" skal være højst så mange som hvert ord');
       t(par.kyl >= par.kylling, m + '"kyl" finder færre end "kylling"');
       t(par.nonsens === 0, m + 'nonsens finder noget');
       t(par.tom === -1, m + 'kun mellemrum skal ikke være en søgning');
@@ -60,13 +61,18 @@ const t = (ok, tekst) => { if (!ok) fejl.push(tekst); };
         const R = pool(aktivS()), mængde = s => { const x = soegRetter(R, s); return x ? x.size : -1; };
         const falsk = [{ id: 'a', navn: 'Tomatris', ingredienser: [{ navn: 'tomatris' }] }, { id: 'b', navn: 'Risotto', ingredienser: [{ navn: 'ris' }] }, { id: 'c', navn: 'Ostesovs', ingredienser: [{ navn: 'smeltet cheddar' }] }, { id: 'd', navn: 'Suppe', ingredienser: [{ navn: 'løgene' }, { navn: 'kartofler' }] }];
         const ids = s => [...soegRetter(falsk, s)].join('');
-        return { par: [['kartoffel', 'kartofler'], ['gulerod', 'gulerødder'], ['tomat', 'tomater'], ['pølse', 'pølser'], ['løg', 'løgene']].map(([a, b]) => [a, b, mængde(a), mængde(b)]),
+        const mk = w => [{ id: 1, navn: 'Ret med ' + w, ingredienser: [{ navn: w }] }];
+        const PAR = [['kartoffel', 'kartofler'], ['gulerod', 'gulerødder'], ['tomat', 'tomater'], ['pølse', 'pølser'], ['løg', 'løgene']];
+        return { prøve: PAR.map(([a, b]) => [a, b, soegRetter(mk(a), b).size, soegRetter(mk(b), a).size]), par: PAR.map(([a, b]) => [a, b, mængde(a), mængde(b)]),
           hvide: [...soegRetter([{ id: 'e', navn: 'Chili', ingredienser: [{ navn: 'hvidløg' }, { navn: 'sorte bønner' }] }], 'hvide bønner')].join(''),
           tabt: [...new Set(R.flatMap(r => soegOrd([r.navn, ...r.ingredienser.map(i => i.navn)].join(' '))))].filter(o => soegRetter(R, o).size < R.filter(r => soegPasser(o, soegOrd([r.navn, ...r.ingredienser.map(i => i.navn)].join(' ')))).length).length,
           rejer: soegRetter([{ id: 'g', navn: 'Røget laks og kutterrejer', ingredienser: [] }], 'rejer').size,
           ris: ids('ris'), ost: ids('ost'), logene: ids('løg'), kartofler: ids('kartoffel'), kartoffel: ids('kartofler') };
       });
-      enFl.par.forEach(([a, b, x, y]) => t(x > 0 && x === y, m + `"${a}" (${x}) og "${b}" (${y}) skal give samme antal retter`));
+      // ental/flertal: konstruerede prøveretter (uafhængigt af dagens tilbud) – begge former skal finde prøveretten
+      enFl.prøve.forEach(([a, b, x, y]) => t(x === 1 && y === 1, m + `"${a}" ↔ "${b}" skal begge finde en prøveret (${x}/${y})`));
+      // rigtige data: ens svar for ental og flertal er en fejl, hvis de afviger; 0 træffer i butikken er kun en advarsel
+      enFl.par.forEach(([a, b, x, y]) => { t(x === y, m + `"${a}" (${x}) og "${b}" (${y}) skal give samme antal retter`); if (x === 0 && y === 0 && bredde === 390) console.log(`ADVARSEL: søgning: ingen retter med "${a}"/"${b}" i den aktive butik i dag (ental/flertal er testet på prøveretter)`); });
       t(enFl.hvide === '', m + '"hvide bønner" rammer chili med hvidløg');
       t(enFl.tabt === 0, m + enFl.tabt + ' søgeord giver færre træffere end den almindelige søgning');
       t(enFl.rejer === 1, m + '"rejer" finder ikke "kutterrejer"');
@@ -79,7 +85,7 @@ const t = (ok, tekst) => { if (!ok) fejl.push(tekst); };
       const valgtFoer = await side.evaluate(() => JSON.stringify([state.valgte, state.dagPlads]));
       await side.fill('#ret-soeg', 'KYLLING');
       const efter = await side.evaluate(() => ({ kort: [...document.querySelectorAll('#ret-indhold .grid .ret')].map(e => e.querySelector('h3').textContent), status: document.getElementById('ret-soeg-status').textContent, x: !document.getElementById('ret-soeg-x').hidden, vandret: document.documentElement.scrollWidth > innerWidth, fokus: document.activeElement.id, foldet: !!document.getElementById('uge-fold'), aktivKat: document.querySelectorAll('.kat.aktiv').length }));
-      t(efter.kort.length === par.kylling && efter.kort.length > 0, m + 'antal kort efter søgning: ' + efter.kort.length + ' mod ' + par.kylling);
+      t(efter.kort.length === par.kylling, m + 'antal kort efter søgning: ' + efter.kort.length + ' mod ' + par.kylling);
       t(/retter? passer til "KYLLING"/.test(efter.status), m + 'resultatlinje: ' + efter.status);
       const dinUge = await side.evaluate(() => [...document.querySelectorAll('#ret-indhold *')].filter(e => e.children.length === 0 && /^Din uge\b/.test(e.textContent.trim()) && e.getBoundingClientRect().height > 0).length);
       t(dinUge === 1, m + 'der skal være én synlig "Din uge"-overskrift under søgning (foldet), ikke ' + dinUge);
