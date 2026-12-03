@@ -70,6 +70,11 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Hvorfor: ingen kan i dag se, hvor i flowet brugerne falder fra; fastholdelse og søgetrafik kan ikke vurderes uden måling.
   Accept: (1) hændelser sender kun navnet på hændelsen (ingen parametre med persondata eller indkøbsvarer), (2) siden virker uændret, hvis scriptet er blokeret, (3) browsertesten viser 0 JavaScript-fejl, (4) privatlivspolitikken dækker det; mener Ejeren, at den skal ændres, skrives forslaget til Jonas (grundlov), og kravet venter, (5) `kontrol.py` BESTÅET.
   Ikke-mål: cookies, bruger-id, tredjepartsværktøjer, egen tabel i Supabase.
+- [ ] [SEO] [A] Sitemap med ærlig lastmod (SEO/vækst 2026-12-03, uge 49; hypotese)
+  Krav: `scripts/byg_sider.py` skriver `<lastmod>` (ÅÅÅÅ-MM-DD) på hver adresse i `sitemap.xml`, hentet fra den faktiske ændringsdato for siden (fx git-dato eller filens indhold), ikke dagens dato for alle.
+  Hvorfor: sitemap har 196 adresser og ingen lastmod. HYPOTESE: ærlig lastmod hjælper gen-crawl; ingen placering lovet.
+  Accept: (1) alle adresser har gyldig `lastmod`, (2) datoerne er ikke alle ens, (3) kontrollen tjekker formatet, (4) `kontrol.py` BESTÅET.
+  Ikke-mål: ændre sider, titler eller opskrifter.
 - [ ] [UX] [A] Opskriftsside: tydelig overgang til ugens tilbud (SEO/vækst 2026-11-26, uge 48; hypotese)
   Krav: knappen nederst på opskriftssiderne forklarer værdien, fx "Se hvilke butikker der har tilbud til denne ret i denne uge", og linker til forsiden. Byg-scriptet (`scripts/byg_sider.py`) skriver den ens på alle 193 sider.
   Hvorfor: søgetrafik lander på opskriften og forlader den, hvis næste skridt er uklart. HYPOTESE: tydeligere værdi giver flere klik; kan først vurderes med målingen.
