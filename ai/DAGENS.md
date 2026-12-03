@@ -1,21 +1,19 @@
-# Dagsrapport 2026-12-02
-**Siden i dag:** Sund. Udgivet side og browser-QA er grønne; kontrollen er bestået med 9 advarsler. Intet nyt er udgivet i dag, og to grene blev afvist.
+# Dagsrapport 2026-12-03
+**Siden i dag:** Sund med advarsler: udgivet side GRØN, kontrol BESTÅET (0 fejl, 12 advarsler) efter at main var rød om morgenen.
 ## Ændret på siden (slået sammen)
-- Intet. De sidste 24 timers commits på `main` er kun rapporter og målinger (Ejer, Kontrollant, Sikkerhed, Anden mening, Vagtpost, Browser-QA).
+- Søgetesten rettet (ai/2026-12-03-soegetest, klasse A, merge 11d670e): ental/flertal testes nu på prøveretter, så "pølse" uden træffere i en butik ikke vælter kontrollen. Siden og søgningen er uændret for brugeren. Godkendt af kontrollanten; kontrol.py og regression bestået (ai/rapporter/2026-12-03-kontrol.md, kørsel 1).
 ## Afvist eller rullet tilbage
-- `ai/2026-12-02-ux` (kostvalg, klasse H, 3e3dbf6): afvist, forsøg 1 af 3. "Uden svinekød" viser stadig Krondyrgryde (lidl) og "DELUXE Vildtsalami" på indkøbslisten, og kostvalget sendes til Supabase, selvom kravet siger lokalt.
-- `ai/2026-12-02-vegetar` (flere vegetarretter, 923763d): afvist, forsøg 1. Fejlkoblede varer (hytteostsalat, syltet rødkål til rå salat, rugbrødssnacks). Se `ai/rapporter/2026-12-02-kontrol.md`.
-- Ingen tilbagerulning.
+- ai/2026-12-03-ux (kost, klasse H): afvist, forsøg 2 af 3. Kostvalget ligger i `state`, som sendes til Supabase (`gemSky`), men skulle kun gemmes lokalt. Intet rullet tilbage. Kørsel 3 fandt ingen nye grene.
 ## Data
-- Ingen ny avis eller nye retter (retter.json sidst genereret 2026-11-30 05:09 UTC). Ingen nye billeder.
-- Retter pr. butik: netto 50, meny 93, bilka 80, rema 60, kvickly 94, lidl 89, 365 50, spar 88, minkoebmand 77 (i alt 681). Retter uden billede: 0.
-- Feedback fra brugerne: ingen nye beskeder (seneste punkt i `ai/FEEDBACK.md` er 2026-11-25). Intet HASTER.
+- Tilbudsrutinen 05:08 (186d381): nye aviser for 365 (uge 49), Lidl suppleret. Billedhandlingen (532a290) lavede billeder til nye retter. retter.json genereret 05:34 UTC: 681 retter.
+- Retter pr. butik: netto 50, meny 93, bilka 80, rema 60, kvickly 94, lidl 89, 365 50, spar 88, minkoebmand 77. Retter uden billede: 1 (365: Stegt landand med appelsin, kartofler og rødkål).
+- Feedback fra brugerne: ingen nye beskeder (nyeste i ai/FEEDBACK.md er 2026-11-25); 0 HASTER.
 ## Sundhed
-- Kontrol: RESULTAT: BESTÅET (0 fejl, 9 advarsler). Udgivet side: nået på begge domæner, retter.json identisk med main (HELBRED GRØN 07:18 UTC; BROWSER GRØN, ingen vandret scroll, 0 JS-fejl). Advarsler af betydning: 3–9 vegetarretter pr. butik for 7 butikker (mål 12; rema 3); 427 ubrugte billeder; 30 (mobil) og 31 (skrivebord) små tryk-flader.
-- Ikke tjekket: sidefodens Chromium-test (Playwright mangler her), mørk tilstand, iOS Safari, farvekontrast, tastaturbrug, login.
+- Kontrol: RESULTAT: BESTÅET (0 fejl, 12 advarsler), kørt af mig på main. Udgivet side: nået, matcher main ja (HELBRED GRØN 07:11 UTC, begge domæner; BROWSER GRØN: ingen JS-fejl, intet vandret scroll, flowet virker, men 30 tryk-flader under 40 px på mobil). Advarsler af betydning: for få vegetarretter (rema 3, netto 5, 365 5, bilka 6, meny 6, minkoebmand 8, spar 9; mål 12); 365 har 16 ingredienser uden typeoplysning; 457 ubrugte billeder; sidefodens Chromium-test ikke kørt her (Playwright mangler).
+- Ikke tjekket: udseende i en rigtig browser af mig selv, farvekontrast, tastaturbrug, login, brugertal og trafik.
 ## I morgen
-- Øverst i backloggen: Kost (uden svinekød / ingen kød eller fisk), rettes af frontend-udvikleren efter afvisningen; derefter Favoritter og Flere vegetarretter.
+- Øverste åbne krav er kost (uden svinekød / ingen kød eller fisk), forsøg 3 af 3, frontend-udvikleren. Derefter favoritter med stjerne.
 ## Til prøve hos Jonas
-- Intet nyt siden i går. Stadig åben: linjen "Nye tilbud siden sidst" på forsiden (udgivet 2026-12-01), se `ai/rapporter/2026-12-02-ejer.md` for spørgsmålene.
+- Intet nyt udgivet siden sidste prøve.
 ## Til Jonas
-- Grundlovspunkter fra sikkerhedsagenten venter på dig: H2 (kontrollant-workflowet skal adskille grenens kode fra hemmelighederne) og H1 (Supabase-bibliotek fra egen server med fast version). Se `ai/BACKLOG.md`, afsnittet "Venter på Jonas".
+- Intet.
