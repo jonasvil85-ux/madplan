@@ -24,7 +24,9 @@ JS_PAR = """() => {
   const falsk = [{ id: 'a', navn: 'Tomatris', ingredienser: [{ navn: 'tomatris' }] }, { id: 'b', navn: 'Risotto', ingredienser: [{ navn: 'ris' }] },
     { id: 'c', navn: 'Ostesovs', ingredienser: [{ navn: 'smeltet cheddar' }] }, { id: 'd', navn: 'Suppe', ingredienser: [{ navn: 'løgene' }, { navn: 'kartofler' }] }];
   const ids = s => [...soegRetter(falsk, s)].join('');
-  return { par: [['kartoffel', 'kartofler'], ['gulerod', 'gulerødder'], ['tomat', 'tomater'], ['pølse', 'pølser'], ['løg', 'løgene']].map(([a, b]) => [a, b, n(a), n(b)]),
+  const mk = w => [{ id: 1, navn: 'Ret med ' + w, ingredienser: [{ navn: w }] }];
+  const PAR = [['kartoffel', 'kartofler'], ['gulerod', 'gulerødder'], ['tomat', 'tomater'], ['pølse', 'pølser'], ['løg', 'løgene']];
+  return { prøve: PAR.map(([a, b]) => [a, b, soegRetter(mk(a), b).size, soegRetter(mk(b), a).size]), par: PAR.map(([a, b]) => [a, b, n(a), n(b)]),
     ris: ids('ris'), ost: ids('ost'), logene: ids('løg'), kartofler: ids('kartoffel'), kartoffel: ids('kartofler'),
     hvide: [...soegRetter([{ id: 'e', navn: 'Chili', ingredienser: [{ navn: 'hvidløg' }, { navn: 'sorte bønner' }] }, { id: 'f', navn: 'Sort peber', ingredienser: [{ navn: 'sort peber' }] }], 'hvide bønner')].join(''),
     sorte: [...soegRetter([{ id: 'f', navn: 'Sort peber', ingredienser: [{ navn: 'sort peber' }] }], 'sorte')].join(''),
@@ -57,8 +59,11 @@ try:
             side.wait_for_selector('#ret-soeg', timeout=10000)
             m = f'{bredde} px: '
             r = side.evaluate(JS_PAR)
-            for a, c, x, y in r['par']:
-                if not (x > 0 and x == y): fejl.append(f'{m}"{a}" ({x}) og "{c}" ({y}) skal give samme antal retter')
+            for a, c, x, y in r['prøve']:
+                if not (x == 1 and y == 1): fejl.append(f'{m}"{a}" ↔ "{c}" skal begge finde en prøveret ({x}/{y})')
+            for a, c, x, y in r['par']:  # rigtige data: afvigelse er en fejl, 0 træffere er kun en advarsel
+                if x != y: fejl.append(f'{m}"{a}" ({x}) og "{c}" ({y}) skal give samme antal retter')
+                elif x == 0 and bredde == 390: print(f'ADVARSEL: søgning: ingen retter med "{a}"/"{c}" i den aktive butik i dag (ental/flertal er testet på prøveretter)')
             if r['ris'] != 'b': fejl.append(m + '"ris" skal kun finde ordet ris: ' + r['ris'])
             if r['ost'] != 'c': fejl.append(m + '"ost" skal kun finde ordstart: ' + r['ost'])
             if not (r['logene'] == 'd' and r['kartofler'] == 'd' and r['kartoffel'] == 'd'): fejl.append(m + 'ental/flertal på prøveretter: ' + str(r))
@@ -73,7 +78,8 @@ try:
             antal = side.evaluate("() => document.querySelectorAll('#ret-indhold .grid .ret').length")
             side.fill('#ret-soeg', 'kartoffel')
             antal2 = side.evaluate("() => document.querySelectorAll('#ret-indhold .grid .ret').length")
-            if not (antal > 0 and antal == antal2): fejl.append(f'{m}kort på siden: "kartofler" {antal} mod "kartoffel" {antal2}')
+            if antal == 0 and bredde == 390: print('ADVARSEL: søgning: ingen retter med "kartofler" i den aktive butik i dag')
+            if antal != antal2: fejl.append(f'{m}kort på siden: "kartofler" {antal} mod "kartoffel" {antal2}')
             uge = side.evaluate(JS_UGE)
             if uge != 1: fejl.append(f'{m}der skal være én synlig "Din uge"-overskrift under søgning, ikke {uge}')
             if side.evaluate("() => JSON.stringify([state.valgte, state.dagPlads])") != foer: fejl.append(m + 'søgningen ændrede de valgte retter')
