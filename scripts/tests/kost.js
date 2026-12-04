@@ -44,11 +44,12 @@ if (scripts.length !== 1) throw new Error('forventede ét indlejret script i ind
 // De to sidste linjer starter siden (henter data, login); testen indlæser data selv
 const kode = scripts[0].replace(/^forhent\(\);\s*$/m, '').replace(/^startAuth\(start\);.*$/m, '');
 if (kode === scripts[0]) throw new Error('kunne ikke finde start-linjerne (forhent/startAuth) i index.html');
+kør('var sb = null, bruger = null;', 'auth-attrap');  // auth.js sætter dem; testen sætter dem selv
 kør(kode, 'index.html');
 
 (async () => {
   await kør('(async () => { await start(); })()', 'start');
-  const ud = kør(`(() => {
+  const ud = await kør(`(async () => {
     const fejl = [], info = [];
     // Uafhængig, BREDERE kontrolliste (ikke den samme som filterets): rene delstrenge, kun med få kendte undtagelser
     const SVIN = /svin|gris|flæsk|bacon|skink|medister|pølse|frikadel|leverpostej|chorizo|salami|salsiccia|pancetta|prosciutto|ribben|ribs|gelatine|kassler|mørbrad|nakkefilet|hakket kød|hakket grise|hamburgerryg|ham /i;
@@ -108,12 +109,31 @@ kør(kode, 'index.html');
     // 6b) blokeret lager: valget virker i denne session (ingen undtagelse)
     { stil(['lidl'], 2, 2, 'alt'); const gem = localStorage.setItem; localStorage.setItem = () => { throw new Error('blocked'); };
       try { saetKost('svin'); if (state.kost !== 'svin') fejl.push('kostvalget virker ikke, når lageret er blokeret'); } catch (e) { fejl.push('blokeret lager giver undtagelse: ' + e.message); } finally { localStorage.setItem = gem; } }
+    // 6c) skyen: gemSky må aldrig sende kostvalget til Supabase, og en sky-kilde må aldrig overskrive det lokale kostvalg
+    { stil(['lidl'], 2, 2, 'alt'); const lidlRet = data.butikker.lidl.retter.slice(0, 3).map(r => r.id); state.valgte = lidlRet; state.kost = 'svin';
+      const sendt = []; bruger = { id: 'u1' };
+      sb = { from: () => ({ upsert: async o => { sendt.push(JSON.stringify(o)); return { error: null }; } }) };
+      // gemSky skal kunne nås uden kald til skyTekst/DOM-fejl
+      let ok = true; try { await gemSky(); } catch (e) { ok = false; fejl.push('gemSky kastede: ' + e.message); }
+      if (ok && !sendt.length) fejl.push('gemSky sendte intet (testen kunne ikke prøve skyen)');
+      for (const j of sendt) if (/"kost"|svin/.test(j.replace(/"navn":"[^"]*"/g, ''))) fejl.push('gemSky sender kostvalget til Supabase: ' + j.slice(0, 160));
+      if (state.kost !== 'svin') fejl.push('gemSky ændrede det lokale kostvalg');
+      // en gammel skyrække med kost ('veg') må ikke slå igennem; kun enhedens valg tæller
+      const kilde = { state: { ...tilSky(state), kost: 'veg' }, valgteNavne: valgteNavne(), genereret: data.genereret };
+      const m = JSON.stringify(kostFraEnhed({ state: { kost: 'svin' } })); if (m !== '"svin"') fejl.push('kostFraEnhed(svin) gav ' + m);
+      if (kostFraEnhed(null) !== 'alt' || kostFraEnhed({ state: { kost: 'vegan' } }) !== 'alt') fejl.push('kostFraEnhed uden gyldigt lokalt valg skal give alt');
+      const gendannet = gendan({ ...kilde, state: { ...kilde.state, kost: kostFraEnhed({ state: { kost: 'svin' } }) } }); if (gendannet.kost !== 'svin') fejl.push('gendan fra skyen mistede det lokale kostvalg');
+      const udenLokal = gendan({ ...kilde, state: { ...kilde.state, kost: kostFraEnhed(null) } }); if (udenLokal.kost !== 'alt') fejl.push('skyens kostvalg slog igennem på en enhed uden valg');
+      sb = null; bruger = null; }
     // 7) vegetarretter pr. butik (butikkens EGNE retter, optalt med kostvalgets ordliste): en kødfri uge kræver mindst 12 – advarsel, ikke fejl
     const advar = alle.map(k => [k, data.butikker[k].retter.filter(r => kostPasser(r, 'veg')).length]).filter(([, n]) => n < 12).map(([k, n]) => 'ADVARSEL: ' + k + ': kun ' + n + ' egne retter passer til "Ingen kød eller fisk" (mål: mindst 12, så en kødfri uge kan laves)');
     return { fejl, info, antalRetterTjekket, advar };
   })()`, 'regn');
   // kostvalget må aldrig sendes til Supabase (kun gemmes på enheden): updateUser må ikke få h med kost
   { const m = html.match(/function gemHusstand[\s\S]*?\n\}/); if (!m || /husstand: h \}/.test(m[0]) || !/const \{ kost, \.\.\.hSky \} = h/.test(m[0])) ud.fejl.push('gemHusstand sender kostvalget til Supabase'); }
+  // start() skal bruge kostFraEnhed, så en sky-kilde aldrig bestemmer kostvalget
+  if (!/state = gendan\(\{ \.\.\.kilde, state: \{ \.\.\.kilde\.state, kost: kostFraEnhed\(lokal\) \} \}\)/.test(html)) ud.fejl.push('start() gendanner kostvalget fra skyen i stedet for fra enheden');
+  if (!/data: \{ state: tilSky\(state\)/.test(html)) ud.fejl.push('gemSky sender state uden at fjerne kostvalget');
   for (const l of ud.info) console.log('  ' + l);
   for (const l of ud.advar) console.log(l);
   console.log('Tjekkede ' + ud.antalRetterTjekket + ' retter i puljerne (uafhængig kontrolliste).');
