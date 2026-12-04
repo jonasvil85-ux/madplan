@@ -1,6 +1,6 @@
 # Browser-QA af den udgivne side
 
-Sidst kørt: 2026-12-03 · https://madplan-blue.vercel.app/
+Sidst kørt: 2026-12-04 · https://madplan-blue.vercel.app/
 
 **Resultat: GRØN**
 
