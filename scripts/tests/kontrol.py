@@ -237,6 +237,8 @@ for navn, kmd in soeg_kandidater:
     p = subprocess.run(kmd, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600)
     if p.returncode == 3: continue
     soeg_koert = True
+    for l in p.stdout.splitlines():
+        if l.startswith('ADVARSEL: ') and l[10:] not in advarsler: advarsler.append(l[10:])
     if p.returncode: fejl.append(f'Browsertest af søgning i Vælg selv ({navn}) fejlede:' + chr(10) + chr(10).join((p.stdout + p.stderr).strip().splitlines()[-12:]))
     else: ok.append(f'søgning i Vælg selv i Chromium bestået ({navn})')
 if soeg_kandidater and not soeg_koert:
