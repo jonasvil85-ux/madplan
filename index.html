@@ -1141,6 +1141,8 @@ function mixFor(S) {  // alle opskrifter som retter for butikkerne S (cachet)
   if (!m) { const liste = MIXOPSKRIFTER.map(o => lavMixRet(o, S)); MIXHUKOMMELSE.set(nk, m = { liste, map: new Map(liste.map(r => [r.id, r])) }); }
   return m;
 }
+const PRIS_LOFT = 450;  // kr for hele retten: dyrere retter holdes ude af "Vælg selv" (en hel and koblet til en dyr and i avisen kan ellers give 565 kr)
+const DYRE = new Map();  // nøgle for butiksvalget -> retter holdt ude, så kontrollen kan skrive en advarsel med navn og pris
 function pool(S) {  // retterne man kan vælge mellem, når man handler i S: opskrifter med tilbud i S + butikkernes egne retter
   const nk = sNoegle(S);
   let p = POOLHUKOMMELSE.get(nk);
@@ -1150,7 +1152,9 @@ function pool(S) {  // retterne man kan vælge mellem, når man handler i S: ops
     const alle = [...mix, ...S.flatMap(k => data.butikker[k].retter.filter(r => !LIBNAVNE.has(r.navn) || !mixNavne.has(r.navn)))];
     const bedst = new Map();  // samme ret hos flere butikker vises kun én gang: den billigste udgave
     for (const r of alle) { const x = bedst.get(r.navn); if (!x || prisIAlt(r) < prisIAlt(x)) bedst.set(r.navn, r); }
-    POOLHUKOMMELSE.set(nk, p = alle.filter(r => bedst.get(r.navn) === r));
+    const dyre = [];
+    POOLHUKOMMELSE.set(nk, p = alle.filter(r => bedst.get(r.navn) === r && (prisIAlt(r) <= PRIS_LOFT || (dyre.push(r.id + ' ' + r.navn + ' ' + Math.round(prisIAlt(r)) + ' kr'), false))));
+    DYRE.set(nk, dyre);
   }
   return p;
 }
