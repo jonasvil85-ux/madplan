@@ -192,6 +192,7 @@ if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests',
         for flag, forvent in (('--kunstig', 0), ('--uden-loft', 1)):
             q = subprocess.run([shutil.which('node'), pj, ROD, flag], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300)
             if q.returncode != forvent: fejl.append(f'Pris-loftets rød-hold ({flag}) gav exit {q.returncode}, forventede {forvent}:' + chr(10) + chr(10).join((q.stdout + q.stderr).strip().splitlines()[:6]))
+            elif flag == '--uden-loft' and not re.search(r'FEJL:.*over 450 kr', q.stdout): fejl.append('Pris-loftets rød-hold (--uden-loft) fejlede uden at fange en ret over 450 kr (nedbrud, ikke en fanget fejl):' + chr(10) + chr(10).join((q.stdout + q.stderr).strip().splitlines()[:6]))
 elif os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'pool_pris.js')):
     advarsler.append('node findes ikke her – pris-loftet i "Vælg selv" er IKKE kørt')
 
