@@ -28,7 +28,7 @@ NYE_TILBUD_BONUS = 0.05  # pr. tilbud, retten bruger, som ingen valgt ret bruger
 
 
 # Ikke-mad (og drikkevarer), som aldrig må kobles til en ingrediens, selv om navnet ligner en madvare
-IKKE_MAD = re.compile(r"ris cuisine|brød- eller kageblanding|kageblanding|brødblanding|plantekøkken|test|maske|mask|collagen|shampoo|vitamin|lotion|parfume|spejl|massage|trimmer|batteri|vaskemiddel|opvask|"
+IKKE_MAD = re.compile(r"lillebror|ris cuisine|brød- eller kageblanding|kageblanding|brødblanding|plantekøkken|test|maske|mask|collagen|shampoo|vitamin|lotion|parfume|spejl|massage|trimmer|batteri|vaskemiddel|opvask|"
                       r"toilet|legetøj|dukke|julekalender|pude|plaid|sengetøj|krus|glas|gryde|kniv|lampe|pærer|kapsel|vodka|whisky|"
                       r"gin|likør|champagne|prosecco|rødvin|hvidvin|vin|øl|pilsner|sodavand|cola|energidrik|hundemad|kattemad|"
                       r"foder|gel|creme|serum|plaster|tablet|medicin|pastel|pastis", re.I)
@@ -99,8 +99,13 @@ def lav_ret(butik, tilbud, opskrift, rang=0):
                     b = rk[rang]
                 else:
                     b = vaelg_bedste(kand, m, e)
-                ids = [b['kort']]
-                if noegle:
+                dk = BR.daekning(b, m, e)
+                if dk is not None and dk < BR.MIN_DAEKNING:
+                    if noegle:
+                        return None  # tilbuddet er for lille til ingrediensen (fx hel and mod ét andebryst)
+                    kand = None
+                ids = [b['kort']] if kand else []
+                if noegle and ids:
                     noegler.add(b['kort'])
                 behov.setdefault(b['kort'], {})
                 behov[b['kort']][e] = behov[b['kort']].get(e, 0) + m
