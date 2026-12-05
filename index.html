@@ -1043,12 +1043,12 @@ const DAGE = ['Søndag', 'Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'L�
 const GEM = 'madplan-v3';
 // valgtVare: varer krydset af på indkøbslisten · ekstra: tilføjede varer · koebt: krydset af på indkøbssedlen
 const TOM = { trin: 'butik', seddelFane: null, sorter: 'niveau', niveau: 'alle', filter: 'alle', koekken: 'alle', kunRest: false, valgte: [], butik: null, butikker: [], koebButikker: [], maxButikker: 0, butikValgt: false, personer: 4, voksne: 2, boern: 2, mult: {},
-              valgtVare: {}, ekstra: [], koebt: {}, soeg: '', handlet: false, plan: [], dagPlads: {}, budget: 0, kost: 'alt' };
+              valgtVare: {}, ekstra: [], koebt: {}, soeg: '', handlet: false, plan: [], dagPlads: {}, budget: 0 };
 
 // Husstand: voksne + børn. retter.json er skrevet til en familie på 2 voksne + 2 børn (= faktor 1); et barn tæller som 0,6 voksenportion.
 const BARN_VAEGT = 0.6;
 const fraPersoner = p => p <= 1 ? [1, 0] : p === 2 ? [2, 0] : [2, p - 2];  // gamle gemte valg havde kun antal personer
-const husstand = s => ({ voksne: s.voksne, boern: s.boern, personer: s.voksne + s.boern, butikker: (s.butikker || []).slice(), maxButikker: s.maxButikker ?? 0, butik: s.butik, butikValgt: !!s.butikValgt, budget: s.budget || 0, kost: s.kost || 'alt' });  // det, der bevares, når valg nulstilles
+const husstand = s => ({ voksne: s.voksne, boern: s.boern, personer: s.voksne + s.boern, butikker: (s.butikker || []).slice(), maxButikker: s.maxButikker ?? 0, butik: s.butik, butikValgt: !!s.butikValgt, budget: s.budget || 0 });  // det, der bevares, når valg nulstilles
 const husstandTekst = (v, b) => `${v} ${v === 1 ? 'voksen' : 'voksne'}${b ? ` + ${b} ${b === 1 ? 'barn' : 'børn'}` : ''}`;
 const HUSSTANDE = [
   { k: 'enlig', navn: 'Mig selv', v: 1, b: 0 }, { k: 'par', navn: 'Os to', v: 2, b: 0 },
@@ -1073,13 +1073,15 @@ function skyTekst(t, fejl) {
   const el = document.getElementById('sky-status');
   if (el) { el.textContent = t; el.classList.toggle('fejl', !!fejl); }
 }
-const tilSky = ({ kost, ...resten }) => resten;  // kostvalget kan sige noget om religion eller helbred: det gemmes kun på enheden, aldrig i Supabase
-const kostFraEnhed = lokal => (lokal?.state?.kost === 'svin' || lokal?.state?.kost === 'veg') ? lokal.state.kost : 'alt';  // kostvalget hentes aldrig fra skyen, kun fra denne enhed
+// Kostvalget kan sige noget om religion eller helbred: det ligger i sin egen lokale nøgle, aldrig i `state`, husstanden, Supabase-tabellen eller user_metadata, og hentes aldrig fra skyen
+const KOST_GEM = 'madplan-kost';
+const laesKost = () => { try { const v = localStorage.getItem(KOST_GEM); return v === 'svin' || v === 'veg' ? v : 'alt'; } catch (e) { return 'alt'; } };  // ugyldig, tom eller blokeret = Alt
+let kostValg = laesKost();
 async function gemSky() {
   if (!sb || !bruger) return;
   try {
     if (!harValg()) return;  // tomme valg overskriver aldrig det, der er gemt på brugeren (fx ved login på en ny enhed)
-    const { error } = await sb.from(SKY).upsert({ user_id: bruger.id, data: { state: tilSky(state), valgteNavne: valgteNavne() }, genereret: data.genereret, opdateret: new Date().toISOString() });
+    const { error } = await sb.from(SKY).upsert({ user_id: bruger.id, data: { state, valgteNavne: valgteNavne() }, genereret: data.genereret, opdateret: new Date().toISOString() });
     if (error) throw error;
     skyTekst('Gemt på din bruger');
   } catch (e) {
@@ -1169,7 +1171,7 @@ function tilbudTekst(id) {  // tilbuddets overskrift og beskrivelse (til kostval
 }
 const kostRet = (r, kost) => kostPasser(r, kost, tilbudTekst);
 function pool(S) {  // retterne man kan vælge mellem, når man handler i S: opskrifter med tilbud i S + butikkernes egne retter
-  const kost = state.kost || 'alt', nk = sNoegle(S) + (kost !== 'alt' ? '|' + kost : '');
+  const kost = kostValg || 'alt', nk = sNoegle(S) + (kost !== 'alt' ? '|' + kost : '');
   let p = POOLHUKOMMELSE.get(nk);
   if (!p) {
     const mix = mixFor(S).liste.filter(r => r.ok && kostRet(r, kost)), mixNavne = new Set(mix.map(r => r.navn));
@@ -1323,7 +1325,7 @@ async function start() {
       } catch (e) { /* tabellen findes måske ikke endnu – brug det lokale */ }
     }
     const kilde = [lokal, sky].filter(k => k?.state?.valgte?.length).sort((a, b) => (b.tid || 0) - (a.tid || 0))[0];
-    if (kilde) { state = gendan({ ...kilde, state: { ...kilde.state, kost: kostFraEnhed(lokal) } }); }  // også en sky-kilde: kostvalget er altid det, der ligger på enheden
+    if (kilde) { state = gendan(kilde); }
     // Husstanden: den senest valgte på brugeren, ellers på enheden (har man valgt den uden at være logget ind, tages den med til brugeren)
     const lokalH = JSON.parse(localStorage.getItem(HUSSTAND_GEM) || 'null');
     const brugerH = bruger?.user_metadata?.husstand;
@@ -1796,7 +1798,7 @@ function* simulerTrin(k) {  // generator: holder pause (yield) efter hver delber
   return bedst || bedstUanset;
 }
 const TIEBREAK_KR = 10;
-const simSig = () => `${state.voksne}-${state.boern}|${state.budget || 0}` + (state.kost && state.kost !== 'alt' ? `|${state.kost}` : '');  // et budget giver et andet forslag  // forslag og priser gælder for én husstand ad gangen
+const simSig = () => `${state.voksne}-${state.boern}|${state.budget || 0}` + (kostValg && kostValg !== 'alt' ? `|${kostValg}` : '');  // et budget giver et andet forslag  // forslag og priser gælder for én husstand ad gangen
 function nulstilSim() { for (const o of [simStd, simPrisCache, simManuel, simAfvist, simFra, SIM_DEL]) for (const k in o) delete o[k]; }
 // Nyt budget: forslagene er gemt pr. husstand OG budget (simSig), så de beregnede uger kan blive liggende – også ugen uden budget,
 // som budgetsøgningen sammenligner med (den skal så ikke regnes igen). Kun brugerens egne byt nulstilles, fordi forslaget skifter.
@@ -1820,18 +1822,16 @@ function anvendHusstand(h) {
   if (h.max >= 0) state.maxButikker = Math.min(8, Math.floor(h.max));
   if (h.valgt) state.butikValgt = true;
   if (h.budget >= 0) state.budget = Math.min(20000, Math.round(h.budget));
-  if ('kost' in h) state.kost = h.kost === 'svin' || h.kost === 'veg' ? h.kost : 'alt';  // ugyldig værdi = Alt; Supabase har aldrig kostvalget, så en hentet husstand rører det ikke
   if (h.intro) localStorage.setItem(INTRO_GEM, '1');  // rundvisningen er set (også på en anden enhed)
   tilpasButikker();
   return true;
 }
 function gemHusstand(kunLokalt = false) {
-  const h = { voksne: state.voksne, boern: state.boern, butikker: state.butikker.slice(), max: state.maxButikker, valgt: state.butikValgt, intro: introSet() ? 1 : 0, budget: state.budget, kost: state.kost || 'alt' };
+  const h = { voksne: state.voksne, boern: state.boern, butikker: state.butikker.slice(), max: state.maxButikker, valgt: state.butikValgt, intro: introSet() ? 1 : 0, budget: state.budget };
   localStorage.setItem(HUSSTAND_GEM, JSON.stringify(h));
   if (!kunLokalt && sb && bruger) {
     clearTimeout(husstandTimer);
-    const { kost, ...hSky } = h;  // kostvalget kan sige noget om religion eller helbred: det gemmes kun på enheden, aldrig i Supabase
-    husstandTimer = setTimeout(async () => { try { await sb.auth.updateUser({ data: { husstand: hSky } }); } catch (e) { /* gemmes i det mindste på enheden */ } }, 1200);
+    husstandTimer = setTimeout(async () => { try { await sb.auth.updateUser({ data: { husstand: h } }); } catch (e) { /* gemmes i det mindste på enheden */ } }, 1200);
   }
 }
 function saetHusstand(v, b) {
@@ -2130,10 +2130,10 @@ const FIGUR = '<svg class="hl-figur" viewBox="0 0 20 30" aria-hidden="true"><cir
 const FIGUR_TOM = '<svg class="hl-figur tom" viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="7" r="4.6"/><path d="M2 29v-5.3a8 8 0 0 1 16 0V29z"/></svg>';
 let husstandAaben = false;
 const KOST_RAEKKER = [['alt', 'Alt', 'Ingen særlige ønsker'], ['svin', 'Uden svinekød', 'Ingen svin, bacon, skinke, pølser og leverpostej'], ['veg', 'Ingen kød eller fisk', 'Med æg og mejeri. Uden kød, fjerkræ, fisk og skaldyr']];
-const kostAktiv = () => state.kost === 'svin' || state.kost === 'veg';
+const kostAktiv = () => kostValg === 'svin' || kostValg === 'veg';
 function saetKost(k) {  // kostvalget skifter: forslaget regnes om (brugerens egne byt ryddes, som ved budgettet), valgte retter, der ikke passer, fjernes
-  if (!KOST_NAVN[k] || k === (state.kost || 'alt')) return;
-  state.kost = k; nulstilBudget();
+  if (!KOST_NAVN[k] || k === (kostValg || 'alt')) return;
+  kostValg = k; try { localStorage.setItem(KOST_GEM, k); } catch (e) { /* valget virker i denne session */ } nulstilBudget();
   state.valgte = state.valgte.filter(id => { const r = ret(id); return !r || kostRet(r, k); });
   state.koebButikker = [];
   try { gemHusstand(); } catch (e) { /* lageret er blokeret: valget gælder i denne session */ }
@@ -2144,7 +2144,7 @@ function saetKost(k) {  // kostvalget skifter: forslaget regnes om (brugerens eg
 }
 function kostHtml(plan) {  // statuslinje over madplanen og den ærlige besked, når kostvalget ikke levner nok retter
   if (!kostAktiv()) return '';
-  const S = aktivS(), antal = pool(S).length, hvor = S.length === 1 ? data.butikker[S[0]].navn : 'de butikker, du har valgt', navn = KOST_NAVN[state.kost];
+  const S = aktivS(), antal = pool(S).length, hvor = S.length === 1 ? data.butikker[S[0]].navn : 'de butikker, du har valgt', navn = KOST_NAVN[kostValg];
   const linje = `<div class="kost-linje"><span class="chip">${navn}</span><button type="button" data-kost-aabn>Ret</button></div>`;
   if (antal >= 5) return linje;
   const besked = antal === 0 ? `Ingen retter hos ${hvor} passer til '${navn}'.` : `Kun ${antal} ${antal === 1 ? 'ret' : 'retter'} hos ${hvor} ${antal === 1 ? 'passer' : 'passer'} til '${navn}'. Her er ${antal === 1 ? 'den' : 'dem'}, vi har.`;
@@ -2154,10 +2154,10 @@ function husstandInner() {  // knappen i toppen + boksen (en figur pr. voksen, e
   const { voksne: v, boern: b } = state;
   const figurer = (n, type) => !n && type === 'boern' ? FIGUR_TOM : FIGUR.repeat(Math.min(n, 5)) + (n > 5 ? `<span class="hl-flere">+${n - 5}</span>` : '');
   const raekke = (nogle, n, ent, fl) => `<div class="hl-raekke ${nogle}" role="group" aria-label="${fl}"><span class="hl-figurer">${figurer(n, nogle)}</span><span class="hl-tekst"><b>${n}</b> ${n === 1 ? ent : fl}</span><span class="hl-knapper"><button type="button" data-${nogle}="-1" aria-label="Færre ${fl}">−</button><button type="button" data-${nogle}="1" aria-label="Flere ${fl}">+</button></span></div>`;
-  return `<button type="button" class="hl-chip ${husstandAaben ? 'aaben' : ''}" data-husstand-aabn aria-expanded="${husstandAaben}" aria-haspopup="true" aria-label="Dine valg: ${husstandTekst(v, b)}${kostAktiv() ? ', ' + KOST_NAVN[state.kost].toLowerCase() : ''}" title="Dine valg">${ikon('users')}<span class="hl-chip-tekst">${husstandTekst(v, b).replace(' + ', ' · ')}${kostAktiv() ? ' · ' + KOST_NAVN[state.kost].toLowerCase() : ''}${state.budget ? ` · højst ${kr(state.budget)}` : ''}</span><span class="hl-badge">${v + b}</span>${kostAktiv() ? '<span class="kost-prik" aria-hidden="true"></span>' : ''}</button>
+  return `<button type="button" class="hl-chip ${husstandAaben ? 'aaben' : ''}" data-husstand-aabn aria-expanded="${husstandAaben}" aria-haspopup="true" aria-label="Dine valg: ${husstandTekst(v, b)}${kostAktiv() ? ', ' + KOST_NAVN[kostValg].toLowerCase() : ''}" title="Dine valg">${ikon('users')}<span class="hl-chip-tekst">${husstandTekst(v, b).replace(' + ', ' · ')}${kostAktiv() ? ' · ' + KOST_NAVN[kostValg].toLowerCase() : ''}${state.budget ? ` · højst ${kr(state.budget)}` : ''}</span><span class="hl-badge">${v + b}</span>${kostAktiv() ? '<span class="kost-prik" aria-hidden="true"></span>' : ''}</button>
     ${husstandAaben ? `<div class="hl-pop"><div class="hl-afsnit">Hvem skal spise med?</div>${raekke('voksne', v, 'voksen', 'voksne')}${raekke('boern', b, 'barn', 'børn')}
       <div class="hl-afsnit" id="kost-titel">Kost</div>
-      <div class="kost-gruppe" role="radiogroup" aria-labelledby="kost-titel">${KOST_RAEKKER.map(([k, t, u]) => `<button type="button" class="kost-valg" role="radio" aria-checked="${state.kost === k}" tabindex="${state.kost === k ? 0 : -1}" data-kost="${k}"><span>${t}<small>${u}</small></span><span class="kost-hak" aria-hidden="true">✓</span></button>`).join('')}</div>
+      <div class="kost-gruppe" role="radiogroup" aria-labelledby="kost-titel">${KOST_RAEKKER.map(([k, t, u]) => `<button type="button" class="kost-valg" role="radio" aria-checked="${kostValg === k}" tabindex="${kostValg === k ? 0 : -1}" data-kost="${k}"><span>${t}<small>${u}</small></span><span class="kost-hak" aria-hidden="true">✓</span></button>`).join('')}</div>
       <p class="kost-note">Vi sorterer efter ingredienserne i opskrifterne. Det er ikke en allergigaranti – tjek altid varedeklarationen.</p>
       <div class="hl-afsnit">Budget for ugens aftensmad <span class="hl-valgfri">(valgfrit)</span></div>
       <div class="bud-raekke"><input type="number" id="budget-input" inputmode="numeric" min="0" max="20000" step="50" placeholder="fx 600" value="${state.budget || ''}" aria-label="Budget for ugens aftensmad i kroner"><span>kr</span>${state.budget ? '<button type="button" class="chip" data-budget-ryd>Fjern</button>' : ''}</div></div>` : ''}`;
@@ -3096,7 +3096,7 @@ document.addEventListener('click', e => {  // kostvalget: valg i "Dine valg", "R
 document.addEventListener('keydown', e => {  // pil op/ned flytter i kostvalget (radiogruppe)
   if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key) || !e.target.closest?.('.kost-valg')) return;
   e.preventDefault();
-  const ks = KOST_RAEKKER.map(r => r[0]), nu = ks.indexOf(state.kost || 'alt'), n = ks[(nu + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : ks.length - 1)) % ks.length];
+  const ks = KOST_RAEKKER.map(r => r[0]), nu = ks.indexOf(kostValg || 'alt'), n = ks[(nu + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : ks.length - 1)) % ks.length];
   saetKost(n); document.querySelector(`.kost-valg[data-kost="${n}"]`)?.focus();
 });
 document.addEventListener('change', e => {

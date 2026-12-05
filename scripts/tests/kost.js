@@ -56,7 +56,7 @@ kør(kode, 'index.html');
     const KOED = /okse|kalv|lam|kylling|kalkun|and |ande|berberiand|fasan|krondyr|kød|bøf|steak|steg|roastbeef|entrecote|osso|gullasch|medaljon|filet|fisk|laks|torsk|rødspætte|tun|sej|rejer|skaldyr|muslin|krabbe|hummer|ansjos|sild|makrel|bouillon|fond|worcester/i;
     const undtag = t => /pastinak|grøntsagsbouillon|grøntsagsfrikadel/i.test(t);
     const brud = (r, kost) => [r.navn, ...r.ingredienser.map(i => i.navn)].map(t => t.toLowerCase()).filter(t => !undtag(t) && (SVIN.test(t) || (kost === 'veg' && KOED.test(t))));
-    const stil = (butikker, v, b, kost) => { state = { ...structuredClone(TOM), voksne: v, boern: b, personer: v + b, butikker, butik: butikker[0], butikValgt: true, kost }; nulstilSim(); };
+    const stil = (butikker, v, b, kost) => { state = { ...structuredClone(TOM), voksne: v, boern: b, personer: v + b, butikker, butik: butikker[0], butikValgt: true }; kostValg = kost; nulstilSim(); };
     const alle = Object.keys(data.butikker);
     let antalRetterTjekket = 0;
     // 1) 9 butikker x 3 husstande x 2 kostvalg (og alle butikker samlet): hverken puljen eller madplanen må indeholde en ret, der bryder kostvalget; ingen fejl ved få retter
@@ -96,44 +96,45 @@ kør(kode, 'index.html');
     stil(['bilka'], 2, 2, 'veg'); { const h = kostHtml(simPlan(simK())); if (!/Kun \\d+ retter hos/.test(h) || !/Fjern kostvalg/.test(h) || !/Prøv en anden butik/.test(h)) fejl.push('besked ved få retter mangler: ' + h.slice(0, 200)); if (!/Ret</.test(h)) fejl.push('"Ret"-knappen mangler'); }
     stil(['lidl'], 2, 2, 'veg'); { const h = kostHtml(simPlan(simK())); if (/kost-mangel/.test(h)) fejl.push('besked vises, selv om der er nok retter'); if (!/Ingen kød eller fisk/.test(h)) fejl.push('statuslinjen mangler'); }
     stil(['lidl'], 2, 2, 'alt'); if (kostHtml([]) !== '' ) fejl.push('uden kostvalg skal der ikke være en statuslinje');
-    // 6) gemning: valget huskes, og en ugyldig værdi bliver til Alt
-    stil(['lidl'], 2, 2, 'alt'); state.kost = 'svin'; gemHusstand(true);
-    const gemt = JSON.parse(localStorage.getItem(HUSSTAND_GEM)); if (gemt.kost !== 'svin') fejl.push('kostvalget gemmes ikke');
-    state.kost = 'alt'; anvendHusstand(gemt); if (state.kost !== 'svin') fejl.push('kostvalget gendannes ikke');
-    for (const ugyldig of [undefined, null, 'vegan', 7, {}]) { anvendHusstand({ ...gemt, kost: ugyldig }); if (state.kost !== 'alt') fejl.push('ugyldig værdi ' + JSON.stringify(ugyldig) + ' blev ikke til Alt'); }
+    // 6) gemning: valget ligger i sin egen lokale nøgle (madplan-kost), aldrig i state eller husstanden; en ugyldig værdi bliver til Alt
+    stil(['lidl'], 2, 2, 'alt'); saetKost('svin'); gemHusstand(true);
+    if (localStorage.getItem(KOST_GEM) !== 'svin') fejl.push('kostvalget gemmes ikke i sin egen nøgle');
+    if (KOST_GEM !== 'madplan-kost') fejl.push('nøglen skal hedde madplan-kost');
+    { const gemt = JSON.parse(localStorage.getItem(HUSSTAND_GEM)); if ('kost' in gemt) fejl.push('kostvalget ligger i den gemte husstand'); }
+    if ('kost' in state || 'kost' in husstand(state)) fejl.push('kostvalget ligger i state eller husstand()');
+    kostValg = 'alt'; if (laesKost() !== 'svin') fejl.push('kostvalget gendannes ikke fra madplan-kost');
+    for (const ugyldig of [null, '', 'vegan', '7', '{}']) { if (ugyldig === null) localStorage.removeItem(KOST_GEM); else localStorage.setItem(KOST_GEM, ugyldig); if (laesKost() !== 'alt') fejl.push('ugyldig værdi ' + JSON.stringify(ugyldig) + ' blev ikke til Alt'); }
+    localStorage.removeItem(KOST_GEM);
     // 6a) tilbuddet tæller: en ret, hvis tilbud er en salami, fjernes ved "Uden svinekød"
     { const tt = id => ({ T1: 'DELUXE Vildtsalami', T2: 'Økologiske gulerødder' })[id]; const Rt = id => ({ navn: 'Krondyrgryde', ingredienser: [{ navn: 'krondyrkød i tern', tilbud: [id] }] });
       if (kostPasser(Rt('T1'), 'svin', tt)) fejl.push('tilbuddet "Vildtsalami" fjernes ikke ved svin'); if (!kostPasser(Rt('T2'), 'svin', tt)) fejl.push('et uskyldigt tilbud fjernes ved en fejl'); }
-    // 6a2) en husstand hentet fra Supabase (uden kost) rører ikke det lokale kostvalg
-    { stil(['lidl'], 2, 2, 'veg'); const { kost: _k, ...udenKost } = gemt; anvendHusstand(udenKost); if (state.kost !== 'veg') fejl.push('en husstand uden kost nulstillede det lokale kostvalg'); }
+    // 6a2) en husstand med kost (hentet fra Supabase eller en gammel version) rører aldrig det lokale kostvalg, i begge retninger
+    for (const [lokalt, sky] of [['svin', 'veg'], ['veg', 'svin'], ['alt', 'veg'], ['svin', 'alt']]) { stil(['lidl'], 2, 2, lokalt); anvendHusstand({ voksne: 2, boern: 2, butikker: ['lidl'], kost: sky }); if (kostValg !== lokalt) fejl.push('husstand med kost "' + sky + '" ændrede det lokale valg "' + lokalt + '" til "' + kostValg + '"'); }
     // 6b) blokeret lager: valget virker i denne session (ingen undtagelse)
     { stil(['lidl'], 2, 2, 'alt'); const gem = localStorage.setItem; localStorage.setItem = () => { throw new Error('blocked'); };
-      try { saetKost('svin'); if (state.kost !== 'svin') fejl.push('kostvalget virker ikke, når lageret er blokeret'); } catch (e) { fejl.push('blokeret lager giver undtagelse: ' + e.message); } finally { localStorage.setItem = gem; } }
+      try { saetKost('svin'); if (kostValg !== 'svin') fejl.push('kostvalget virker ikke, når lageret er blokeret'); } catch (e) { fejl.push('blokeret lager giver undtagelse: ' + e.message); } finally { localStorage.setItem = gem; } }
     // 6c) skyen: gemSky må aldrig sende kostvalget til Supabase, og en sky-kilde må aldrig overskrive det lokale kostvalg
-    { stil(['lidl'], 2, 2, 'alt'); const lidlRet = data.butikker.lidl.retter.slice(0, 3).map(r => r.id); state.valgte = lidlRet; state.kost = 'svin';
+    { stil(['lidl'], 2, 2, 'alt'); const lidlRet = data.butikker.lidl.retter.slice(0, 3).map(r => r.id); state.valgte = lidlRet; kostValg = 'svin';
       const sendt = []; bruger = { id: 'u1' };
       sb = { from: () => ({ upsert: async o => { sendt.push(JSON.stringify(o)); return { error: null }; } }) };
       // gemSky skal kunne nås uden kald til skyTekst/DOM-fejl
       let ok = true; try { await gemSky(); } catch (e) { ok = false; fejl.push('gemSky kastede: ' + e.message); }
       if (ok && !sendt.length) fejl.push('gemSky sendte intet (testen kunne ikke prøve skyen)');
       for (const j of sendt) if (/"kost"|svin/.test(j.replace(/"navn":"[^"]*"/g, ''))) fejl.push('gemSky sender kostvalget til Supabase: ' + j.slice(0, 160));
-      if (state.kost !== 'svin') fejl.push('gemSky ændrede det lokale kostvalg');
-      // en gammel skyrække med kost ('veg') må ikke slå igennem; kun enhedens valg tæller
-      const kilde = { state: { ...tilSky(state), kost: 'veg' }, valgteNavne: valgteNavne(), genereret: data.genereret };
-      const m = JSON.stringify(kostFraEnhed({ state: { kost: 'svin' } })); if (m !== '"svin"') fejl.push('kostFraEnhed(svin) gav ' + m);
-      if (kostFraEnhed(null) !== 'alt' || kostFraEnhed({ state: { kost: 'vegan' } }) !== 'alt') fejl.push('kostFraEnhed uden gyldigt lokalt valg skal give alt');
-      const gendannet = gendan({ ...kilde, state: { ...kilde.state, kost: kostFraEnhed({ state: { kost: 'svin' } }) } }); if (gendannet.kost !== 'svin') fejl.push('gendan fra skyen mistede det lokale kostvalg');
-      const udenLokal = gendan({ ...kilde, state: { ...kilde.state, kost: kostFraEnhed(null) } }); if (udenLokal.kost !== 'alt') fejl.push('skyens kostvalg slog igennem på en enhed uden valg');
+      if (kostValg !== 'svin') fejl.push('gemSky ændrede det lokale kostvalg');
+      // en gammel skyrække med kost ('veg') må ikke slå igennem: gendan() rører ikke kostvalget
+      const kilde = { state: { ...state, kost: 'veg' }, valgteNavne: valgteNavne(), genereret: data.genereret };
+      gendan(kilde); if (kostValg !== 'svin') fejl.push('gendan fra skyen ændrede det lokale kostvalg');
       sb = null; bruger = null; }
     // 7) vegetarretter pr. butik (butikkens EGNE retter, optalt med kostvalgets ordliste): en kødfri uge kræver mindst 12 – advarsel, ikke fejl
     const advar = alle.map(k => [k, data.butikker[k].retter.filter(r => kostPasser(r, 'veg')).length]).filter(([, n]) => n < 12).map(([k, n]) => 'ADVARSEL: ' + k + ': kun ' + n + ' egne retter passer til "Ingen kød eller fisk" (mål: mindst 12, så en kødfri uge kan laves)');
     return { fejl, info, antalRetterTjekket, advar };
   })()`, 'regn');
-  // kostvalget må aldrig sendes til Supabase (kun gemmes på enheden): updateUser må ikke få h med kost
-  { const m = html.match(/function gemHusstand[\s\S]*?\n\}/); if (!m || /husstand: h \}/.test(m[0]) || !/const \{ kost, \.\.\.hSky \} = h/.test(m[0])) ud.fejl.push('gemHusstand sender kostvalget til Supabase'); }
-  // start() skal bruge kostFraEnhed, så en sky-kilde aldrig bestemmer kostvalget
-  if (!/state = gendan\(\{ \.\.\.kilde, state: \{ \.\.\.kilde\.state, kost: kostFraEnhed\(lokal\) \} \}\)/.test(html)) ud.fejl.push('start() gendanner kostvalget fra skyen i stedet for fra enheden');
-  if (!/data: \{ state: tilSky\(state\)/.test(html)) ud.fejl.push('gemSky sender state uden at fjerne kostvalget');
+  // statiske tjek af siden: kostvalget ligger kun i sin egen nøgle
+  { const m = html.match(/function gemHusstand[\s\S]*?\n\}/); if (!m || /kost/.test(m[0])) ud.fejl.push('gemHusstand nævner kostvalget'); }
+  { const m = html.match(/function anvendHusstand[\s\S]*?\n\}/); if (!m || /kost/.test(m[0])) ud.fejl.push('anvendHusstand rører kostvalget'); }
+  { const m = html.match(/async function start\(\)[\s\S]*?\n\}/); if (m && /kost/i.test(m[0])) ud.fejl.push('start() rører kostvalget'); }
+  if (/state\.kost|kost: *s\.kost|kost: *kostValg/.test(html)) ud.fejl.push('kostvalget ligger i state eller en husstand');
   for (const l of ud.info) console.log('  ' + l);
   for (const l of ud.advar) console.log(l);
   console.log('Tjekkede ' + ud.antalRetterTjekket + ' retter i puljerne (uafhængig kontrolliste).');
