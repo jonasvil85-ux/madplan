@@ -184,7 +184,15 @@ if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests',
 if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'pool_pris.js')):
     p = subprocess.run([shutil.which('node'), os.path.join(ROD, 'scripts', 'tests', 'pool_pris.js'), ROD], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300)
     if p.returncode: fejl.append('Pris-loftet i "Vælg selv" (pool_pris.js) fejlede:' + chr(10) + chr(10).join((p.stdout + p.stderr).strip().splitlines()[:12]))
-    else: ok.append('"Vælg selv" har ingen ret over 450 kr (også biblioteksretter) bestået')
+    else:
+        ok.append('"Vælg selv" har ingen ret over 450 kr (også biblioteksretter) bestået')
+        advarsler.extend(l[len('ADVARSEL: '):] for l in p.stdout.splitlines() if l.startswith('ADVARSEL: '))  # retter holdt ude af loftet, med navn og pris
+        # Rød-hold: en konstrueret dyr ret skal holdes ude (--kunstig), og uden loftet i koden skal testen FEJLE (--uden-loft)
+        pj = os.path.join(ROD, 'scripts', 'tests', 'pool_pris.js')
+        for flag, forvent in (('--kunstig', 0), ('--uden-loft', 1)):
+            q = subprocess.run([shutil.which('node'), pj, ROD, flag], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300)
+            if q.returncode != forvent: fejl.append(f'Pris-loftets rød-hold ({flag}) gav exit {q.returncode}, forventede {forvent}:' + chr(10) + chr(10).join((q.stdout + q.stderr).strip().splitlines()[:6]))
+            elif flag == '--uden-loft' and not re.search(r'FEJL:.*over 450 kr', q.stdout): fejl.append('Pris-loftets rød-hold (--uden-loft) fejlede uden at fange en ret over 450 kr (nedbrud, ikke en fanget fejl):' + chr(10) + chr(10).join((q.stdout + q.stderr).strip().splitlines()[:6]))
 elif os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'pool_pris.js')):
     advarsler.append('node findes ikke her – pris-loftet i "Vælg selv" er IKKE kørt')
 

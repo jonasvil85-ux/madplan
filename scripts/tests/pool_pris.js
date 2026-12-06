@@ -1,6 +1,7 @@
 // Pris-loft i "Vælg selv": ingen ret, som pool() viser (butikkens egne retter OG biblioteksopskrifter), må koste over 450 kr for hele retten.
 // Regner på de LIVE datafiler i rodmappen (ikke den frosne kopi). Køres af kontrol.py. Brug: node pool_pris.js <rodmappe> [--kunstig]
-// --kunstig lægger en opskrift med 40 gange så store mængder ind i alle butikkers pool som rød-hold-prøve (testen skal da fejle).
+// --kunstig lægger en opskrift med 40 gange så store mængder ind i alle butikkers pool som rød-hold-prøve: den skal da holdes ude af poolen (PRIS_LOFT i index.html) og stå i DYRE.
+// --uden-loft sætter PRIS_LOFT til uendelig i en kopi af sidens kode som rød-hold-prøve: testen skal da FEJLE (bevis for, at kontrollen stadig fanger en dyr ret).
 // Indlæser sidens EGEN JavaScript (ikoner.js, varer.js, pris.js, kategorier.js og scriptet i index.html) i en vm med en minimal
 // DOM-attrap og fastfrosset ur, og kalder sidens pool() for hver butik på de LIVE datafiler (retter.json, opskrifter.json,
 // tilbudsliste.json, naering.json i rodmappen). Fejler, hvis en ret i pool() koster over 450 kr for hele retten.
@@ -9,7 +10,8 @@
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), zlib = require('zlib');
 const rod = path.resolve(process.argv[2] || '.');
-const kunstig = process.argv.includes('--kunstig');
+const kunstig = process.argv.includes('--kunstig'), udenLoft = process.argv.includes('--uden-loft');
+const MIN_RETTER = 40;
 const laes = n => JSON.parse(fs.readFileSync(path.join(rod, n + '.json'), 'utf8'));
 const D = { retter: laes('retter'), opskrifter: laes('opskrifter'), tilbudsliste: laes('tilbudsliste'), naering: laes('naering') };
 
@@ -52,7 +54,8 @@ const html = fs.readFileSync(path.join(rod, 'index.html'), 'utf8');
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 if (scripts.length !== 1) throw new Error('forventede ét indlejret script i index.html, fandt ' + scripts.length);
 // De to sidste linjer starter siden (henter data, login); testen indlæser data selv
-const kode = scripts[0].replace(/^forhent\(\);\s*$/m, '').replace(/^startAuth\(start\);.*$/m, '');
+let kode = scripts[0].replace(/^forhent\(\);\s*$/m, '').replace(/^startAuth\(start\);.*$/m, '');
+if (udenLoft) { const k2 = kode.replace('const PRIS_LOFT = 450;', 'const PRIS_LOFT = Infinity;'); if (k2 === kode) throw new Error('kunne ikke finde PRIS_LOFT i index.html'); kode = k2; }
 if (kode === scripts[0]) throw new Error('kunne ikke finde start-linjerne (forhent/startAuth) i index.html');
 kør(kode, 'index.html');
 
@@ -60,11 +63,19 @@ kør(kode, 'index.html');
   await kør('(async () => { await start(); })()', 'start');
   const ud = kør(`(() => { const o = {}; for (const bk of Object.keys(data.butikker)) {
     state = { ...structuredClone(TOM), voksne: 2, boern: 2, personer: 4, butikker: [bk], butik: bk, butikValgt: true }; nulstilSim();
-    const p = pool([bk]); const over = p.filter(r => prisIAlt(r) > 450).map(r => r.id + ' ' + r.navn + ' ' + Math.round(prisIAlt(r)) + ' kr');
-    o[bk] = { antal: p.length, over }; } return JSON.stringify(o); })()`, 'maal');
+    const p = pool([bk]); const dyre = (DYRE.get(sNoegle([bk])) || []).slice(); const over = p.filter(r => prisIAlt(r) > 450).map(r => r.id + ' ' + r.navn + ' ' + Math.round(prisIAlt(r)) + ' kr');
+    o[bk] = { antal: p.length, over, dyre, kunstigIPool: p.some(r => r.navn === 'KUNSTIG DYR RET') }; } return JSON.stringify(o); })()`, 'maal');
   const res = JSON.parse(ud);
   let fejl = 0;
-  for (const [bk, v] of Object.entries(res)) { if (v.over.length) { fejl++; console.log('FEJL: ' + bk + ' viser i "Vælg selv" ' + v.over.length + ' ret(ter) over 450 kr: ' + v.over.join('; ')); } }
+  for (const [bk, v] of Object.entries(res)) {
+    if (v.over.length) { fejl++; console.log('FEJL: ' + bk + ' viser i "Vælg selv" ' + v.over.length + ' ret(ter) over 450 kr: ' + v.over.join('; ')); }
+    if (v.antal < MIN_RETTER) { fejl++; console.log('FEJL: ' + bk + ' har kun ' + v.antal + ' retter i "Vælg selv" (mindst ' + MIN_RETTER + ')'); }
+    for (const d of v.dyre.filter(x => !x.includes('KUNSTIG DYR RET'))) console.log('ADVARSEL: ' + bk + ': holdt ude af "Vælg selv" (over 450 kr): ' + d);
+    if (kunstig && v.kunstigIPool) { fejl++; console.log('FEJL: ' + bk + ': den kunstige dyre ret er i poolen'); }
+  }
+  // Ikke alle butikker kan lave den kunstige ret (ingen tilbud til dens nøgle-ingredienser), men mindst fire skal have holdt den ude
+  const antalUde = Object.values(res).filter(v => v.dyre.some(x => x.includes('KUNSTIG DYR RET'))).length;
+  if (kunstig && antalUde < 4) { fejl++; console.log('FEJL: den kunstige dyre ret blev kun holdt ude i ' + antalUde + ' butikker (forventede mindst 4)'); }
   if (!Object.keys(res).length) { console.log('FEJL: ingen butikker målt'); fejl++; }
   if (!fejl) console.log('POOL-PRIS: BESTÅET (' + Object.entries(res).map(([b, v]) => b + ' ' + v.antal).join(', ') + ')');
   process.exit(fejl ? 1 : 0);
