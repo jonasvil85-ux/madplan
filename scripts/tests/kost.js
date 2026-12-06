@@ -135,6 +135,24 @@ kør(kode, 'index.html');
   { const m = html.match(/function anvendHusstand[\s\S]*?\n\}/); if (!m || /kost/.test(m[0])) ud.fejl.push('anvendHusstand rører kostvalget'); }
   { const m = html.match(/async function start\(\)[\s\S]*?\n\}/); if (m && /kost/i.test(m[0])) ud.fejl.push('start() rører kostvalget'); }
   if (/state\.kost|kost: *s\.kost|kost: *kostValg/.test(html)) ud.fejl.push('kostvalget ligger i state eller en husstand');
+  // 8) ALLE ingrediensnavne i retter.json og opskrifter.json mod en uafhængig liste over kendte kødvarer (forsøg 5: pepperoni slap igennem, fordi kun tilbuddets tekst tilfældigvis fangede den)
+  { const KENDT_SVIN = ['svinekød', 'grisekød', 'flæsk', 'bacon', 'skinke', 'parmaskinke', 'serrano', 'prosciutto', 'medister', 'pølse', 'frikadelle', 'leverpostej', 'spegepølse', 'chorizo', 'salami', 'pepperoni', 'gyros', 'salsiccia', 'pancetta', 'mortadella', 'kassler', 'hamburgerryg', 'ribben', 'spareribs', 'nakkekotelet', 'mørbrad', 'gelatine', 'nduja'];
+    const KENDT_KOED = ['hakket oksekød', 'oksefilet', 'kalvekød', 'lammekølle', 'kyllingebryst', 'kalkunbryst', 'and', 'andebryst', 'fasan', 'krondyr', 'hjortebøf', 'bøf', 'entrecote', 'roastbeef', 'kebab', 'laksefilet', 'torskefilet', 'rødspætte', 'tun i vand', 'sej', 'rejer', 'scampi', 'kammuslinger', 'muslinger', 'krabbe', 'hummer', 'ansjos', 'sild', 'makrel', 'fiskefrikadeller', 'blæksprutte', 'bouillonterning', 'oksefond', 'worcestershiresauce'];
+    const R2 = n => ({ navn: 'Test', ingredienser: [{ navn: n }, { navn: 'løg' }] });
+    for (const n of KENDT_SVIN) { if (sb.kostPasser(R2(n), 'svin')) ud.fejl.push('kendt svinekødsvare "' + n + '" fanges ikke ved "Uden svinekød"'); if (sb.kostPasser(R2(n), 'veg')) ud.fejl.push('kendt svinekødsvare "' + n + '" fanges ikke ved "Ingen kød eller fisk"'); }
+    for (const n of KENDT_KOED) if (sb.kostPasser(R2(n), 'veg')) ud.fejl.push('kendt kød/fisk-vare "' + n + '" fanges ikke ved "Ingen kød eller fisk"');
+    const re = l => new RegExp(l.map(w => w === 'and' || w === 'sej' ? '(?<![a-zæøå])' + w + '(?![a-zæøå])' : w).join('|'), 'i');
+    const reS = re(KENDT_SVIN), reK = re(KENDT_KOED.concat(KENDT_SVIN));
+    const levende = [];
+    for (const fil of ['retter.json', 'opskrifter.json']) { const sti = path.join(rod, fil); if (!fs.existsSync(sti)) continue; const j = JSON.parse(fs.readFileSync(sti, 'utf8'));
+      const lister = fil === 'retter.json' ? Object.values(j.butikker || {}).flatMap(b => b.retter || []) : (j.opskrifter || []);
+      for (const r of lister) for (const i of (r.ingredienser || [])) levende.push([r.navn, typeof i === 'string' ? i : (i.navn || '')]); }
+    const set = new Set(); let antal = 0;
+    for (const [rn, n] of levende) { const t = n.toLowerCase(); if (!t || set.has(t)) continue; set.add(t); antal++;
+      if (/pastinak|grøntsagsbouillon|grøntsagsfrikadel|grøntsagsfond|vegetar|svampebouillon/.test(t)) continue;
+      if (reS.test(t) && sb.kostPasser(R2(n), 'svin')) ud.fejl.push('ingrediensen "' + n + '" (i "' + rn + '") er en kendt svinekødsvare, men fanges ikke ved "Uden svinekød"');
+      if (reK.test(t) && sb.kostPasser(R2(n), 'veg')) ud.fejl.push('ingrediensen "' + n + '" (i "' + rn + '") er en kendt kød/fisk-vare, men fanges ikke ved "Ingen kød eller fisk"'); }
+    console.log('Kendt-kødvare-test: ' + KENDT_SVIN.length + ' svine- og ' + KENDT_KOED.length + ' kød/fisk-ord, ' + antal + ' forskellige ingrediensnavne i retter.json og opskrifter.json.'); }
   for (const l of ud.info) console.log('  ' + l);
   for (const l of ud.advar) console.log(l);
   console.log('Tjekkede ' + ud.antalRetterTjekket + ' retter i puljerne (uafhængig kontrolliste).');

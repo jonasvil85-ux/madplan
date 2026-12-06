@@ -162,11 +162,11 @@ function ugeplanValg(retter) {
 // I tvivl fjernes retten hellere end at blive. Æg og mejeri bliver. Mayonnaise, remoulade og pesto fjernes ikke (de er ikke på listerne).
 // "del": ordet må stå hvor som helst i et ord (svinekød, grisekød, flæskesteg). "start": ordet skal stå i begyndelsen af et ord (så "nakke" ikke rammer "pastinakker").
 const KOST_SVIN = {
-  del: ['svin', 'gris', 'flæsk', 'bacon', 'skink', 'medister', 'pølse', 'frikadelle', 'leverpostej', 'spegepølse', 'chorizo', 'salami', 'salsiccia', 'pancetta', 'prosciutto', 'ribben', 'spareribs', 'gelatine', 'kassler', 'hamburgerryg', 'hakket kød', 'hakket grise'],
+  del: ['svin', 'gris', 'flæsk', 'bacon', 'skink', 'medister', 'pølse', 'frikadelle', 'leverpostej', 'spegepølse', 'chorizo', 'salami', 'salsiccia', 'pancetta', 'prosciutto', 'ribben', 'spareribs', 'gelatine', 'kassler', 'hamburgerryg', 'hakket kød', 'hakket grise', 'pepperoni', 'gyros', 'serrano', 'mortadella', 'nduja', 'jamón', 'jamon', 'lardo'],
   start: ['nakke', 'kam', 'mørbrad', 'kotelet', 'ham'],
 };
 const KOST_KOED = {
-  del: ['okse', 'kalv', 'lam', 'kylling', 'kalkun', 'landand', 'berberiand', 'fasan', 'krondyr', 'hjort', 'vildt', 'kød', 'bøf', 'steak', 'steg', 'roastbeef', 'entrecote', 'osso buco', 'gullasch', 'medaljon', 'filet', 'fisk', 'laks', 'torsk', 'rødspætte', 'rejer', 'skaldyr', 'muslinger', 'krabbe', 'hummer', 'ansjos', 'sardin', 'makrel', 'sild', 'ørred', 'kuller', 'hellefisk', 'tilapia', 'panga', 'blæksprutte', 'worcestershire', 'fiskesauce', 'fiskesovs', 'bouillon', 'oksefond'],
+  del: ['okse', 'kalv', 'lam', 'kylling', 'kalkun', 'landand', 'berberiand', 'fasan', 'krondyr', 'hjort', 'vildt', 'kød', 'bøf', 'steak', 'steg', 'roastbeef', 'entrecote', 'osso buco', 'gullasch', 'medaljon', 'filet', 'fisk', 'laks', 'torsk', 'rødspætte', 'rejer', 'skaldyr', 'muslinger', 'krabbe', 'hummer', 'scampi', 'kammusling', 'kebab', 'ansjos', 'sardin', 'makrel', 'sild', 'ørred', 'kuller', 'hellefisk', 'tilapia', 'panga', 'blæksprutte', 'worcestershire', 'fiskesauce', 'fiskesovs', 'bouillon', 'oksefond'],
   start: ['ande', 'fond', 'tun', 'sej', 'torsk'],
   ord: ['and', 'fond'],  // hele ord
 };
