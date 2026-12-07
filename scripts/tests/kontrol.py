@@ -47,10 +47,7 @@ if retter:
         L = b['retter']; tot += len(L)
         if len(L) < 40:
             fejl.append(f'{kode}: kun {len(L)} retter (mål: mindst 40)')
-        # Vegetarretter (kategori 'vegetar', som i kategorier.js): en kødfri uge kræver mindst 12 pr. butik – advarsel, ikke fejl
-        antal_veg = sum(1 for r in L if r.get('kategori') == 'vegetar')
-        if antal_veg < 12:
-            advarsler.append(f'{kode}: kun {antal_veg} vegetarretter (mål: mindst 12, så en kødfri uge kan laves)')
+        # Vegetarretter: optælles af kost.js med kostvalgets egen ordliste (kategorier.js) – se afsnit 7b2
         navne = [r['navn'] for r in L]
         for n in {n for n in navne if navne.count(n) > 1}:
             fejl.append(f'{kode}: retten "{n}" findes to gange')
@@ -180,6 +177,15 @@ if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests',
     if p.returncode: fejl.append('Test af budget fejlede:' + chr(10) + chr(10).join((p.stdout + p.stderr).strip().splitlines()[:12]))
     else: ok.append('budget bestået')
 
+# ---------- 7b2. Kostvalg ("Uden svinekød", "Ingen kød eller fisk"): ingen vist ret bryder valget; vegetarretter pr. butik (node; se scripts/tests/kost.js) ----------
+if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'kost.js')):
+    p = subprocess.run([shutil.which('node'), os.path.join(ROD, 'scripts', 'tests', 'kost.js'), ROD, os.path.join(ROD, 'scripts', 'tests', 'fixtur')], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300)
+    if p.returncode: fejl.append('Test af kostvalg (kost.js) fejlede:' + chr(10) + chr(10).join((p.stdout + p.stderr).strip().splitlines()[:12]))
+    else: ok.append('kostvalg bestået')
+    advarsler.extend(l[len('ADVARSEL: '):] for l in p.stdout.splitlines() if l.startswith('ADVARSEL:'))
+elif os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'kost.js')):
+    advarsler.append('node findes ikke her – kostvalgets test (kost.js) er IKKE kørt')
+
 # ---------- 7c. Pris-loft i "Vælg selv": ingen ret, som pool() viser (også biblioteksopskrifter), over 450 kr (node, LIVE data; se scripts/tests/pool_pris.js) ----------
 if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'pool_pris.js')):
     p = subprocess.run([shutil.which('node'), os.path.join(ROD, 'scripts', 'tests', 'pool_pris.js'), ROD], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300)
@@ -254,6 +260,15 @@ if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests',
     else: ok.append('nye tilbud siden sidst i Chromium bestået')
 else:
     advarsler.append('node findes ikke her – browsertesten af "Nye tilbud siden sidst" er IKKE kørt')
+
+# Kostvalget i Chromium (kost_browser.js, node-Playwright): tre rækker >= 44 px, statuslinje, ærlig besked, 390 og 360 px
+if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'kost_browser.js')):
+    p = subprocess.run([shutil.which('node'), os.path.join(ROD, 'scripts', 'tests', 'kost_browser.js'), ROD], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600)
+    if p.returncode == 3: advarsler.append('Playwright/Chromium findes ikke i node her – browsertesten af kostvalget er IKKE kørt')
+    elif p.returncode: fejl.append('Browsertest af kostvalget fejlede:' + chr(10) + chr(10).join((p.stdout + p.stderr).strip().splitlines()[-12:]))
+    else: ok.append('kostvalg i Chromium bestået')
+else:
+    advarsler.append('node findes ikke her – browsertesten af kostvalget er IKKE kørt')
 
 print('OK:      ' + '; '.join(ok))
 for a in advarsler[:40]: print('ADVARSEL:', a)

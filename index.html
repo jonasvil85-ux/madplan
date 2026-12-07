@@ -421,6 +421,25 @@ button.link { background: none; border: 0; color: var(--text-3); text-decoration
 .hl-badge { display: none; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent-fill); color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; }
 .hl-afsnit { padding: 10px 0 2px; color: var(--text-2); font-size: 13px; font-weight: 600; }
 .hl-valgfri { font-weight: 400; color: var(--text-3); }
+.kost-gruppe { display: grid; gap: 8px; padding: 6px 0 4px; }
+.kost-valg { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; padding: 12px; text-align: left; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text-2); font: inherit; font-size: 15px; cursor: pointer; }
+.kost-valg small { display: block; margin-top: 2px; font-size: 13px; color: var(--text-3); }
+.kost-valg[aria-checked="true"] { border: 2px solid var(--valgt); padding: 11px; background: rgba(232,116,59,.12); color: var(--text-1); }
+.kost-valg .kost-hak { color: var(--valgt); font-weight: 700; visibility: hidden; }
+.kost-valg[aria-checked="true"] .kost-hak { visibility: visible; }
+.kost-valg:focus-visible, .kost-linje button:focus-visible, .kost-mangel button:focus-visible { outline: 2px solid var(--valgt); outline-offset: 2px; }
+.kost-note { margin: 4px 0 8px; font-size: 12px; color: var(--text-3); }
+.hl-chip .kost-prik { display: none; position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; border-radius: 50%; background: var(--valgt); }
+.hl-chip { position: relative; }
+.kost-linje { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; font-size: 13px; color: var(--text-2); }
+.kost-linje .chip { cursor: default; }
+.kost-linje button { min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--text-2); font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; }
+.kost-mangel { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--amber); background: var(--surface-2); color: var(--text-1); font-size: 14px; }
+.kost-mangel p { margin: 0 0 8px; }
+.kost-mangel .kost-knapper { display: flex; flex-direction: column; gap: 8px; }
+.kost-mangel button { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text-1); font: inherit; font-size: 14px; cursor: pointer; }
+@media (min-width: 560px) { .kost-mangel .kost-knapper { flex-direction: row; } }
+@media (max-width: 700px) { .hl-chip .kost-prik { display: block; } }
 .bud-raekke { display: flex; align-items: center; gap: 8px; padding: 4px 0 10px; }
 .bud-raekke input { width: 110px; min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text-1); font: inherit; }
 .bud-raekke .chip { min-height: 44px; }
@@ -1054,6 +1073,10 @@ function skyTekst(t, fejl) {
   const el = document.getElementById('sky-status');
   if (el) { el.textContent = t; el.classList.toggle('fejl', !!fejl); }
 }
+// Kostvalget kan sige noget om religion eller helbred: det ligger i sin egen lokale nøgle, aldrig i `state`, husstanden, Supabase-tabellen eller user_metadata, og hentes aldrig fra skyen
+const KOST_GEM = 'madplan-kost';
+const laesKost = () => { try { const v = localStorage.getItem(KOST_GEM); return v === 'svin' || v === 'veg' ? v : 'alt'; } catch (e) { return 'alt'; } };  // ugyldig, tom eller blokeret = Alt
+let kostValg = laesKost();
 async function gemSky() {
   if (!sb || !bruger) return;
   try {
@@ -1143,13 +1166,19 @@ function mixFor(S) {  // alle opskrifter som retter for butikkerne S (cachet)
 }
 const PRIS_LOFT = 450;  // kr for hele retten: dyrere retter holdes ude af "Vælg selv" (en hel and koblet til en dyr and i avisen kan ellers give 565 kr)
 const DYRE = new Map();  // nøgle for butiksvalget -> retter holdt ude, så kontrollen kan skrive en advarsel med navn og pris
+let TILBUDTEKST = null, TILBUDDATA = null;
+function tilbudTekst(id) {  // tilbuddets overskrift og beskrivelse (til kostvalget); id'erne er unikke på tværs af butikker
+  if (!TILBUDTEKST || TILBUDDATA !== data) { TILBUDDATA = data; TILBUDTEKST = new Map(); for (const b of Object.values(data.butikker)) for (const [k, t] of Object.entries(b.tilbud || {})) TILBUDTEKST.set(k, (t.navn || '') + ' ' + (t.beskrivelse || '')); }
+  return TILBUDTEKST.get(id);
+}
+const kostRet = (r, kost) => kostPasser(r, kost, tilbudTekst);
 function pool(S) {  // retterne man kan vælge mellem, når man handler i S: opskrifter med tilbud i S + butikkernes egne retter
-  const nk = sNoegle(S);
+  const kost = kostValg || 'alt', nk = sNoegle(S) + (kost !== 'alt' ? '|' + kost : '');
   let p = POOLHUKOMMELSE.get(nk);
   if (!p) {
-    const mix = mixFor(S).liste.filter(r => r.ok), mixNavne = new Set(mix.map(r => r.navn));
+    const mix = mixFor(S).liste.filter(r => r.ok && kostRet(r, kost)), mixNavne = new Set(mix.map(r => r.navn));
     // En butiks egen ret, der hedder det samme som en biblioteksopskrift, erstattes af biblioteksversionen (som vælger det billigste tilbud blandt butikkerne) – men kun hvis den kan laves til tilbud
-    const alle = [...mix, ...S.flatMap(k => data.butikker[k].retter.filter(r => !LIBNAVNE.has(r.navn) || !mixNavne.has(r.navn)))];
+    const alle = [...mix, ...S.flatMap(k => data.butikker[k].retter.filter(r => kostRet(r, kost) && (!LIBNAVNE.has(r.navn) || !mixNavne.has(r.navn))))];
     const bedst = new Map();  // samme ret hos flere butikker vises kun én gang: den billigste udgave
     for (const r of alle) { const x = bedst.get(r.navn); if (!x || prisIAlt(r) < prisIAlt(x)) bedst.set(r.navn, r); }
     const dyre = [];
@@ -1300,7 +1329,7 @@ async function start() {
       } catch (e) { /* tabellen findes måske ikke endnu – brug det lokale */ }
     }
     const kilde = [lokal, sky].filter(k => k?.state?.valgte?.length).sort((a, b) => (b.tid || 0) - (a.tid || 0))[0];
-    if (kilde) state = gendan(kilde);
+    if (kilde) { state = gendan(kilde); }
     // Husstanden: den senest valgte på brugeren, ellers på enheden (har man valgt den uden at være logget ind, tages den med til brugeren)
     const lokalH = JSON.parse(localStorage.getItem(HUSSTAND_GEM) || 'null');
     const brugerH = bruger?.user_metadata?.husstand;
@@ -1582,7 +1611,8 @@ function laegPaaDage(valgt, mult) {  // fredagsmad (pizza/tacos/burger) om freda
   weekend.forEach(i => { ud[i] = rest.shift(); });
   rest.sort((a, b) => a.tid_minutter - b.tid_minutter);
   dage.forEach((d, i) => { if (!ud[i]) ud[i] = rest.shift(); });
-  return dage.map((dato, i) => ({ dato, r: ud[i], mult: mult[ud[i].id] || 1 }));
+  // Færre end 7 retter (kun ved et kostvalg, der ikke levner nok): kun de dage, der har en ret – siden aldrig fylder op med retter, der bryder kostvalget
+  return dage.map((dato, i) => ud[i] ? ({ dato, r: ud[i], mult: mult[ud[i].id] || 1 }) : null).filter(Boolean);
 }
 const medUdvalg = fn => {  // kør en beregning med et midlertidigt udvalg af retter (state.valgte/state.mult sættes tilbage bagefter)
   const gem = { v: state.valgte, m: state.mult };
@@ -1596,7 +1626,7 @@ function simFraButikker(stores) {
   // Spild tæller med som ekstra pris, men rester der kan fryses/gemmes tæller kun lidt (REST_VAEGT). Hver ekstra butik koster lidt (STRAF_PR_EKSTRA_BUTIK).
   const nk = sNoegle(stores) + '|' + simSig();
   if (SIM_DEL[nk]) return SIM_DEL[nk];
-  const { valgt, mult } = medS(stores, () => {
+  const { valgt, mult, maal } = medS(stores, () => {
     const loft = simLoft(), f = Math.max(faktor(), 0.3);
     const alle0 = pool(stores);
     // Med børn: kun retter, børn gider (mindst 25, så der er noget at vælge imellem – ellers de 25 mest børnevenlige)
@@ -1663,13 +1693,13 @@ function simFraButikker(stores) {
       }
     }
     for (const r of alle.slice().sort((x, y) => boernScore(y) - boernScore(x))) { if (vt.length === 7) break; if (!vt.includes(r)) vt.push(r); }  // for få efter loft: fyld op
-    return { valgt: vt, mult: fordobl(vt) };
+    return { valgt: vt, mult: fordobl(vt), maal: Math.min(7, alle.length) };
   });
   const plan = laegPaaDage(valgt, mult);
   const t = ugePris(valgt.map(r => r.id), mult, stores);
   plan.S = stores;  // butikkerne retterne er bygget til
   plan.butikker = t.butikker;  // de butikker, madplanen faktisk handler i
-  plan.kost = valgt.length === 7 ? t.ialt + SPILD_I_SAMMENLIGNING * t.spild + (t.butikker.length - 1) * STRAF_PR_EKSTRA_BUTIK + SIM_BUDGET_VAEGT * budgetOver(t.ialt) : Infinity;  // lavere er bedre
+  plan.kost = valgt.length === maal ? t.ialt + SPILD_I_SAMMENLIGNING * t.spild + (t.butikker.length - 1) * STRAF_PR_EKSTRA_BUTIK + SIM_BUDGET_VAEGT * budgetOver(t.ialt) + (7 - valgt.length) * 10000 : Infinity;  // lavere er bedre
   // Med et budget søges der først efter en uge under budgettet. Søgningen er ikke perfekt, så ugen uden budget regnes også:
   // holder den budgettet, bruges den uændret (et højt budget ændrer aldrig forslaget); ellers vinder den bedste af de to. Et budget gør aldrig ugen dyrere.
   if (state.budget > 0 && !simUdenBudget && plan.kost !== Infinity) {
@@ -1693,6 +1723,7 @@ function butikMuligheder() {  // [{ n, k, plan, pris }] for 1..3 butikker (en mu
   for (let n = 1; n <= Math.min(3, state.butikker.length); n++) {
     const k = noegleFor(n), plan = simStandard(k);
     if (n > 1 && plan.butikker.length < n) continue;
+    if (ud.length && plan.length < ud[ud.length - 1].plan.length) continue;  // kostvalg: en uge med færre retter er ikke "billigere" – den ekstra butik giver bare færre retter
     const pris = simPris(k);
     if (ud.length && pris.ialt >= ud[ud.length - 1].pris.ialt - 1) continue;  // en ekstra butik, der ikke gør det billigere, vises ikke
     ud.push({ n, k, plan, pris });
@@ -1771,7 +1802,7 @@ function* simulerTrin(k) {  // generator: holder pause (yield) efter hver delber
   return bedst || bedstUanset;
 }
 const TIEBREAK_KR = 10;
-const simSig = () => `${state.voksne}-${state.boern}|${state.budget || 0}`;  // et budget giver et andet forslag  // forslag og priser gælder for én husstand ad gangen
+const simSig = () => `${state.voksne}-${state.boern}|${state.budget || 0}` + (kostValg && kostValg !== 'alt' ? `|${kostValg}` : '');  // et budget giver et andet forslag  // forslag og priser gælder for én husstand ad gangen
 function nulstilSim() { for (const o of [simStd, simPrisCache, simManuel, simAfvist, simFra, SIM_DEL]) for (const k in o) delete o[k]; }
 // Nyt budget: forslagene er gemt pr. husstand OG budget (simSig), så de beregnede uger kan blive liggende – også ugen uden budget,
 // som budgetsøgningen sammenligner med (den skal så ikke regnes igen). Kun brugerens egne byt nulstilles, fordi forslaget skifter.
@@ -2076,6 +2107,7 @@ function simuleringHtml() {
   return `<div class="panel simulering" id="simulering">
     <div class="panel-hoved"><div><h2>Madplan</h2><p class="sim-undertekst">Brug forslaget, byt en ret &ndash; eller vælg selv.</p></div>
       <span class="panel-hoved-hoejre">${simAendret(k) ? `<button type="button" class="chip" data-sim-nulstil="${esc(k)}">Tilbage til forslaget</button>` : ''}</span></div>
+    ${kostHtml(plan)}
     ${budgetNote(pris, k, antalDage)}
     <div class="kalender">${kort}</div>
     <div class="sim-bund">
@@ -2101,12 +2133,36 @@ function budgetNote(pris, k, dage = 7) {  // ærlig besked under madplanens over
 const FIGUR = '<svg class="hl-figur" viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="7" r="5.2"/><path d="M1.5 29.5v-5.8a8.5 8.5 0 0 1 17 0v5.8z"/></svg>';
 const FIGUR_TOM = '<svg class="hl-figur tom" viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="7" r="4.6"/><path d="M2 29v-5.3a8 8 0 0 1 16 0V29z"/></svg>';
 let husstandAaben = false;
+const KOST_RAEKKER = [['alt', 'Alt', 'Ingen særlige ønsker'], ['svin', 'Uden svinekød', 'Ingen svin, bacon, skinke, pølser og leverpostej'], ['veg', 'Ingen kød eller fisk', 'Med æg og mejeri. Uden kød, fjerkræ, fisk og skaldyr']];
+const kostAktiv = () => kostValg === 'svin' || kostValg === 'veg';
+function saetKost(k) {  // kostvalget skifter: forslaget regnes om (brugerens egne byt ryddes, som ved budgettet), valgte retter, der ikke passer, fjernes
+  if (!KOST_NAVN[k] || k === (kostValg || 'alt')) return;
+  kostValg = k; try { localStorage.setItem(KOST_GEM, k); } catch (e) { /* valget virker i denne session */ } nulstilBudget();
+  state.valgte = state.valgte.filter(id => { const r = ret(id); return !r || kostRet(r, k); });
+  state.koebButikker = [];
+  try { gemHusstand(); } catch (e) { /* lageret er blokeret: valget gælder i denne session */ }
+  opdaterHusstand();
+  let l = document.getElementById('kost-live');  // oplæsning til skærmlæsere (ligger uden for de dele, der tegnes om)
+  if (!l) { l = document.createElement('div'); l.id = 'kost-live'; l.setAttribute('aria-live', 'polite'); l.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden'; document.body.appendChild(l); }
+  l.textContent = 'Madplanen er opdateret: ' + KOST_NAVN[k].toLowerCase() + '.';
+}
+function kostHtml(plan) {  // statuslinje over madplanen og den ærlige besked, når kostvalget ikke levner nok retter
+  if (!kostAktiv()) return '';
+  const S = aktivS(), antal = pool(S).length, hvor = S.length === 1 ? data.butikker[S[0]].navn : 'de butikker, du har valgt', navn = KOST_NAVN[kostValg];
+  const linje = `<div class="kost-linje"><span class="chip">${navn}</span><button type="button" data-kost-aabn>Ret</button></div>`;
+  if (antal >= 5) return linje;
+  const besked = antal === 0 ? `Ingen retter hos ${hvor} passer til '${navn}'.` : `Kun ${antal} ${antal === 1 ? 'ret' : 'retter'} hos ${hvor} ${antal === 1 ? 'passer' : 'passer'} til '${navn}'. Her er ${antal === 1 ? 'den' : 'dem'}, vi har.`;
+  return linje + `<div class="kost-mangel" role="status"><p>${besked}</p><div class="kost-knapper">${antal === 0 ? '' : '<button type="button" data-kost-butik>Prøv en anden butik</button>'}<button type="button" data-kost-ryd>Fjern kostvalg</button></div></div>`;
+}
 function husstandInner() {  // knappen i toppen + boksen (en figur pr. voksen, en mindre pr. barn; flere end fem samles til "+N")
   const { voksne: v, boern: b } = state;
   const figurer = (n, type) => !n && type === 'boern' ? FIGUR_TOM : FIGUR.repeat(Math.min(n, 5)) + (n > 5 ? `<span class="hl-flere">+${n - 5}</span>` : '');
   const raekke = (nogle, n, ent, fl) => `<div class="hl-raekke ${nogle}" role="group" aria-label="${fl}"><span class="hl-figurer">${figurer(n, nogle)}</span><span class="hl-tekst"><b>${n}</b> ${n === 1 ? ent : fl}</span><span class="hl-knapper"><button type="button" data-${nogle}="-1" aria-label="Færre ${fl}">−</button><button type="button" data-${nogle}="1" aria-label="Flere ${fl}">+</button></span></div>`;
-  return `<button type="button" class="hl-chip ${husstandAaben ? 'aaben' : ''}" data-husstand-aabn aria-expanded="${husstandAaben}" aria-haspopup="true" aria-label="Dine valg: ${husstandTekst(v, b)}" title="Dine valg">${ikon('users')}<span class="hl-chip-tekst">${husstandTekst(v, b).replace(' + ', ' · ')}${state.budget ? ` · højst ${kr(state.budget)}` : ''}</span><span class="hl-badge">${v + b}</span></button>
+  return `<button type="button" class="hl-chip ${husstandAaben ? 'aaben' : ''}" data-husstand-aabn aria-expanded="${husstandAaben}" aria-haspopup="true" aria-label="Dine valg: ${husstandTekst(v, b)}${kostAktiv() ? ', ' + KOST_NAVN[kostValg].toLowerCase() : ''}" title="Dine valg">${ikon('users')}<span class="hl-chip-tekst">${husstandTekst(v, b).replace(' + ', ' · ')}${kostAktiv() ? ' · ' + KOST_NAVN[kostValg].toLowerCase() : ''}${state.budget ? ` · højst ${kr(state.budget)}` : ''}</span><span class="hl-badge">${v + b}</span>${kostAktiv() ? '<span class="kost-prik" aria-hidden="true"></span>' : ''}</button>
     ${husstandAaben ? `<div class="hl-pop"><div class="hl-afsnit">Hvem skal spise med?</div>${raekke('voksne', v, 'voksen', 'voksne')}${raekke('boern', b, 'barn', 'børn')}
+      <div class="hl-afsnit" id="kost-titel">Kost</div>
+      <div class="kost-gruppe" role="radiogroup" aria-labelledby="kost-titel">${KOST_RAEKKER.map(([k, t, u]) => `<button type="button" class="kost-valg" role="radio" aria-checked="${kostValg === k}" tabindex="${kostValg === k ? 0 : -1}" data-kost="${k}"><span>${t}<small>${u}</small></span><span class="kost-hak" aria-hidden="true">✓</span></button>`).join('')}</div>
+      <p class="kost-note">Vi sorterer efter ingredienserne i opskrifterne. Det er ikke en allergigaranti – tjek altid varedeklarationen.</p>
       <div class="hl-afsnit">Budget for ugens aftensmad <span class="hl-valgfri">(valgfrit)</span></div>
       <div class="bud-raekke"><input type="number" id="budget-input" inputmode="numeric" min="0" max="20000" step="50" placeholder="fx 600" value="${state.budget || ''}" aria-label="Budget for ugens aftensmad i kroner"><span>kr</span>${state.budget ? '<button type="button" class="chip" data-budget-ryd>Fjern</button>' : ''}</div></div>` : ''}`;
 }
@@ -3033,6 +3089,19 @@ document.addEventListener('keydown', e => {
 document.addEventListener('click', e => {  // "Fjern" ved budgettet (egen lytter, så den fælles klik-vælger ikke ændres)
   if (!e.target.closest('[data-budget-ryd]')) return;
   state.budget = 0; nulstilBudget(); gemHusstand(); opdaterHusstand();
+});
+document.addEventListener('click', e => {  // kostvalget: valg i "Dine valg", "Ret" i statuslinjen, og knapperne i beskeden
+  const t = e.target.closest('[data-kost],[data-kost-ryd],[data-kost-aabn],[data-kost-butik]'); if (!t) return;
+  if ('kost' in t.dataset) { e.stopImmediatePropagation(); return saetKost(t.dataset.kost); }  // boksen skal blive åben (knappen tegnes om, så den næste lytter ellers tror, der blev klikket udenfor)
+  if ('kostRyd' in t.dataset) return saetKost('alt');
+  if ('kostAabn' in t.dataset) { e.stopImmediatePropagation(); husstandAaben = true; husstandLinje(); return document.querySelector('.kost-valg[aria-checked="true"]')?.focus(); }
+  document.querySelector('.butik-chips')?.scrollIntoView({ block: 'center' });
+});
+document.addEventListener('keydown', e => {  // pil op/ned flytter i kostvalget (radiogruppe)
+  if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key) || !e.target.closest?.('.kost-valg')) return;
+  e.preventDefault();
+  const ks = KOST_RAEKKER.map(r => r[0]), nu = ks.indexOf(kostValg || 'alt'), n = ks[(nu + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : ks.length - 1)) % ks.length];
+  saetKost(n); document.querySelector(`.kost-valg[data-kost="${n}"]`)?.focus();
 });
 document.addEventListener('change', e => {
   if (e.target.id !== 'budget-input') return;

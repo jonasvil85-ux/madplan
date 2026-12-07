@@ -156,3 +156,28 @@ function ugeplanValg(retter) {
     ${rest.length ? `<div class="rest-raekke"><span class="rest-tekst">Ud over ugen:</span>${rest.map(r => `<button type="button" class="rest-ret" data-ret="${esc(r.id)}" title="${esc(r.navn)} – tryk for at fjerne">${r.billede ? `<img src="${esc(r.billede)}" alt="">` : ''}<span>×</span></button>`).join('')}</div>` : ''}
   </div>`;
 }
+
+// ---------- Kostvalg: "Uden svinekød" og "Ingen kød eller fisk" ----------
+// Listerne står kun her. Der sorteres efter ingredienserne (og rettens navn) i opskrifterne – ikke efter en garanti: siden lover aldrig, at noget er allergisikkert.
+// I tvivl fjernes retten hellere end at blive. Æg og mejeri bliver. Mayonnaise, remoulade og pesto fjernes ikke (de er ikke på listerne).
+// "del": ordet må stå hvor som helst i et ord (svinekød, grisekød, flæskesteg). "start": ordet skal stå i begyndelsen af et ord (så "nakke" ikke rammer "pastinakker").
+const KOST_SVIN = {
+  del: ['svin', 'gris', 'flæsk', 'bacon', 'skink', 'medister', 'pølse', 'frikadelle', 'leverpostej', 'spegepølse', 'chorizo', 'salami', 'salsiccia', 'pancetta', 'prosciutto', 'ribben', 'spareribs', 'gelatin', 'kassler', 'hamburgerryg', 'hakket kød', 'hakket grise', 'pepperoni', 'gyros', 'serrano', 'mortadella', 'nduja', 'jamón', 'jamon', 'lardo'],
+  start: ['nakke', 'kam', 'mørbrad', 'kotelet', 'ham'],
+};
+const KOST_KOED = {
+  del: ['okse', 'kalv', 'lammekød', 'lammekølle', 'lammesteg', 'lammekotelet', 'lammeskank', 'lammefars', 'lammebov', 'lammerack', 'kylling', 'kalkun', 'landand', 'berberiand', 'fasan', 'krondyr', 'hjort', 'vildt', 'kød', 'bøf', 'steak', 'steg', 'roastbeef', 'entrecote', 'osso buco', 'gullasch', 'medaljon', 'filet', 'fisk', 'laks', 'torsk', 'rødspætte', 'rejer', 'skaldyr', 'muslinger', 'krabbe', 'hummer', 'scampi', 'kammusling', 'kebab', 'ansjos', 'sardin', 'makrel', 'sild', 'ørred', 'kuller', 'hellefisk', 'tilapia', 'panga', 'blæksprutte', 'worcestershire', 'fiskesauce', 'fiskesovs', 'bouillon', 'oksefond', 'ansjovis', 'gelatin'],
+  start: ['ande', 'fond', 'tun', 'sej', 'torsk'],
+  ord: ['and', 'fond', 'lam'],  // hele ord ("lam" må ikke ramme Änglamark, Lammefjordskartofler, lampe eller lambrusco)
+};
+// Undtagelser i "Ingen kød eller fisk": grøntsagsbouillon og -fond er kødfri, og "filet" i fx "hjertesalat" findes ikke; ingen anden undtagelse
+const KOST_OK = /grøntsag|vegetar|svampebouillon|kødfri|uden kød/;
+const kostRegex = (l) => new RegExp([...(l.del || []).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), ...(l.start || []).map(w => '(?<![a-zæøå])' + w), ...(l.ord || []).map(w => '(?<![a-zæøå])' + w + '(?![a-zæøå])')].join('|'), 'i');
+const KOST_RE_SVIN = kostRegex(KOST_SVIN), KOST_RE_KOED = kostRegex({ del: KOST_SVIN.del.concat(KOST_KOED.del), start: KOST_SVIN.start.concat(KOST_KOED.start), ord: KOST_KOED.ord });
+const KOST_NAVN = { alt: 'Alt', svin: 'Uden svinekød', veg: 'Ingen kød eller fisk' };
+function kostPasser(r, kost, tilbudTekst) {  // true, hvis retten må vises ved kostvalget ('alt' | 'svin' | 'veg'). tilbudTekst(id) giver tilbuddets tekst: også varen, der kan komme på indkøbslisten, må passe (krondyr → vildtsalami)
+  if (kost !== 'svin' && kost !== 'veg') return true;
+  const re = kost === 'svin' ? KOST_RE_SVIN : KOST_RE_KOED;
+  const tekster = [r.navn || '', ...(r.ingredienser || []).map(i => i.navn || ''), ...(tilbudTekst ? (r.ingredienser || []).flatMap(i => (i.tilbud || []).map(id => tilbudTekst(id) || '')) : [])];
+  return !tekster.some(t => { t = t.toLowerCase().replace(/-/g, ' '); if (kost === 'veg' && KOST_OK.test(t)) return false; return re.test(t); });
+}
