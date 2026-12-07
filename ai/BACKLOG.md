@@ -95,7 +95,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Hvorfor: på netværk, hvor siden er blokeret, ser brugeren forældede data uden at vide det.
   Accept: (1) vises kun ved cache-visning, (2) forsvinder, når frisk data er hentet, (3) rører ikke cache-strategien for billeder, (4) regressionstest består.
   Ikke-mål: ændre hvad der caches.
-- [ ] [TEST] [A] Tre små kontrol-forbedringer samlet (Ejer 2026-11-22; slår tre punkter sammen, originalerne ligger i arkivet nederst)
+- [ ] [TEST] [A] Tre små kontrol-forbedringer samlet (Ejer 2026-11-22; slår tre punkter sammen, originalerne ligger i arkivet nederst) (AFVIST 2026-12-07, forsøg 1 af 3: ai/2026-12-07-kontrol-forbedringer – (c) viser kildelinjen ved synkron throw; se ai/rapporter/2026-12-07-kontrol.md)
   Krav: (a) `scripts/_tjek_fund.json` er i `.gitignore`; (b) `kontrol.py` fejler på en opskriftsside, hvis ingredienser/trin ikke svarer til `opskrifter.json`, og på mapper i `opskrift/` uden opskrift; (c) `regression.py` viser `FEJL:`-linjen i stedet for 'Node.js v…'.
   Hvorfor: fejl skal fanges automatisk og kunne læses.
   Accept: (1) `git status` ren efter kontrol.py; (2) ændret ingrediens uden genbygning og forældreløs mappe giver hver FEJLET; (3) ødelagt fixtur giver læsbar fejltekst; (4) kontrol.py BESTÅET.
