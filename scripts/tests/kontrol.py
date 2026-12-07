@@ -107,6 +107,23 @@ if opskr:
                 if not (r.get('recipeIngredient') and r.get('recipeInstructions') and r.get('name')): ugyldig.append(o['navn'])
             except Exception:  # noqa: BLE001
                 ugyldig.append(o['navn'])
+        # Sider skal svare til opskrifter.json (samme ingredienser og trin som byg_sider.py ville skrive), og mapper uden opskrift er forældreløse
+        sys.path.insert(0, os.path.join(ROD, 'scripts'))
+        import byg_sider
+        forkert, ens = [], set()
+        for o in opskr['opskrifter']:
+            sl = byg_sider.slug(o['navn']); ens.add(sl)
+            sti = f'opskrift/{sl}/index.html'
+            if not os.path.exists(os.path.join(ROD, sti)): continue
+            try:
+                r = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', laes(sti), re.S) if '"Recipe"' in b][0]
+                if r.get('recipeIngredient') != [byg_sider.ingrediens(i) for i in o['ingredienser']] or [t.get('text') for t in r.get('recipeInstructions', [])] != list(o['fremgangsmaade']):
+                    forkert.append(o['navn'])
+            except Exception:  # noqa: BLE001
+                pass  # ugyldig JSON-LD meldes ovenfor
+        foraeldrelose = sorted(m for m in os.listdir(os.path.join(ROD, 'opskrift')) if os.path.isdir(os.path.join(ROD, 'opskrift', m)) and m not in ens) if os.path.isdir(os.path.join(ROD, 'opskrift')) else []
+        if forkert: fejl.append(f'{len(forkert)} opskriftssider svarer ikke til opskrifter.json (kør scripts/byg_sider.py): ' + '; '.join(forkert[:3]))
+        if foraeldrelose: fejl.append(f'{len(foraeldrelose)} mapper i opskrift/ uden opskrift (kør scripts/byg_sider.py): ' + '; '.join(foraeldrelose[:3]))
         if mangler_side: fejl.append(f'{len(mangler_side)} opskrifter mangler opskriftsside (kør scripts/byg_sider.py): ' + '; '.join(mangler_side[:3]))
         if mangler_sitemap: fejl.append(f'{len(mangler_sitemap)} opskriftssider mangler i sitemap.xml: ' + '; '.join(mangler_sitemap[:3]))
         if ugyldig: fejl.append(f'{len(ugyldig)} opskriftssider har ugyldig Recipe-JSON-LD: ' + '; '.join(ugyldig[:3]))
