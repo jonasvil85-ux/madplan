@@ -8,7 +8,7 @@ Data ændrer sig hver dag; fixturen gør, at testen kun fanger ændringer i KODE
   python -I scripts/tests/regression.py --opdater-facit  gem nyt facit (når en ændring er tilsigtet)
   python -I scripts/tests/regression.py --opdater-fixtur tag nyt udsnit af de rigtige datafiler og gem nyt facit
 """
-import gzip, json, os, shutil, subprocess, sys, time
+import gzip, json, os, re, shutil, subprocess, sys, time
 
 ROD = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 TEST = os.path.join(ROD, 'scripts', 'tests')
@@ -17,13 +17,27 @@ FIXTUR = os.path.join(TEST, 'fixtur')
 DATA = ['retter', 'opskrifter', 'tilbudsliste', 'naering']
 
 
+def fejltekst(stderr):
+    """Selve fejlbeskeden: 'FEJL:'-linjen, ellers linjen der begynder med 'XxxError: ' (ikke kildekodelinjen ved synkron throw),
+    ellers sidste linje, der ikke er node-versionen."""
+    linjer = [l for l in (stderr or '').strip().splitlines() if l.strip()]
+    for l in linjer:
+        if l.startswith('FEJL:'):
+            return l[:300]
+    for l in linjer:
+        if re.match(r'^\w*Error: ', l.strip()):
+            return l.strip()[:300]
+    rest = [l for l in linjer if not re.match(r'^Node\.js v\d', l.strip())]
+    return (rest or linjer or ['?'])[-1][:300]
+
+
 def regn():
     node = shutil.which('node')
     if not node:
         return None, 'node findes ikke her'
     p = subprocess.run([node, os.path.join(TEST, 'regression.js'), ROD, FIXTUR], capture_output=True, text=True, encoding='utf-8', timeout=300)
     if p.returncode:
-        return None, 'regression.js fejlede: ' + (p.stderr.strip().splitlines() or ['?'])[-1][:300]
+        return None, 'regression.js fejlede: ' + fejltekst(p.stderr)
     return json.loads(p.stdout), None
 
 
