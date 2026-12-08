@@ -127,7 +127,7 @@ if opskr:
         if mangler_side: fejl.append(f'{len(mangler_side)} opskrifter mangler opskriftsside (kør scripts/byg_sider.py): ' + '; '.join(mangler_side[:3]))
         if mangler_sitemap: fejl.append(f'{len(mangler_sitemap)} opskriftssider mangler i sitemap.xml: ' + '; '.join(mangler_sitemap[:3]))
         if ugyldig: fejl.append(f'{len(ugyldig)} opskriftssider har ugyldig Recipe-JSON-LD: ' + '; '.join(ugyldig[:3]))
-        if not (mangler_side or mangler_sitemap or ugyldig): ok.append(f'{len(opskr["opskrifter"])} opskriftssider i orden')
+        if not (mangler_side or mangler_sitemap or ugyldig or forkert or foraeldrelose): ok.append(f'{len(opskr["opskrifter"])} opskriftssider i orden')
     except FileNotFoundError:
         fejl.append('sitemap.xml mangler')
 
@@ -271,6 +271,14 @@ if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests',
     else: ok.append('nye tilbud siden sidst i Chromium bestået')
 else:
     advarsler.append('node findes ikke her – browsertesten af "Nye tilbud siden sidst" er IKKE kørt')
+
+# ---------- 10. regression.py skal vise selve fejlbeskeden, ikke kildekodelinjen ved synkron throw ----------
+sys.path.insert(0, os.path.join(ROD, 'scripts', 'tests'))
+import regression as _reg
+_syn = "/x/index.html:43\nif (scripts.length !== 1) throw new Error('forventede ét script, fandt ' + scripts.length);\n                       ^\n\nError: forventede ét script, fandt 2\n    at foo (/x.js:1:1)\n\nNode.js v20.1.0"
+if _reg.fejltekst(_syn) != 'Error: forventede ét script, fandt 2': fejl.append('regression.py fejltekst() viser ikke selve fejlbeskeden ved synkron throw: ' + _reg.fejltekst(_syn))
+elif _reg.fejltekst('FEJL: x\nNode.js v20') != 'FEJL: x' or _reg.fejltekst('boom\nNode.js v20') != 'boom': fejl.append('regression.py fejltekst() svigter ved FEJL:-linje eller almindelig tekst')
+else: ok.append('regression.py viser læselig fejltekst')
 
 print('OK:      ' + '; '.join(ok))
 for a in advarsler[:40]: print('ADVARSEL:', a)

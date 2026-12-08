@@ -18,13 +18,14 @@ DATA = ['retter', 'opskrifter', 'tilbudsliste', 'naering']
 
 
 def fejltekst(stderr):
-    """Selve fejlbeskeden: linjen med 'FEJL:' (ellers sidste linje, der ikke er node-versionen)."""
+    """Selve fejlbeskeden: 'FEJL:'-linjen, ellers linjen der begynder med 'XxxError: ' (ikke kildekodelinjen ved synkron throw),
+    ellers sidste linje, der ikke er node-versionen."""
     linjer = [l for l in (stderr or '').strip().splitlines() if l.strip()]
     for l in linjer:
         if l.startswith('FEJL:'):
             return l[:300]
     for l in linjer:
-        if re.search(r'\w*Error\b', l) and not l.lstrip().startswith('at '):
+        if re.match(r'^\w*Error: ', l.strip()):
             return l.strip()[:300]
     rest = [l for l in linjer if not re.match(r'^Node\.js v\d', l.strip())]
     return (rest or linjer or ['?'])[-1][:300]
