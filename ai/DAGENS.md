@@ -1,22 +1,19 @@
-# Dagsrapport 2026-12-07
-**Siden i dag:** Sund. Udgivet side GRØN (Vagtpost 07:12 UTC, begge domæner, 553 retter, retter.json identisk med main), Browser-QA GRØN; main grøn (kontrol BESTÅET). Ingen brugerfunktioner ændret.
+# Dagsrapport 2026-12-08
+**Siden i dag:** Sund. Udgivet side GRØN (Vagtpost 07:07 UTC, begge domæner, 553 retter), Browser-QA GRØN, kontrol.py BESTÅET med 14 advarsler.
 ## Ændret på siden (slået sammen)
-- Intet. Ingen sammenlægninger på main de seneste 24 timer (kun ai-filer og den automatiske billedcommit ef9e3f5 fra i går, 94 billedfiler).
+- Intet der ses af brugeren. Kun testværktøj slået sammen: `ai/2026-12-08-kontrol-forbedringer` (klasse A, merge 9290924). Kontrollen fanger nu opskriftssider uden match i opskrifter.json og forældreløse mapper, og fejltekster er læsbare. Godkendt af kontrollanten (kontrol + regression + rød-hold R1–R7 bestået).
 ## Afvist eller rullet tilbage
-- ai/2026-12-07-ux (kostvalg, forsøg 6, H): afvist af kontrollanten i kørsel 2 (indholdsfejl); detaljer i ai/rapporter/2026-12-07-kontrol.md. Grenen er parkeret, ikke nyt forsøg i kørsel 3.
-- ai/2026-12-07-kontrol-forbedringer (A): afvist, forsøg 1 af 3. Rød-hold fandt, at fejlteksten i regression.py viser kildekodelinjen i stedet for fejlbeskeden ved synkron `throw new Error`. Selve kontrol-delen var god.
-- Ingen tilbagerulning.
+- `ai/2026-12-08-kost-trin1` (kost "Uden svinekød", forsøg 7, klasse H): afvist af kontrollanten. Gruppetilbudstekster overfiltrerer (89 retter uden svin forsvinder), og gemte valgte retter filtreres ikke ("Stegt flæsk" kan stå på planen). Parkeret, Ejeren har kravet. Intet rullet tilbage.
 ## Data
-- 553 retter (genereret 2026-12-06 14:41 UTC); 193 biblioteksopskrifter og opskriftssider i orden. Antal pr. butik ikke optalt i dag (sidst: kvickly 84, meny 79, bilka 65, netto 64, spar 61, rema/lidl/365/minkoebmand 50).
-- Billeder: 535 ubrugte. Retter uden billede er ikke optalt i dag.
-- Vegetarretter under målet 12 i alle 9 butikker: netto 5, meny 6, bilka 1, rema 5, kvickly 9, lidl 8, 365 5, spar 3, minkoebmand 0.
-- Feedback fra brugerne: ingen nye beskeder siden 2026-11-25 (ai/FEEDBACK.md); intet HASTER.
+- Ingen ny avisdata i dag: retter.json er fra 2026-12-06 14:41 UTC. 553 retter i alt: netto 64, meny 79, bilka 65, rema 50, kvickly 84, lidl 50, 365 50, spar 61, minkoebmand 50. Retter uden billede: 0 (men 535 ubrugte billeder, kan ryddes).
+- Feedback fra brugerne: ingen nye beskeder siden 2026-11-25 (ai/FEEDBACK.md). Ingen HASTER-punkter.
 ## Sundhed
-- Kontrol: RESULTAT: BESTÅET (0 fejl, 14 advarsler). Udgivet side: nået (sw.js v6), matcher main ja. Advarsler af betydning: for få vegetarretter, 535 ubrugte billeder, Min Købmands 565 kr-ret holdt ude af "Vælg selv". Browser-QA: 0 JS-fejl, intet vandret scroll, flow ok; 30 små tryk-flader (under 40 px).
-- Ikke tjekket: udseende (skærmbilleder ikke åbnet), farvekontrast, tastatur, login. Sidefodens Chromium-test kunne ikke køres i skyen (Playwright mangler her).
+- Kontrol: BESTÅET (0 fejl, 14 advarsler). Udgivet side: nået, matcher main ja (HELBRED 07:07; siden da kun ai/-filer ændret). Advarsler af betydning: for få vegetarretter (minkoebmand 0, bilka 1, spar 3, mod mål 12); 365 mangler `ty` på 16 ingredienser; minkoebmand holder "Helstegt and" (565 kr) ude af Vælg selv; Chromium-test af sidefoden kunne ikke køres i skyen.
+- Browser-QA: ingen JS-fejl, intet vandret scroll, flow ok; 30 små tryk-flader (mobil) / 31 (desktop) under 40 px, fx "Byt … ret".
+- Ikke tjekket: udseende (skærmbilleder ikke åbnet), kontrast, tastatur, login, trafik og adfærd.
 ## I morgen
-- Øverst: Kost forsøg 6 (UX-udvikleren; `lam` må ikke ramme Änglamark). Dernæst Favoritter og flere vegetarretter.
+- Kost trin 1 "Uden svinekød" (UX-udvikleren), derefter favoritter med stjerne og flere vegetarretter (Ejerens top 3).
 ## Til prøve hos Jonas
 - Intet.
 ## Til Jonas
-- Ejerens to grundlovsforslag venter stadig: (1) tilbudsrutinen bør selv køre byg + kontrol før commit og fjerne retter over 450 kr; (2) kontrollanten bør kunne rette en rapports tabel selv, når kun den blokerer (ai/rapporter/2026-12-07-ejer.md).
+- Forslag til grundloven fra Ejeren (kun du kan gennemføre): (1) tilbudsrutinen bør selv køre byg + kontrol før commit og fjerne retter over 450 kr; (2) kontrollanten bør kunne rette en rapports tabel selv, når kun den blokerer; (3) nyt: kontrollanten bør give hele rød-hold-listen på én gang, da kost har fejlet seks gange ét fund ad gangen.
