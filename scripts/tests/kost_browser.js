@@ -32,10 +32,10 @@ const t = (ok, tekst) => { if (!ok) fejl.push(tekst); };
     const klar = p => p.waitForFunction("typeof data!=='undefined'&&data&&data.butikker&&typeof render==='function'", null, { timeout: 60000 });
     const vaelg = async (p, k) => { await p.evaluate(k => { state.trin = 'butik'; state.butikker = [k]; state.butik = k; state.butikValgt = true; render(); }, k); await p.waitForTimeout(1500); };
     const aabn = async p => { if (!(await p.$('.kost-valg'))) await p.click('.hl-chip'); await p.waitForSelector('.kost-valg'); };
-    // Butikkerne vælges ud fra de LIVE data: den med flest og den med færrest kødfri retter (testen må ikke hænge på et bestemt tal)
-    const poolStr = async () => { const p = await ny(); await p.goto(U); await klar(p); const r = await p.evaluate(() => Object.keys(data.butikker).map(k => { kostValg = 'veg'; return [k, pool([k]).length, data.butikker[k].navn]; }).sort((a, b) => a[1] - b[1])); await p.context().close(); return r; };
+    // Butikkerne vælges ud fra de LIVE data: den med flest og den med færrest svinefri retter (testen må ikke hænge på et bestemt tal)
+    const poolStr = async () => { const p = await ny(); await p.goto(U); await klar(p); const r = await p.evaluate(() => Object.keys(data.butikker).map(k => { kostValg = 'svin'; return [k, pool([k]).length, data.butikker[k].navn]; }).sort((a, b) => a[1] - b[1])); await p.context().close(); return r; };
     const PS = await poolStr(), FA = PS[0], MANGE = PS[PS.length - 1];
-    t(MANGE[1] >= 7, 'ingen butik har 7 kødfri retter (flest: ' + MANGE + ')');
+    t(MANGE[1] >= 7, 'ingen butik har 7 svinefri retter (flest: ' + MANGE + ')');
     const hs = p => p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
     const kortNavne = p => p.$$eval('#sim-plads .dag-ret', es => es.map(e => e.childNodes[0].textContent.trim()));
     for (const bredde of [390, 360]) {
@@ -46,10 +46,10 @@ const t = (ok, tekst) => { if (!ok) fejl.push(tekst); };
       t(!(await p.$('.kost-prik:visible')), hv + 'uden kostvalg findes en prik på ikonet');
       await aabn(p);
       const raekker = await p.$$eval('.kost-valg', es => es.map(e => ({ t: e.innerText.replace(/\s+/g, ' '), h: e.getBoundingClientRect().height, w: e.getBoundingClientRect().width, c: e.getAttribute('aria-checked') })));
-      t(raekker.length === 3, hv + 'forventede tre kostrækker: ' + raekker.length);
+      t(raekker.length === 2, hv + 'forventede to kostrækker: ' + raekker.length);
       t(raekker.every(r => r.h >= 44), hv + 'kostrække under 44 px: ' + JSON.stringify(raekker.map(r => r.h)));
-      t(raekker[0].c === 'true' && raekker[1].c === 'false' && raekker[2].c === 'false', hv + 'Alt er ikke valgt som standard');
-      t(/Uden svinekød/.test(raekker[1].t) && /Ingen kød eller fisk/.test(raekker[2].t) && /ikke en allergigaranti/.test(await p.innerText('.hl-pop')), hv + 'tekster mangler');
+      t(raekker[0].c === 'true' && raekker[1].c === 'false', hv + 'Alt er ikke valgt som standard');
+      t(/Uden svinekød/.test(raekker[1].t) && !/Ingen kød eller fisk/.test(await p.innerText('.hl-pop')) && /ikke en allergigaranti/.test(await p.innerText('.hl-pop')), hv + 'tekster mangler');
       t(await p.$eval('.kost-gruppe', e => e.getAttribute('role') === 'radiogroup' && !!document.getElementById(e.getAttribute('aria-labelledby'))), hv + 'radiogruppen mangler role/aria-labelledby');
       t(!(await hs(p)), hv + 'vandret scroll i "Dine valg"');
       // rækkefølge: Kost står efter "Hvem skal spise med?" og før "Budget"
@@ -77,21 +77,15 @@ const t = (ok, tekst) => { if (!ok) fejl.push(tekst); };
       if (bredde <= 700) t(await p.$eval('.hl-chip .kost-prik', e => getComputedStyle(e).display !== 'none'), hv + 'prikken vises ikke på mobil');
       // "Ret" åbner Dine valg
       await p.click('.kost-linje button'); await p.waitForSelector('.kost-valg'); t(true, '');
-      // (4) Ingen kød eller fisk: Lidl har nok; vælg med pil ned
-      await p.focus('.kost-valg[data-kost="svin"]'); await p.keyboard.press('ArrowDown'); await p.waitForTimeout(2500);
-      t(await p.evaluate(() => kostValg) === 'veg', hv + 'pil ned flytter ikke til næste valg');
-      const veg = await kortNavne(p); t(veg.length === 7, hv + MANGE[0] + ' skal have 7 kødfri retter, fik ' + veg.length);
-      t(await p.evaluate(n => n.every(x => kostPasser(pool(aktivS()).find(r => r.navn === x) || { navn: x, ingredienser: [] }, 'veg')), veg), hv + 'en ret bryder "Ingen kød eller fisk"');
-      t(!(await p.$('.kost-mangel')), hv + 'besked vises, selv om butikken har nok retter');
-      // (5) En butik med under 5 kødfri retter: ærlig besked, knapper ≥ 44 px, aldrig opfyldt med retter, der ikke passer
-      if (FA[1] < 5) {
-        await vaelg(p, FA[0]); await p.waitForTimeout(1500);
-        const m = await p.$eval('.kost-mangel', e => ({ t: e.innerText.replace(/\s+/g, ' '), knap: [...e.querySelectorAll('button')].map(k => [k.getBoundingClientRect().width, k.getBoundingClientRect().height]) })).catch(() => null);
-        t(m && new RegExp('(Kun \\d+ (ret|retter)|Ingen retter) hos ' + FA[2].replace(/[()]/g, '.') + '.* ').test(m.t + ' ') && /Ingen kød eller fisk/.test(m.t), hv + 'ærlig besked mangler/forkert: ' + (m && m.t));
-        t(m && m.knap.length >= 1 && m.knap.every(([w, h]) => w >= 44 && h >= 44), hv + 'beskedens knapper under 44 px: ' + JSON.stringify(m && m.knap));
-        const bn = await kortNavne(p); t(bn.length === FA[1], hv + FA[0] + ' viser ' + bn.length + ' retter, forventede ' + FA[1] + ' (ikke opfyldt med retter, der ikke passer)');
-        t(!(await hs(p)), hv + 'vandret scroll med beskeden');
-      } else console.log('NOTE: ingen butik har under 5 kødfri retter i de live data – beskeden er kun testet i kost.js');
+      // (4) Få retter passer (kunstigt: kun de tre første retter i puljen): ærlig besked, knapper >= 44 px, planen fyldes ikke op med retter, der ikke passer
+      await p.evaluate(() => { const tre = new Set(pool(aktivS()).slice(0, 3).map(r => r.navn)); window.__gemKP = kostPasser; kostPasser = (r, k) => k !== 'svin' || tre.has(r.navn); POOLHUKOMMELSE.clear(); nulstilSim(); render(); });
+      await p.waitForTimeout(2500);
+      const m = await p.$eval('.kost-mangel', e => ({ t: e.innerText.replace(/\s+/g, ' '), knap: [...e.querySelectorAll('button')].map(k => [k.getBoundingClientRect().width, k.getBoundingClientRect().height]) })).catch(() => null);
+      t(m && /Kun 3 retter hos .* passer til 'Uden svinekød'/.test(m.t), hv + 'ærlig besked mangler/forkert: ' + (m && m.t));
+      t(m && m.knap.length === 2 && m.knap.every(([w, h]) => w >= 44 && h >= 44), hv + 'beskedens knapper under 44 px: ' + JSON.stringify(m && m.knap));
+      const faa = await kortNavne(p); t(faa.length === 3, hv + 'planen viser ' + faa.length + ' retter, forventede 3 (ikke opfyldt med retter, der ikke passer)');
+      t(!(await hs(p)), hv + 'vandret scroll med beskeden');
+      await p.evaluate(() => { kostPasser = window.__gemKP; POOLHUKOMMELSE.clear(); nulstilSim(); render(); }); await p.waitForTimeout(2500);
       // (6) Fjern kostvalg
       if (await p.$('[data-kost-ryd]')) await p.click('[data-kost-ryd]'); else { await aabn(p); await p.click('.kost-valg[data-kost="alt"]'); } await p.waitForTimeout(2500);
       t(await p.evaluate(() => kostValg) === 'alt' && !(await p.$('.kost-linje')) && !(await p.$('.kost-mangel')), hv + 'Fjern kostvalg virkede ikke');
@@ -102,7 +96,7 @@ const t = (ok, tekst) => { if (!ok) fejl.push(tekst); };
       await p.context().close();
     }
     // (8) logget ind med en falsk Supabase: valget på enheden vinder over en husstand med kost i skyen (begge retninger), og intet kost sendes nogen steder
-    for (const [lokalt, sky] of [['svin', 'veg'], ['veg', 'svin'], ['svin', 'alt']]) {
+    for (const [lokalt, sky] of [['svin', 'veg'], ['alt', 'svin'], ['svin', 'alt']]) {
       const hv = '[logget ind, lokalt ' + lokalt + ', sky ' + sky + '] ';
       const p = await ny(390);
       await p.route(/supabase-js/, r => r.fulfill({ contentType: 'text/javascript', body: `window.__sendt = [];

@@ -1075,7 +1075,7 @@ function skyTekst(t, fejl) {
 }
 // Kostvalget kan sige noget om religion eller helbred: det ligger i sin egen lokale nøgle, aldrig i `state`, husstanden, Supabase-tabellen eller user_metadata, og hentes aldrig fra skyen
 const KOST_GEM = 'madplan-kost';
-const laesKost = () => { try { const v = localStorage.getItem(KOST_GEM); return v === 'svin' || v === 'veg' ? v : 'alt'; } catch (e) { return 'alt'; } };  // ugyldig, tom eller blokeret = Alt
+const laesKost = () => { try { const v = localStorage.getItem(KOST_GEM); return v === 'svin' ? v : 'alt'; } catch (e) { return 'alt'; } };  // ugyldig, tom eller blokeret = Alt
 let kostValg = laesKost();
 async function gemSky() {
   if (!sb || !bruger) return;
@@ -1769,6 +1769,7 @@ function* simulerTrin(k) {  // generator: holder pause (yield) efter hver delber
     const bedste = (strikte[n - 1] || []).slice().sort((x, y) => x.kost - y.kost).slice(0, 3);
     for (const pl of bedste) for (const x of stores.filter(y => !pl.butikker.includes(y))) {
       const p = udvidPlan(pl, [...pl.butikker, x].sort());
+      if (kostAktiv() && p.some(y => !kostRet(y.r, kostValg))) continue;  // kostvalg: med en ekstra butik kan en mix-ret få et andet tilbud (fx 'hakket gris & kalv' til hakket oksekød) – så bruges udvidelsen ikke
       if (p.butikker.length >= n) (strikte[n] = strikte[n] || []).push(p);
     }
   };
@@ -2133,8 +2134,8 @@ function budgetNote(pris, k, dage = 7) {  // ærlig besked under madplanens over
 const FIGUR = '<svg class="hl-figur" viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="7" r="5.2"/><path d="M1.5 29.5v-5.8a8.5 8.5 0 0 1 17 0v5.8z"/></svg>';
 const FIGUR_TOM = '<svg class="hl-figur tom" viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="7" r="4.6"/><path d="M2 29v-5.3a8 8 0 0 1 16 0V29z"/></svg>';
 let husstandAaben = false;
-const KOST_RAEKKER = [['alt', 'Alt', 'Ingen særlige ønsker'], ['svin', 'Uden svinekød', 'Ingen svin, bacon, skinke, pølser og leverpostej'], ['veg', 'Ingen kød eller fisk', 'Med æg og mejeri. Uden kød, fjerkræ, fisk og skaldyr']];
-const kostAktiv = () => kostValg === 'svin' || kostValg === 'veg';
+const KOST_RAEKKER = [['alt', 'Alt', 'Ingen særlige ønsker'], ['svin', 'Uden svinekød', 'Ingen svin, bacon, skinke, pølser og leverpostej']];
+const kostAktiv = () => kostValg === 'svin';
 function saetKost(k) {  // kostvalget skifter: forslaget regnes om (brugerens egne byt ryddes, som ved budgettet), valgte retter, der ikke passer, fjernes
   if (!KOST_NAVN[k] || k === (kostValg || 'alt')) return;
   kostValg = k; try { localStorage.setItem(KOST_GEM, k); } catch (e) { /* valget virker i denne session */ } nulstilBudget();
@@ -2148,7 +2149,8 @@ function saetKost(k) {  // kostvalget skifter: forslaget regnes om (brugerens eg
 }
 function kostHtml(plan) {  // statuslinje over madplanen og den ærlige besked, når kostvalget ikke levner nok retter
   if (!kostAktiv()) return '';
-  const S = aktivS(), antal = pool(S).length, hvor = S.length === 1 ? data.butikker[S[0]].navn : 'de butikker, du har valgt', navn = KOST_NAVN[kostValg];
+  const S = aktivS(), antal = Math.min(plan.length, pool(S).length),  // planens retter, ikke kun puljen: to butikker kan give en kortere uge, end puljen lover
+    hvor = S.length === 1 ? data.butikker[S[0]].navn : 'de butikker, du har valgt', navn = KOST_NAVN[kostValg];
   const linje = `<div class="kost-linje"><span class="chip">${navn}</span><button type="button" data-kost-aabn>Ret</button></div>`;
   if (antal >= 5) return linje;
   const besked = antal === 0 ? `Ingen retter hos ${hvor} passer til '${navn}'.` : `Kun ${antal} ${antal === 1 ? 'ret' : 'retter'} hos ${hvor} ${antal === 1 ? 'passer' : 'passer'} til '${navn}'. Her er ${antal === 1 ? 'den' : 'dem'}, vi har.`;
@@ -2231,6 +2233,9 @@ function antalValgHtml() {  // højre side: "Hvor mange butikker vil du handle i
 // Tallene regnes af to rene funktioner, som både kortet og scripts/tests/sammenlign.js bruger:
 // en butik = forslaget for netop den butik (7 aftensmåltider til husstanden, hele pakker), samme tal som når butikken vælges alene.
 function sammButikTal(k) { return simPris(k + '|1'); }
+// Antal retter i hver butiks uge (7, medmindre et kostvalg ikke levner nok). Uger med forskelligt antal retter kan ikke sammenlignes ærligt: butikker med færre retter end de andre mærkes og er aldrig "billigst".
+const sammAntal = k => { const p = simStandard(k + '|1'); return p ? p.length : 0; };
+const sammMaxAntal = () => Math.max(0, ...Object.keys(SAMM.pris).filter(x => !SAMM.fejl[x]).map(sammAntal));
 // To butikker: ugens forslag for parret, regnet som én samlet indkøbsliste over begge (ugePris med begge butikker).
 // Besparelsen må ikke skyldes, at man får noget andet eller mindre, så den regnes mod det BILLIGSTE af
 // (a) præcis de samme retter og mængder købt i den billigste enkeltbutik og (b) den butiks egen billigste uge.
@@ -2248,22 +2253,23 @@ const sammOrden = () => {  // rækkefølgen: de afkrydsede først, og billigst f
   const alle = Object.keys(data.butikker);
   if (!SAMM.faerdig) return alle.slice().sort((a, b) => (state.butikker.includes(b) ? 1 : 0) - (state.butikker.includes(a) ? 1 : 0));
   const ok = k => SAMM.pris[k] && !SAMM.fejl[k];
-  const rang = k => !ok(k) ? 2 : udloebet(data.butikker[k]) ? 1 : 0;
+  const maxAntal = sammMaxAntal(), rang = k => !ok(k) ? 2 : udloebet(data.butikker[k]) || sammAntal(k) < maxAntal ? 1 : 0;
   return alle.slice().sort((a, b) => rang(a) - rang(b) || (ok(a) && ok(b) ? Math.round(SAMM.pris[a].ialt) - Math.round(SAMM.pris[b].ialt) : 0));
 };
 function sammRaekke(k, i) {
   const b = data.butikker[k], p = SAMM.pris[k], fejl = SAMM.fejl[k], ud = udloebet(b), valgt = state.butikker.includes(k);
   const pris = p && !fejl ? Math.round(p.ialt) : null;
   const spar = p && p.spar >= 10 ? Math.round(p.spar) : 0, andel = p && p.ialt > 0 ? Math.round(100 * p.tilbud / p.ialt) : 0;
-  const priser = SAMM.faerdig ? Object.keys(SAMM.pris).filter(x => !SAMM.fejl[x] && !udloebet(data.butikker[x])).map(x => Math.round(SAMM.pris[x].ialt)) : [];
-  const billigst = pris != null && !ud && priser.length > 0 && pris === Math.min(...priser);
-  const rang = SAMM.faerdig && pris != null && !ud ? i + 1 : '';
-  const sub = fejl ? 'Kunne ikke regnes' : ud ? 'Avisen er udløbet' : p ? [spar ? `Sparer ${kr(spar)}` : '', `${andel} % på tilbud`].filter(Boolean).map(x => `<span>${x}</span>`).join('') : '';
-  const label = `${b.navn}${rang ? `, nummer ${rang}` : ''}${billigst ? ', billigst' : ''}${pris != null ? `, ugens indkøb ${pris} kroner` : ''}${spar && !ud ? `, sparer ${spar} kroner` : ''}. Vælg butik`;
+  const maxAntal = SAMM.faerdig ? sammMaxAntal() : 0, antal = p && !fejl && SAMM.faerdig ? sammAntal(k) : maxAntal, kun = !!maxAntal && antal < maxAntal;  // kun N retter: ikke sammenlignelig
+  const priser = SAMM.faerdig ? Object.keys(SAMM.pris).filter(x => !SAMM.fejl[x] && !udloebet(data.butikker[x]) && sammAntal(x) >= maxAntal).map(x => Math.round(SAMM.pris[x].ialt)) : [];
+  const billigst = pris != null && !ud && !kun && priser.length > 0 && pris === Math.min(...priser);
+  const rang = SAMM.faerdig && pris != null && !ud && !kun ? i + 1 : '';
+  const sub = fejl ? 'Kunne ikke regnes' : ud ? 'Avisen er udløbet' : kun ? (antal ? `Kun ${antal} ${antal === 1 ? 'ret' : 'retter'} – kan ikke sammenlignes` : 'Ingen retter passer til kostvalget') : p ? [spar ? `Sparer ${kr(spar)}` : '', `${andel} % på tilbud`].filter(Boolean).map(x => `<span>${x}</span>`).join('') : '';
+  const label = `${b.navn}${rang ? `, nummer ${rang}` : ''}${billigst ? ', billigst' : ''}${pris != null ? `, ugens indkøb ${pris} kroner` : ''}${kun ? `, kun ${antal} ${antal === 1 ? 'ret' : 'retter'}` : ''}${spar && !ud ? `, sparer ${spar} kroner` : ''}. Vælg butik`;
   return `<li class="${i >= 3 ? 'samm-ekstra' : ''}"><button type="button" class="samm-raekke ${valgt ? 'aktiv' : ''} ${ud || fejl ? 'daempet' : ''}" data-sammvalg="${esc(k)}" data-sk="${esc(k)}" aria-pressed="${valgt}" aria-label="${esc(label)}">
     <span class="samm-rang" aria-hidden="true">${rang}</span><span class="butikhoved lille">${logo(b)}</span>
-    <span class="samm-midt"><b>${esc(b.navn)}${valgt ? ' ✓' : ''}</b><small>${fejl || ud ? esc(sub) : sub}</small></span>
-    <span class="samm-pris">${billigst ? '<i class="samm-billigst">Billigst</i>' : ''}${pris != null ? `<span>${kr(pris)}</span>` : fejl ? '<span>–</span>' : '<span class="samm-skel" aria-hidden="true"></span>'}</span></button></li>`;
+    <span class="samm-midt"><b>${esc(b.navn)}${valgt ? ' ✓' : ''}</b><small>${fejl || ud || kun ? esc(sub) : sub}</small></span>
+    <span class="samm-pris">${billigst ? '<i class="samm-billigst">Billigst</i>' : ''}${pris != null && antal === 0 ? '<span>–</span>' : pris != null ? `<span>${kr(pris)}</span>` : fejl ? '<span>–</span>' : '<span class="samm-skel" aria-hidden="true"></span>'}</span></button></li>`;
 }
 function sammKombiHtml() {
   const c = SAMM.kombi;
@@ -2353,7 +2359,7 @@ async function sammenlignStart(tving) {
 }
 const SAMM_KOMBI_TOP = 5;  // parrene dannes blandt de 5 billigste enkeltbutikker (10 par); scripts/tests/sammenlign.js måler, om et par uden for dem ville have sparet mere
 function sammKombiKandidater() {  // de gyldige butikker billigst først (samme orden som listen) og den billigste enkeltbutik
-  const ok = sammOrden().filter(k => SAMM.pris[k] && !SAMM.fejl[k] && !udloebet(data.butikker[k]));
+  const mx = sammMaxAntal(), ok = sammOrden().filter(k => SAMM.pris[k] && !SAMM.fejl[k] && !udloebet(data.butikker[k]) && sammAntal(k) >= mx);  // butikker med færre retter indgår ikke
   return { ok, enkeltButik: ok[0], top: ok.slice(0, SAMM_KOMBI_TOP) };
 }
 async function sammenlignKombi(gyldig) {  // vises kun, hvis det sparer mindst ANBEFAL_SPAR kr mod både samme retter i enkeltbutikken og dens egen uge; blandt dem vises den billigste uge
