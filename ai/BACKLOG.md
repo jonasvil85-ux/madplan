@@ -58,7 +58,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Accept: (1) scriptet kan køres med `python -I` og skriver en tabel for 9 butikker × 3 husstande; (2) en konstrueret billig ret, der får prisen til at stige, vises som advarsel; (3) ingen ændring i ugeforslagets algoritme; (4) kontrol.py BESTÅET.
   Ikke-mål: rette algoritmen (eget BACKEND/H-krav, hvis målingen viser et reelt problem).
   Ejer 2026-11-30: forsøg 2 bruger retternes `navn` som nøgle (id-numrene er positionelle) og skal vise, at den konstruerede ret faktisk er billigere i `ugePris`, før den bruges som test.
-- [ ] [UX] [A] Gode tilbud: småting efter udgivelsen (Ejer 2026-11-22; fra kontrollantens bemærkninger 2026-11-21)
+- [ ] [UX] [A] Gode tilbud: småting efter udgivelsen (Ejer 2026-11-22; fra kontrollantens bemærkninger 2026-11-21) – forsøg 1 (ai/2026-12-09-ux) AFVIST 2026-12-09: række hopper ved afkrydsning i udfoldet gruppe
   Krav: knappen hedder "Vis 1 mere" (ikke "Vis 1 flere"), når kun én række er skjult; en afkrydset vare uden for de første 4 står sidst i den foldede gruppe, og det er ok, men teksten må ikke virke tilfældig (tjek i browseren).
   Hvorfor: små sproglige fejl dræner tilliden til en side, der ellers skal føles rolig og pæn.
   Accept: (1) "Vis 1 mere" ved præcis én skjult række og "Vis N flere" ellers; (2) tilbudsgrupper.js dækker det; (3) regression og facit uændrede.
