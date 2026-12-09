@@ -2681,6 +2681,13 @@ function listeSektioner(L) {
   return sek;
 }
 const EKSTRA_SYNLIGE = 4;  // "Gode tilbud"-grupperne viser 4 rækker, før man trykker "Vis flere"
+// Foldet gruppe: de første rækker og de afkrydsede. Udfoldet: de viste rækker står først i samme rækkefølge, resten efter dem (ingen række hopper). Knaptekst: "Vis 1 mere" / "Vis N flere" / "Vis færre".
+function ekstraRaekker(linjer, valgt, aaben) {
+  const synlige = linjer.filter((x, i) => i < EKSTRA_SYNLIGE || valgt[x.key]);
+  const udfoldet = synlige.concat(linjer.filter(x => !synlige.includes(x)));
+  const skjulte = linjer.length - synlige.length;
+  return { synlige, udfoldet, skjulte, knap: aaben ? 'Vis færre' : skjulte === 1 ? 'Vis 1 mere' : `Vis ${skjulte} flere` };
+}
 const ekstraAaben = new Set();  // grupper foldet ud (kun i denne visning, huskes ikke)
 const valgteButikker = () => [...new Set(byggListe().tilbud.map(v => v.butik))];  // butikkerne, der skal handles i (dem tilbuddene på listen er fra)
 
@@ -2733,10 +2740,10 @@ function renderListe() {
           if (vaelgAlle !== false || linjer.length <= EKSTRA_SYNLIGE) return linjer.map(linje).join('');
           // Foldet: de første rækker og altid de afkrydsede (en valgt vare må ikke forsvinde); "Vis færre" virker derfor også med afkrydsede varer
           const aaben = ekstraAaben.has(id);
-          const synlige = linjer.filter((x, i) => i < EKSTRA_SYNLIGE || state.valgtVare[x.key]);
+          const { synlige, udfoldet, knap } = ekstraRaekker(linjer, state.valgtVare, aaben);
           if (synlige.length === linjer.length) return `<div id="ekstra-${esc(id)}">${linjer.map(linje).join('')}</div>`;
-          return `<div id="ekstra-${esc(id)}">${(aaben ? linjer : synlige).map(linje).join('')}</div>
-            <button class="chip ekstra-flere" data-ekstra="${esc(id)}" aria-expanded="${aaben}" aria-controls="ekstra-${esc(id)}">${aaben ? 'Vis færre' : `Vis ${linjer.length - synlige.length} flere`}</button>`;
+          return `<div id="ekstra-${esc(id)}">${(aaben ? udfoldet : synlige).map(linje).join('')}</div>
+            <button class="chip ekstra-flere" data-ekstra="${esc(id)}" aria-expanded="${aaben}" aria-controls="ekstra-${esc(id)}">${knap}</button>`;
         })()}
       </div>`;
     }).join('')}`);

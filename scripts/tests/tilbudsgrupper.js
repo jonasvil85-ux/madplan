@@ -83,7 +83,8 @@ kør(kode, 'index.html');
         const stykke = lukket.slice(i, lukket.indexOf('</button>', i));
         const rk = (stykke.match(/class="vare liste-vare/g) || []).length;
         if (rk !== EKSTRA_SYNLIGE) fejl.push(b + ' ' + s.id + ': ' + rk + ' rækker i lukket gruppe, ikke ' + EKSTRA_SYNLIGE);
-        if (!stykke.includes('Vis ' + (s.linjer.length - EKSTRA_SYNLIGE) + ' flere') || !stykke.includes('aria-expanded="false"')) fejl.push(b + ' ' + s.id + ': knappen "Vis flere" mangler');
+        const forv = s.linjer.length - EKSTRA_SYNLIGE === 1 ? 'Vis 1 mere' : 'Vis ' + (s.linjer.length - EKSTRA_SYNLIGE) + ' flere';
+        if (!stykke.includes('>' + forv + '<') && !stykke.includes(forv) || !stykke.includes('aria-expanded="false"')) fejl.push(b + ' ' + s.id + ': knappen "Vis flere" mangler');
         ekstraAaben.add(s.id); html = ''; renderListe(); const aaben = html; ekstraAaben.delete(s.id);
         const j = aaben.indexOf('id="ekstra-' + s.id + '"'), st2 = aaben.slice(j, aaben.indexOf('</button>', j));
         if ((st2.match(/class="vare liste-vare/g) || []).length !== s.linjer.length || !st2.includes('Vis færre')) fejl.push(b + ' ' + s.id + ': udfoldet gruppe viser ikke alle rækker');
@@ -103,6 +104,13 @@ kør(kode, 'index.html');
       const sum = Math.round(prisSum(Object.values(L).flat().filter(x => state.valgtVare[x.key])).ialt * 100) / 100;
       rapport[b] = { grupper: sek.map(s => s.linjer.length), sum };
     }
+    // Knaptekst og rækkefølge (ren funktion): 1 skjult = "Vis 1 mere", 2 og 6 = "Vis N flere"; de viste rækker holder pladsen, når gruppen foldes ud
+    const mk = n => Array.from({ length: n }, (_, i) => ({ key: 'k' + i }));
+    for (const [n, t] of [[5, 'Vis 1 mere'], [6, 'Vis 2 flere'], [10, 'Vis 6 flere']]) { const k = ekstraRaekker(mk(n), {}, false).knap; if (k !== t) fejl.push('knaptekst for ' + (n - EKSTRA_SYNLIGE) + ' skjulte: "' + k + '", forventede "' + t + '"'); }
+    if (ekstraRaekker(mk(6), {}, true).knap !== 'Vis færre') fejl.push('åben gruppe skal sige "Vis færre"');
+    { const l = mk(8), r = ekstraRaekker(l, { k6: true }, false), u = ekstraRaekker(l, { k6: true }, true).udfoldet.map(x => x.key);
+      if (r.synlige.map(x => x.key).join() !== 'k0,k1,k2,k3,k6') fejl.push('foldet gruppe med afkrydset række: ' + r.synlige.map(x => x.key));
+      if (u.slice(0, 5).join() !== r.synlige.map(x => x.key).join() || u.length !== 8 || new Set(u).size !== 8) fejl.push('udfoldet gruppe flytter de viste rækker: ' + u); }
     const foldede = Object.values(rapport).flatMap(r => r.grupper).filter(n => n > EKSTRA_SYNLIGE).length;
     if (foldede < 10) fejl.push('kun ' + foldede + ' foldede grupper i alle butikker – foldningen er ikke testet');
     return { fejl, antal, med, rapport };
