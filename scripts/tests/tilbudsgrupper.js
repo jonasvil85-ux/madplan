@@ -84,7 +84,7 @@ kør(kode, 'index.html');
         const rk = (stykke.match(/class="vare liste-vare/g) || []).length;
         if (rk !== EKSTRA_SYNLIGE) fejl.push(b + ' ' + s.id + ': ' + rk + ' rækker i lukket gruppe, ikke ' + EKSTRA_SYNLIGE);
         const forv = s.linjer.length - EKSTRA_SYNLIGE === 1 ? 'Vis 1 mere' : 'Vis ' + (s.linjer.length - EKSTRA_SYNLIGE) + ' flere';
-        if (!stykke.includes('>' + forv + '<') && !stykke.includes(forv) || !stykke.includes('aria-expanded="false"')) fejl.push(b + ' ' + s.id + ': knappen "Vis flere" mangler');
+        if (!stykke.includes(forv) || !stykke.includes('aria-expanded="false"')) fejl.push(b + ' ' + s.id + ': knappen "Vis flere" mangler');
         ekstraAaben.add(s.id); html = ''; renderListe(); const aaben = html; ekstraAaben.delete(s.id);
         const j = aaben.indexOf('id="ekstra-' + s.id + '"'), st2 = aaben.slice(j, aaben.indexOf('</button>', j));
         if ((st2.match(/class="vare liste-vare/g) || []).length !== s.linjer.length || !st2.includes('Vis færre')) fejl.push(b + ' ' + s.id + ': udfoldet gruppe viser ikke alle rækker');
@@ -100,6 +100,20 @@ kør(kode, 'index.html');
         if (rk2 !== s.linjer.length) fejl.push(b + ' ' + s.id + ': udfoldet gruppe med afkrydset vare viser ikke alle rækker');
         if (!udsnit(m1).includes('aria-expanded="false"') || !udsnit(m2).includes('Vis færre')) fejl.push(b + ' ' + s.id + ': "Vis færre" mangler/virker ikke med afkrydset vare');
         delete state.valgtVare[sidste.key];
+        // Rækkefølgen i en ÅBEN gruppe ændres ikke ved afkrydsning (ellers hopper rækken under fingeren); gennem den tegnede liste (renderListe)
+        {
+          const raekker = h => { const q = h.indexOf('id="ekstra-' + s.id + '"'); return (h.slice(q, h.indexOf('</button>', h.indexOf('ekstra-flere', q))).match(/data-vaelg="([^"]*)"/g) || []).join('|'); };
+          const tegn = () => { html = ''; renderListe(); return raekker(html); };
+          tegn(); ekstraAaben.add(s.id); const foer = tegn();   // først en lukket tegning, som når brugeren trykker
+          const mal = s.linjer[EKSTRA_SYNLIGE + 1 < s.linjer.length ? EKSTRA_SYNLIGE + 1 : s.linjer.length - 1];
+          state.valgtVare[mal.key] = true; const efter = tegn();
+          delete state.valgtVare[mal.key]; const tilbage = tegn();
+          ekstraAaben.delete(s.id); tegn();                     // foldes ind
+          ekstraAaben.add(s.id); const igen = tegn();           // foldes ud igen
+          ekstraAaben.delete(s.id); tegn();
+          if (efter !== foer || tilbage !== foer) fejl.push(b + ' ' + s.id + ': rækkefølgen ændres ved afkrydsning i åben gruppe');
+          if (igen !== foer) fejl.push(b + ' ' + s.id + ': rækkefølgen er ikke den samme, når gruppen foldes ud igen');
+        }
       }
       const sum = Math.round(prisSum(Object.values(L).flat().filter(x => state.valgtVare[x.key])).ialt * 100) / 100;
       rapport[b] = { grupper: sek.map(s => s.linjer.length), sum };
