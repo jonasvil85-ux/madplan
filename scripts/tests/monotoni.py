@@ -9,20 +9,25 @@ retter, beskåret til én hovedingrediens med mængderne x0,25 og x0,5 – kun k
   python -I scripts/tests/monotoni.py --stille kun slutlinjen (bruges af kontrol.py)
   python -I scripts/tests/monotoni.py --selvtest  tester målerens egen logik uden node
 """
-import json, os, shutil, subprocess, sys
+import importlib.util, json, os, shutil, subprocess, sys
 
 ROD = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 TEST = os.path.join(ROD, 'scripts', 'tests')
 TOLERANCE = 0.005  # kr; afrundingsstøj tæller ikke
 
+# Kontrollens fejltekst() (selve beskeden, ikke kildekodelinjen) – hentes fra regression.py, så de to ikke skilles ad
+_sp = importlib.util.spec_from_file_location('regression_fejltekst', os.path.join(TEST, 'regression.py'))
+_rg = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_rg)
+fejltekst = _rg.fejltekst
 
-def maal():
+
+def maal(*flag):
     node = shutil.which('node')
     if not node:
         return None, None, 'node findes ikke her'
-    p = subprocess.run([node, os.path.join(TEST, 'monotoni.js'), ROD, os.path.join(TEST, 'fixtur')], capture_output=True, text=True, encoding='utf-8', timeout=600)
+    p = subprocess.run([node, os.path.join(TEST, 'monotoni.js'), ROD, os.path.join(TEST, 'fixtur'), *flag], capture_output=True, text=True, encoding='utf-8', timeout=600)
     if p.returncode:
-        return None, None, 'monotoni.js fejlede: ' + (p.stderr.strip().splitlines() or ['?'])[0][:300]
+        return None, None, 'monotoni.js fejlede: ' + fejltekst(p.stderr)
     ud = json.loads(p.stdout)
     return ud['raekker'], ud['kopier'], None
 
@@ -43,7 +48,15 @@ def kopi_fejl(kopier):
     f = []
     if len(ids) != len(set(ids)): f.append('konstruerede retter deler id')
     if not kopier: f.append('ingen konstruerede retter')
+    elif not any(k.get('billigere', True) for k in kopier): f.append('ingen konstrueret ret er billigere end sin donor')
     return f
+
+
+def forskel_omvendt(a, b):
+    """Felter, hvor målingen i omvendt rækkefølge af butikker og husstande ikke giver det samme som i normal rækkefølge."""
+    nøgle = lambda r: (r['butik'], r['husstand'])
+    bm = {nøgle(r): r for r in b}
+    return [nøgle(r) for r in a if nøgle(r) not in bm or any(bm[nøgle(r)][k] != r[k] for k in ('for', 'efter', 'diff', 'donor', 'faktor'))] + [k for k in bm if k not in {nøgle(r) for r in a}]
 
 
 def tabel(raekker):
@@ -52,7 +65,7 @@ def tabel(raekker):
         if r['ingenBilligKopi']:
             ud.append(f"{r['butik']:<12}{r['husstand']:<9}{r['for']:>10.2f}{'-':>12}{'-':>9}  ingen reelt billigere kopi")
             continue
-        ud.append(f"{r['butik']:<12}{r['husstand']:<9}{r['for']:>10.2f}{r['efter']:>12.2f}{r['diff']:>+9.2f}  kopi af {r['donor']}, mængder x{r['faktor']}, egen ugepris {r['kopiPris']:.2f} kr{' (brugt i ugen)' if r['brugt'] else ' (ikke brugt i ugen)'}")
+        ud.append(f"{r['butik']:<12}{r['husstand']:<9}{r['for']:>10.2f}{r['efter']:>12.2f}{r['diff']:>+9.2f}  kopi af {r['donorNavn']} ({r['donor']}), mængder x{r['faktor']}, egen ugepris {r['kopiPris']:.2f} kr{' (brugt i ugen)' if r['brugt'] else ' (ikke brugt i ugen)'}")
     return '\n'.join(ud)
 
 
@@ -75,6 +88,10 @@ def selvtest():
     if len(ustabile([r(0, False), r(0)])) != 1: fejl.append('ustabil måling opdages ikke')
     if not kopi_fejl([{'id': 'x-9001'}, {'id': 'x-9001'}]): fejl.append('genbrugt id på konstrueret ret opdages ikke')
     if kopi_fejl([{'id': 'x-9001'}, {'id': 'x-9002'}]): fejl.append('unikke id giver falsk fejl')
+    a = [{'butik': 'x', 'husstand': '2+0', 'for': 1.0, 'efter': 2.0, 'diff': 1.0, 'donor': 'x-1', 'faktor': 0.5}]
+    if forskel_omvendt(a, [dict(a[0])]): fejl.append('ens målinger giver falsk forskel')
+    if not forskel_omvendt(a, [dict(a[0], diff=0.0)]): fejl.append('forskel mellem rækkefølgerne opdages ikke')
+    if 'Error: boom' not in fejltekst('/x/y.js:51\nthrow new TypeError(\'boom\');\n\nTypeError: boom\n    at z'): fejl.append('fejltekst() viser ikke beskeden')
     return fejl
 
 
@@ -85,7 +102,11 @@ def main(args):
         return 1 if f else 0
     raekker, kopier, fejl = maal()
     if not fejl and kopi_fejl(kopier): fejl = '; '.join(kopi_fejl(kopier))
-    if not fejl and [k for k in kopier if not k['billigere']]: fejl = 'en konstrueret ret er ikke billigere end sin donor'
+    sorteret = len([k for k in (kopier or []) if not k['billigere']])
+    if not fejl:
+        r2, k2, fejl2 = maal('--omvendt')
+        if fejl2: fejl = 'omvendt kørsel: ' + fejl2
+        elif forskel_omvendt(raekker, r2): fejl = 'målingen afhænger af rækkefølgen af butikker/husstande i ' + ', '.join('%s %s' % x for x in forskel_omvendt(raekker, r2)[:5])
     if fejl:
         print('MONOTONI: IKKE MÅLT – ' + fejl)
         return 2
@@ -95,7 +116,7 @@ def main(args):
     if '--stille' not in args:
         print(tabel(raekker))
         print()
-    print(slutlinje(raekker))
+    print(slutlinje(raekker) + ('' if '--stille' in args else ' | %d af %d konstruerede kopier sorteret fra (ikke billigere end donoren)' % (sorteret, len(kopier))))
     return 0
 
 
