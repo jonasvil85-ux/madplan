@@ -18,7 +18,7 @@ TYPER = {
     'bacon':         (r'bacon', r'kalkun|chips|pølser|postej|pålæg|hapser|salami|smørepålæg|hakkebøf|spareribs|pulled|kalvesticks'),
     'svinekoteletter': (r'kotelet|nakkekotelet|kamkotelet', r'bbq|marineret|gyros|grill|hvidløg|paprika|krydder'),
     'flaesk':        (r'flæsk i skiver|stegeflæsk|^flæsk', r'ben|steg\b|sandwich|burger|wrap'),
-    'flaeskesteg':   (r'flæskesteg|ribbensteg', r'tilbehør|sauce|menu|røget|sandwich|burger|wrap'),
+    'flaeskesteg':   (r'flæskesteg|ribbensteg', r'tilbehør|flæskestegs-|sauce|menu|røget|sandwich|burger|wrap'),
     'moerbrad':      (r'mørbrad', r'kalv|lam|okse|(?<![a-zæøå])tun|gyros|marineret|røget|spege'),
     'medister':      (r'medister', r'røget'),
     'polser':        (r'grillpølser|pølser', r'brunch|kylling|bacon|røget|salami|chorizo|spege|vin'),
