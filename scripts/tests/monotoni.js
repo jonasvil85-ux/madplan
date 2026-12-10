@@ -114,4 +114,4 @@ kør(kode, 'index.html');
   })()`, 'monotoni');
   ud.raekker.sort((x, y) => x.butik < y.butik ? -1 : x.butik > y.butik ? 1 : x.husstand < y.husstand ? -1 : 1);  // fast rækkefølge i udskriften, uanset løkkernes
   process.stdout.write(JSON.stringify(ud, null, 1));
-})().catch(e => { console.error('FEJL: ' + (e && e.stack || e)); process.exit(2); });
+})().catch(e => { console.error('FEJL: ' + String(e)); process.exit(2); });
