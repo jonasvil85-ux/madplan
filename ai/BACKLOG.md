@@ -95,6 +95,11 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Hvorfor: sitemap har 196 adresser og ingen lastmod. HYPOTESE: ærlig lastmod hjælper gen-crawl; ingen placering lovet.
   Accept: (1) alle adresser har gyldig `lastmod`, (2) datoerne er ikke alle ens, (3) kontrollen tjekker formatet, (4) `kontrol.py` BESTÅET.
   Ikke-mål: ændre sider, titler eller opskrifter.
+- [ ] [SEO] [A] Samlingssider efter kategori (SEO/vækst 2026-12-10, uge 50; hypotese)
+  Krav: efter at titelkravet er bygget, bygger `scripts/byg_sider.py` højst 5 samlingssider (fx `/opskrifter/kylling/`, `/opskrifter/vegetar/`, `/opskrifter/fisk/`, `/opskrifter/svin/`, `/opskrifter/okse/`) ud fra feltet `kategori` i `opskrifter.json`. Hver side har egen `<h1>`, en kort, ærlig indledning på 2–3 sætninger skrevet af holdet (ingen opfundne fakta), og links til alle opskrifter i kategorien med billede, tid og køkken. Oversigten og sitemap linker til dem; opskriftssiderne linker tilbage til deres kategori.
+  Hvorfor: der er i dag kun en flad liste med 193 links mellem forsiden og opskrifterne. HYPOTESE: samlingssider matcher bredere søgninger ("vegetar aftensmad") og giver stærkere intern linkning; efterspørgsel og effekt er ikke målt, ingen placering lovet.
+  Accept: (1) kun kategorier med mindst 25 opskrifter får en side, og hver har unik titel (≤ 60 tegn), beskrivelse (70–160) og indledning, (2) canonical, BreadcrumbList og alle billeder med alt, (3) ingen priser eller tilbud på siderne, (4) sitemap og kontrollen dækker siderne (også at ingen kategoriside er tom eller dublet), (5) `kontrol.py` BESTÅET.
+  Ikke-mål: sider for enkeltsøgeord uden eget indhold, kombinationssider (kategori × køkken), ændre opskrifterne eller forsiden.
 - [ ] [UX] [A] Opskriftsside: tydelig overgang til ugens tilbud (SEO/vækst 2026-11-26, uge 48; hypotese)
   Krav: knappen nederst på opskriftssiderne forklarer værdien, fx "Se hvilke butikker der har tilbud til denne ret i denne uge", og linker til forsiden. Byg-scriptet (`scripts/byg_sider.py`) skriver den ens på alle 193 sider.
   Hvorfor: søgetrafik lander på opskriften og forlader den, hvis næste skridt er uklart. HYPOTESE: tydeligere værdi giver flere klik; kan først vurderes med målingen.
