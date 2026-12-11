@@ -111,6 +111,16 @@ kør(kode, 'index.html');
           ekstraAaben.delete(s.id); tegn();                     // foldes ind
           ekstraAaben.add(s.id); const igen = tegn();           // foldes ud igen
           ekstraAaben.delete(s.id); tegn();
+          // Afkrydset række bag de viste: ved udfoldning skal den stå som nr. 5 (de viste rækker først), ikke på sin plads i linjer (fanger renderListe, der ikke bruger udfoldet)
+          {
+            const lk = s.linjer.map(x => x.key), m = lk[EKSTRA_SYNLIGE + 1];
+            const forv = lk.slice(0, EKSTRA_SYNLIGE).concat([m], lk.filter((k, i) => i >= EKSTRA_SYNLIGE && k !== m)).map(k => 'data-vaelg="' + k + '"').join('|');
+            ekstraAaben.delete(s.id); tegn();                      // lukket
+            state.valgtVare[m] = true; ekstraAaben.add(s.id);      // afkryds, derefter fold ud
+            const aabnet = tegn();
+            if (aabnet !== forv || lk.map(k => 'data-vaelg="' + k + '"').join('|') === forv) fejl.push(b + ' ' + s.id + ': udfoldet gruppe viser ikke de viste rækker først');
+            delete state.valgtVare[m]; ekstraAaben.delete(s.id); tegn(); ekstraAaben.add(s.id);
+          }
           if (efter !== foer || tilbage !== foer) fejl.push(b + ' ' + s.id + ': rækkefølgen ændres ved afkrydsning i åben gruppe');
           if (igen !== foer) fejl.push(b + ' ' + s.id + ': rækkefølgen er ikke den samme, når gruppen foldes ud igen');
         }
