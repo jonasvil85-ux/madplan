@@ -7,7 +7,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
 
 ## Åbne krav
 
-- [ ] [DATA] [A] HASTER: main er rød – to Spar-andeådere over 450 kr efter ugens nye aviser (Ejer 2026-12-11)
+- [x] [DATA] [A] HASTER: main er rød – to Spar-andeådere over 450 kr efter ugens nye aviser (Ejer 2026-12-11) (SLÅET SAMMEN 2026-12-11 af kontrollanten: ai/2026-12-11-spar-andelaar, merge 18e8752 – main grøn igen. Opfølgning: spar-29 "Andelår i ovn" er stadig koblet til P17 Landand/Andebryststeg; se ai/rapporter/2026-12-11-kontrol.md)
   Krav: Spar-retterne spar-6 "Andelår i fad med æbler, svesker og kartofler" (498 kr) og spar-7 "Sprøde andelår med flødekartofler og rødkål" (518 kr) skal fjernes eller laves billigere (mindre pakke/anden vare), så ingen ret koster over 450 kr for hele retten.
   Hvorfor: `kontrol.py` slutter FEJLET (2 fejl) siden commit c507d78 (uge 51-aviser); alle andre grene kan ikke slås sammen, før main er grøn. Samme mønster som 2026-12-03/04.
   Accept: (1) begge retter er væk eller under 450 kr med ærlig pris, (2) `python -I scripts/tests/kontrol.py` slutter BESTÅET, (3) byggerækkefølgen `byg_retter.py` → `byg_opskrifter.py` er fulgt og regression.py er uændret mod facit, (4) rapporten nævner, hvor mange retter Spar har tilbage (kun 2 vegetarretter hos Spar i forvejen).
