@@ -15,7 +15,7 @@ const MIN_RETTER = 40;
 const laes = n => JSON.parse(fs.readFileSync(path.join(rod, n + '.json'), 'utf8'));
 const D = { retter: laes('retter'), opskrifter: laes('opskrifter'), tilbudsliste: laes('tilbudsliste'), naering: laes('naering') };
 
-if (kunstig) {  // rød-hold: en kopi af en opskrift med 40 gange så store mængder (langt over 450 kr)
+if (kunstig || udenLoft) {  // rød-hold (--uden-loft bruger også den kunstige ret, så rød-holdet ikke afhænger af, om ugens aviser tilfældigvis har en dyr ret): en kopi af en opskrift med 40 gange så store mængder (langt over 450 kr)
   const k = JSON.parse(JSON.stringify(D.opskrifter.opskrifter.find(r => r.ingredienser.some(i => i.tilbud && i.tilbud.length))));
   k.id = 'mix-9999'; k.navn = 'KUNSTIG DYR RET'; k.ingredienser.forEach(i => { i.maengde = (i.maengde || 1) * 40; });
   D.opskrifter.opskrifter.push(k);
