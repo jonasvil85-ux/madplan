@@ -2681,6 +2681,17 @@ function listeSektioner(L) {
   return sek;
 }
 const EKSTRA_SYNLIGE = 4;  // "Gode tilbud"-grupperne viser 4 rækker, før man trykker "Vis flere"
+// Foldet gruppe: de første rækker og de afkrydsede. Udfoldet: de viste rækker står først i samme rækkefølge, resten efter dem (ingen række hopper). Knaptekst: "Vis 1 mere" / "Vis N flere" / "Vis færre".
+// `fast` = rækkefølgen (nøgler), som gruppen havde, da den blev foldet ud; den holdes, til gruppen foldes ind, så en række ikke hopper under fingeren ved afkrydsning.
+function ekstraRaekker(linjer, valgt, aaben, fast) {
+  const synlige = linjer.filter((x, i) => i < EKSTRA_SYNLIGE || valgt[x.key]);
+  const udfoldet = fast
+    ? fast.map(k => linjer.find(x => x.key === k)).filter(Boolean).concat(linjer.filter(x => !fast.includes(x.key)))
+    : synlige.concat(linjer.filter(x => !synlige.includes(x)));
+  const skjulte = linjer.length - synlige.length;
+  return { synlige, udfoldet, skjulte, knap: aaben ? 'Vis færre' : skjulte === 1 ? 'Vis 1 mere' : `Vis ${skjulte} flere` };
+}
+const ekstraRaekkefolge = {};  // id -> rækkefølge (nøgler) ved udfoldning
 const ekstraAaben = new Set();  // grupper foldet ud (kun i denne visning, huskes ikke)
 const valgteButikker = () => [...new Set(byggListe().tilbud.map(v => v.butik))];  // butikkerne, der skal handles i (dem tilbuddene på listen er fra)
 
@@ -2733,10 +2744,12 @@ function renderListe() {
           if (vaelgAlle !== false || linjer.length <= EKSTRA_SYNLIGE) return linjer.map(linje).join('');
           // Foldet: de første rækker og altid de afkrydsede (en valgt vare må ikke forsvinde); "Vis færre" virker derfor også med afkrydsede varer
           const aaben = ekstraAaben.has(id);
-          const synlige = linjer.filter((x, i) => i < EKSTRA_SYNLIGE || state.valgtVare[x.key]);
+          if (!aaben) delete ekstraRaekkefolge[id];
+          else if (!ekstraRaekkefolge[id]) ekstraRaekkefolge[id] = ekstraRaekker(linjer, state.valgtVare, true).udfoldet.map(x => x.key);
+          const { synlige, udfoldet, knap } = ekstraRaekker(linjer, state.valgtVare, aaben, aaben ? ekstraRaekkefolge[id] : undefined);
           if (synlige.length === linjer.length) return `<div id="ekstra-${esc(id)}">${linjer.map(linje).join('')}</div>`;
-          return `<div id="ekstra-${esc(id)}">${(aaben ? linjer : synlige).map(linje).join('')}</div>
-            <button class="chip ekstra-flere" data-ekstra="${esc(id)}" aria-expanded="${aaben}" aria-controls="ekstra-${esc(id)}">${aaben ? 'Vis færre' : `Vis ${linjer.length - synlige.length} flere`}</button>`;
+          return `<div id="ekstra-${esc(id)}">${(aaben ? udfoldet : synlige).map(linje).join('')}</div>
+            <button class="chip ekstra-flere" data-ekstra="${esc(id)}" aria-expanded="${aaben}" aria-controls="ekstra-${esc(id)}">${knap}</button>`;
         })()}
       </div>`;
     }).join('')}`);
@@ -3092,7 +3105,7 @@ document.addEventListener('click', e => {
   else if (d.onlineTil) state.online = d.onlineTil === '1';
   else if (d.online) { state.koebt[d.online] = true; setTimeout(() => { const y = window.scrollY; render(); window.scrollTo(0, y); }, 0); return; }
   else if (d.alle) { const [g, bk] = d.alle.split(':'); listeLinjer()[g].filter(x => !bk || x.butik === bk).forEach(x => { state.valgtVare[x.key] = d.til === '1'; }); }
-  else if (d.ekstra) { if (ekstraAaben.has(d.ekstra)) ekstraAaben.delete(d.ekstra); else ekstraAaben.add(d.ekstra); }
+  else if (d.ekstra) { if (ekstraAaben.has(d.ekstra)) { ekstraAaben.delete(d.ekstra); delete ekstraRaekkefolge[d.ekstra]; } else ekstraAaben.add(d.ekstra); }
   else if (d.katalog) {
     if (harEkstra(d.katalog)) state.ekstra = state.ekstra.filter(x => x.navn.toLowerCase() !== d.katalog.toLowerCase());
     else tilfoejEkstra(d.katalog, d.kgruppe);

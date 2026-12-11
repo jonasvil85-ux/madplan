@@ -83,7 +83,8 @@ kør(kode, 'index.html');
         const stykke = lukket.slice(i, lukket.indexOf('</button>', i));
         const rk = (stykke.match(/class="vare liste-vare/g) || []).length;
         if (rk !== EKSTRA_SYNLIGE) fejl.push(b + ' ' + s.id + ': ' + rk + ' rækker i lukket gruppe, ikke ' + EKSTRA_SYNLIGE);
-        if (!stykke.includes('Vis ' + (s.linjer.length - EKSTRA_SYNLIGE) + ' flere') || !stykke.includes('aria-expanded="false"')) fejl.push(b + ' ' + s.id + ': knappen "Vis flere" mangler');
+        const forv = s.linjer.length - EKSTRA_SYNLIGE === 1 ? 'Vis 1 mere' : 'Vis ' + (s.linjer.length - EKSTRA_SYNLIGE) + ' flere';
+        if (!stykke.includes(forv) || !stykke.includes('aria-expanded="false"')) fejl.push(b + ' ' + s.id + ': knappen "Vis flere" mangler');
         ekstraAaben.add(s.id); html = ''; renderListe(); const aaben = html; ekstraAaben.delete(s.id);
         const j = aaben.indexOf('id="ekstra-' + s.id + '"'), st2 = aaben.slice(j, aaben.indexOf('</button>', j));
         if ((st2.match(/class="vare liste-vare/g) || []).length !== s.linjer.length || !st2.includes('Vis færre')) fejl.push(b + ' ' + s.id + ': udfoldet gruppe viser ikke alle rækker');
@@ -99,10 +100,41 @@ kør(kode, 'index.html');
         if (rk2 !== s.linjer.length) fejl.push(b + ' ' + s.id + ': udfoldet gruppe med afkrydset vare viser ikke alle rækker');
         if (!udsnit(m1).includes('aria-expanded="false"') || !udsnit(m2).includes('Vis færre')) fejl.push(b + ' ' + s.id + ': "Vis færre" mangler/virker ikke med afkrydset vare');
         delete state.valgtVare[sidste.key];
+        // Rækkefølgen i en ÅBEN gruppe ændres ikke ved afkrydsning (ellers hopper rækken under fingeren); gennem den tegnede liste (renderListe)
+        {
+          const raekker = h => { const q = h.indexOf('id="ekstra-' + s.id + '"'); return (h.slice(q, h.indexOf('</button>', h.indexOf('ekstra-flere', q))).match(/data-vaelg="([^"]*)"/g) || []).join('|'); };
+          const tegn = () => { html = ''; renderListe(); return raekker(html); };
+          tegn(); ekstraAaben.add(s.id); const foer = tegn();   // først en lukket tegning, som når brugeren trykker
+          const mal = s.linjer[EKSTRA_SYNLIGE + 1 < s.linjer.length ? EKSTRA_SYNLIGE + 1 : s.linjer.length - 1];
+          state.valgtVare[mal.key] = true; const efter = tegn();
+          delete state.valgtVare[mal.key]; const tilbage = tegn();
+          ekstraAaben.delete(s.id); tegn();                     // foldes ind
+          ekstraAaben.add(s.id); const igen = tegn();           // foldes ud igen
+          ekstraAaben.delete(s.id); tegn();
+          // Afkrydset række bag de viste: ved udfoldning skal den stå som nr. 5 (de viste rækker først), ikke på sin plads i linjer (fanger renderListe, der ikke bruger udfoldet)
+          {
+            const lk = s.linjer.map(x => x.key), m = lk[EKSTRA_SYNLIGE + 1];
+            const forv = lk.slice(0, EKSTRA_SYNLIGE).concat([m], lk.filter((k, i) => i >= EKSTRA_SYNLIGE && k !== m)).map(k => 'data-vaelg="' + k + '"').join('|');
+            ekstraAaben.delete(s.id); tegn();                      // lukket
+            state.valgtVare[m] = true; ekstraAaben.add(s.id);      // afkryds, derefter fold ud
+            const aabnet = tegn();
+            if (aabnet !== forv || lk.map(k => 'data-vaelg="' + k + '"').join('|') === forv) fejl.push(b + ' ' + s.id + ': udfoldet gruppe viser ikke de viste rækker først');
+            delete state.valgtVare[m]; ekstraAaben.delete(s.id); tegn(); ekstraAaben.add(s.id);
+          }
+          if (efter !== foer || tilbage !== foer) fejl.push(b + ' ' + s.id + ': rækkefølgen ændres ved afkrydsning i åben gruppe');
+          if (igen !== foer) fejl.push(b + ' ' + s.id + ': rækkefølgen er ikke den samme, når gruppen foldes ud igen');
+        }
       }
       const sum = Math.round(prisSum(Object.values(L).flat().filter(x => state.valgtVare[x.key])).ialt * 100) / 100;
       rapport[b] = { grupper: sek.map(s => s.linjer.length), sum };
     }
+    // Knaptekst og rækkefølge (ren funktion): 1 skjult = "Vis 1 mere", 2 og 6 = "Vis N flere"; de viste rækker holder pladsen, når gruppen foldes ud
+    const mk = n => Array.from({ length: n }, (_, i) => ({ key: 'k' + i }));
+    for (const [n, t] of [[5, 'Vis 1 mere'], [6, 'Vis 2 flere'], [10, 'Vis 6 flere']]) { const k = ekstraRaekker(mk(n), {}, false).knap; if (k !== t) fejl.push('knaptekst for ' + (n - EKSTRA_SYNLIGE) + ' skjulte: "' + k + '", forventede "' + t + '"'); }
+    if (ekstraRaekker(mk(6), {}, true).knap !== 'Vis færre') fejl.push('åben gruppe skal sige "Vis færre"');
+    { const l = mk(8), r = ekstraRaekker(l, { k6: true }, false), u = ekstraRaekker(l, { k6: true }, true).udfoldet.map(x => x.key);
+      if (r.synlige.map(x => x.key).join() !== 'k0,k1,k2,k3,k6') fejl.push('foldet gruppe med afkrydset række: ' + r.synlige.map(x => x.key));
+      if (u.slice(0, 5).join() !== r.synlige.map(x => x.key).join() || u.length !== 8 || new Set(u).size !== 8) fejl.push('udfoldet gruppe flytter de viste rækker: ' + u); }
     const foldede = Object.values(rapport).flatMap(r => r.grupper).filter(n => n > EKSTRA_SYNLIGE).length;
     if (foldede < 10) fejl.push('kun ' + foldede + ' foldede grupper i alle butikker – foldningen er ikke testet');
     return { fejl, antal, med, rapport };

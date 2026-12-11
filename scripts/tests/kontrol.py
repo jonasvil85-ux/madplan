@@ -282,6 +282,15 @@ if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests',
 else:
     advarsler.append('node findes ikke her – browsertesten af "Nye tilbud siden sidst" er IKKE kørt')
 
+# "Gode tilbud"-grupperne: rækkefølgen i en åben gruppe ændres ikke ved afkrydsning (gruppe_browser.js, node-Playwright)
+if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'gruppe_browser.js')):
+    p = subprocess.run([shutil.which('node'), os.path.join(ROD, 'scripts', 'tests', 'gruppe_browser.js'), ROD], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600)
+    if p.returncode == 3: advarsler.append('Playwright/Chromium findes ikke i node her – browsertesten af "Gode tilbud"-grupperne er IKKE kørt')
+    elif p.returncode: fejl.append('Browsertest af "Gode tilbud"-grupperne fejlede:' + chr(10) + chr(10).join((p.stdout + p.stderr).strip().splitlines()[-12:]))
+    else: ok.append('gode tilbud-grupperne i Chromium bestået')
+else:
+    advarsler.append('node findes ikke her – browsertesten af "Gode tilbud"-grupperne er IKKE kørt')
+
 # ---------- 10. regression.py skal vise selve fejlbeskeden, ikke kildekodelinjen ved synkron throw ----------
 sys.path.insert(0, os.path.join(ROD, 'scripts', 'tests'))
 import regression as _reg
