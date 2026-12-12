@@ -58,7 +58,7 @@ TYPER = {
     'spinat':        (r'spinat', r'frost'),
     'squash': (r'(?<![a-zæøå])squash(?![a-zæøå])', r'tuborg|cola|sodavand|brus|fanta|vand'),
     'graeskar':      (r'græskar|hokkaido', r'brød|kærne|kage|chips|suppe'),
-    'champignon':    (r'champignon|portobello|svampe', r'tørret|rengøring|clean|ajax|skure|klude|universal'),
+    'champignon':    (r'champignon|portobello|svampe', r'tørret|rengøring|clean|ajax|skure|klude|universal|paté|pate|postej'),
     'tomater': (r'(?<![a-zæøå])(cherry|daddel|cocktail|mørke daddel)?tomat(er)?(?![a-zæøå])', r'hakkede|puré|ketchup|dåse|flåede|soltørret|sauce|vinaigrette|dressing|kryd|pasta|suppe|makrel|sæby|filet|fisk|tun\b|ramsløg|skinkeculotte|frilandsgris'),
     'peberfrugt':    (r'peberfrugt|rød peber|spidspeber', r'chili|sauce'),
     'agurk':         (r'agurk', r'syltede|salat|sauce'),
