@@ -7,6 +7,18 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
 
 ## Åbne krav
 
+- [ ] [DATA] [A] HASTER: main er rød – Nettos "Røget laks med lun kartoffelsalat og æg" peger på et tilbud (N10), der ikke findes (Ejer 2026-12-12)
+  Krav: Nettos ret "Røget laks med lun kartoffelsalat og æg" skal enten have en gyldig kobling til et rigtigt tilbud i ugens Netto-avis (ingrediensen "røget laks" er koblet til N97 og N10; N10 findes ikke efter uge 51-data, commit f819a17), eller kobles fra tilbud (normalpris, ærligt mærket), eller fjernes.
+  Hvorfor: `kontrol.py` slutter FEJLET (1 fejl, 13 advarsler) på main siden f819a17; en rød main kan stoppe alle sammenlægninger (samme mønster som 2026-12-03, 12-04 og 12-11). Brugeren må ikke få en indkøbsliste med en vare, der ikke er på tilbud.
+  Accept: (1) ingen ret i Netto har en tilbudskobling til et id, der ikke findes i butikkens aviser; (2) `python -I scripts/tests/kontrol.py` slutter BESTÅET; (3) byggerækkefølgen `byg_retter.py` → `byg_opskrifter.py` er fulgt og regression.py er uændret mod facit; (4) rapporten nævner antal retter, Netto har tilbage (mindst 40), og om andre Netto-retter har samme type kobling; (5) en kontrol, der fanger døde koblinger på tværs af ALLE butikker (ikke kun Netto), står i kontrol.py, hvis den ikke allerede gør.
+  Ikke-mål: ændre andre butikker, 450 kr-grænsen eller ugeforslagets algoritme.
+
+- [ ] [DATA] [A] Spar-andelår kobles forkert til and-tilbud (opfølgning fra kontrol 2026-12-11; Ejer 2026-12-12)
+  Krav: "Andelår i ovn med rødkål og kartofler" (spar, i dag koblet til P17 "Landand eller Andebryststeg") må ikke vise and-tilbuddet som andelår på indkøbslisten. Enten ærlig normalpris for andelår, eller en ret med den vare, tilbuddet faktisk er.
+  Hvorfor: tilbudsrutinen har koblet Spar-andelår til and-tilbuddet to gange (uge 49 og 51); forkert vare og pris på listen koster tillid.
+  Accept: (1) ingen Spar-ret kobler en ingrediens til et tilbud, hvis tilbudstekst ikke indeholder den vare; (2) kontrol.py BESTÅET; (3) før/efter for Spar i rapporten; (4) regression uændret.
+  Ikke-mål: andre butikker.
+
 - [x] [DATA] [A] HASTER: main er rød – to Spar-andeådere over 450 kr efter ugens nye aviser (Ejer 2026-12-11) (SLÅET SAMMEN 2026-12-11 af kontrollanten: ai/2026-12-11-spar-andelaar, merge 18e8752 – main grøn igen. Opfølgning: spar-29 "Andelår i ovn" er stadig koblet til P17 Landand/Andebryststeg; se ai/rapporter/2026-12-11-kontrol.md)
   Krav: Spar-retterne spar-6 "Andelår i fad med æbler, svesker og kartofler" (498 kr) og spar-7 "Sprøde andelår med flødekartofler og rødkål" (518 kr) skal fjernes eller laves billigere (mindre pakke/anden vare), så ingen ret koster over 450 kr for hele retten.
   Hvorfor: `kontrol.py` slutter FEJLET (2 fejl) siden commit c507d78 (uge 51-aviser); alle andre grene kan ikke slås sammen, før main er grøn. Samme mønster som 2026-12-03/04.
