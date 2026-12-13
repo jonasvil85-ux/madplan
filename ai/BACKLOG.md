@@ -7,6 +7,13 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
 
 ## Åbne krav
 
+- [ ] [DATA] [A] HASTER: main er rød igen – Rema har kun 39 retter efter uge 51-avisen (mål: mindst 40) og næsten ingen fisk eller vegetar (Ejer 2026-12-13)
+  Krav: Rema skal igen have mindst 40 retter, og ugens avis skal give et varieret udvalg. Rema gik fra 50 til 39 retter i commit 3a44972 (47 retter væk, 36 nye). Næsten alle fiskeretter (laks, rødspætte, torsk, tun), flere pastaretter og de få vegetarretter forsvandt; de nye er hovedsageligt kød, and og frikadeller. Tilføj mindst 3–4 nye Rema-retter bygget på varer, der faktisk er i uge 51-avisen: helst fisk eller kødfri (grøntsagsret, linse/bønne-ret) og mindst to køkkener uden svinekød.
+  Hvorfor: `kontrol.py` slutter FEJLET (`rema: kun 39 retter`), og en rød main kan stoppe alle sammenlægninger (samme mønster som 12-03, 12-04, 12-11 og 12-12). Rema-familier får ellers en ensidig, brun and-og-svinekød-uge, og kun 2 vegetarretter.
+  Accept: (1) Rema har mindst 42 retter; (2) `python -I scripts/tests/kontrol.py` slutter BESTÅET; (3) byggerækkefølgen `byg_retter.py` → `byg_opskrifter.py` er fulgt og regression.py er uændret mod facit; (4) alle nye retter er rigtig aftensmad til 4, hver ingrediens med tilbud har en kobling til et id, der findes i Remas aviser, ingen ret over 450 kr; (5) rapporten viser før/efter antal retter, fiskeretter og vegetarretter for Rema og ugepris 2+2/2+0 for alle 9 butikker (andre butikker uændrede).
+  Ikke-mål: ændre andre butikker, 40-grænsen eller ugeforslagets algoritme.
+  Opfølgning (tilbudsrutinen, ikke dette krav): rutinen bør selv tælle retter pr. butik efter bygning og supplere, før den committer.
+
 - [x] [DATA] [A] HASTER: main er rød – Nettos "Røget laks med lun kartoffelsalat og æg" peger på et tilbud (N10), der ikke findes (Ejer 2026-12-12) (SLÅET SAMMEN 2026-12-12 af kontrollanten: ai/2026-12-12-netto-laks, merge 869d731 – main grøn igen; se ai/rapporter/2026-12-12-kontrol.md; dubletten ai/2026-12-12-netto-doed-kobling AFVIST i kørsel 2, procedural)
   Krav: Nettos ret "Røget laks med lun kartoffelsalat og æg" skal enten have en gyldig kobling til et rigtigt tilbud i ugens Netto-avis (ingrediensen "røget laks" er koblet til N97 og N10; N10 findes ikke efter uge 51-data, commit f819a17), eller kobles fra tilbud (normalpris, ærligt mærket), eller fjernes.
   Hvorfor: `kontrol.py` slutter FEJLET (1 fejl, 13 advarsler) på main siden f819a17; en rød main kan stoppe alle sammenlægninger (samme mønster som 2026-12-03, 12-04 og 12-11). Brugeren må ikke få en indkøbsliste med en vare, der ikke er på tilbud.
@@ -16,7 +23,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
 - [ ] [DATA] [A] Spar-andelår kobles forkert til and-tilbud (opfølgning fra kontrol 2026-12-11; Ejer 2026-12-12)
   Krav: "Andelår i ovn med rødkål og kartofler" (spar, i dag koblet til P17 "Landand eller Andebryststeg") må ikke vise and-tilbuddet som andelår på indkøbslisten. Enten ærlig normalpris for andelår, eller en ret med den vare, tilbuddet faktisk er.
   Hvorfor: tilbudsrutinen har koblet Spar-andelår til and-tilbuddet to gange (uge 49 og 51); forkert vare og pris på listen koster tillid.
-  Accept: (1) ingen Spar-ret kobler en ingrediens til et tilbud, hvis tilbudstekst ikke indeholder den vare; (2) kontrol.py BESTÅET; (3) før/efter for Spar i rapporten; (4) regression uændret.
+  Accept: (1) ingen Spar-ret kobler en ingrediens til et tilbud, hvis tilbudstekst ikke indeholder den vare som helt ord (ikke delstreng: "and" må ikke godkende "andelår"; er der tvivl, vises normalpris, ingen "næstbedste" kobling) (Ejer 2026-12-13 efter anden mening); (2) kontrol.py BESTÅET; (3) før/efter for Spar i rapporten; (4) regression uændret.
   Ikke-mål: andre butikker.
 
 - [x] [DATA] [A] HASTER: main er rød – to Spar-andeådere over 450 kr efter ugens nye aviser (Ejer 2026-12-11) (SLÅET SAMMEN 2026-12-11 af kontrollanten: ai/2026-12-11-spar-andelaar, merge 18e8752 – main grøn igen. Opfølgning: spar-29 "Andelår i ovn" er stadig koblet til P17 Landand/Andebryststeg; se ai/rapporter/2026-12-11-kontrol.md)
