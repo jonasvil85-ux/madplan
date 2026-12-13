@@ -1,20 +1,20 @@
-# Dagsrapport 2026-12-12
-**Siden i dag:** Sund. Udgivet side GRØN (Vagtpost 07:00 UTC, begge domæner, 530 retter), browser GRØN, kontrol BESTÅET med 13 advarsler. main blev rød kl. 05:12 og er grøn igen siden 06:46.
+# Dagsrapport 2026-12-13
+**Siden i dag:** Den udgivne side er sund (Vagtpost og Browser-QA grønne), men main er RØD i kontrollen: Rema har kun 39 retter (mål 40) efter tilbudsrutinens uge 51-data.
 ## Ændret på siden (slået sammen)
-- Netto: "Røget laks med lun kartoffelsalat og æg" pegede på et tilbud (N10), der ikke fandtes i uge 51-avisen, så indkøbslisten kunne vise en vare uden tilbud. Koblingen er fjernet (merge 869d731, `ai/2026-12-12-netto-laks`). Godkendt af kontrollanten; kontrol og regression bestået. Netto har stadig 50 retter.
-- Nye tilbudsaviser fra tilbudsrutinen: Netto uge 51 (f819a17).
+- Intet. Ingen sammenlægning sidste 24 timer; kun tilbudsrutinens data (3a44972: nye aviser rema og lidl, uge 51), automatiske billeder (4f68d53) og rapportfiler.
 ## Afvist eller rullet tilbage
-- `ai/2026-12-12-netto-doed-kobling`: afvist som dublet af netto-laks (samme rettelse allerede på main). Grenen kan lukkes. Ingen tilbagerulning.
+- ai/2026-12-13-rema-retter (582f9fb): afvist, procedural – ugepris før/efter for de 9 butikker mangler i udviklerrapporten. Indholdet er godkendt.
+- ai/2026-12-13-rema-retter-backend (b7a900c): afvist, indholdsfejl – to retter kalder konserves hvide asparges for "grønne" (forsøg 1 af 3).
+- Ingen tilbagerulning (fejlen kommer fra data, ikke en sammenlægning).
 ## Data
-- Retter pr. butik: Netto 50, MENY 72, Bilka 71, Rema 50, Kvickly 69, Lidl 50, 365discount 49, Spar 65, Min Købmand 54. Retter uden billede: 29 (alle Netto). 613 ubrugte billeder.
-- Vegetarretter er under målet på 12 i alle butikker (Min Købmand kun 1, Netto og Spar 2).
-- Feedback fra brugerne: ingen nye beskeder siden 2026-11-25 (ifølge Ejerens rapport og `ai/FEEDBACK.md`); ingen HASTER-punkter.
+- Retter pr. butik: netto 50, meny 72, bilka 71, rema 39, kvickly 69, lidl 75, 365 49, spar 65, minkoebmand 54. Retter uden billede: rema 14, lidl 17 (øvrige 0). 662 ubrugte billeder.
+- Feedback fra brugerne: ingen nye beskeder siden 2026-11-25 (ai/FEEDBACK.md); ingen HASTER-punkter.
 ## Sundhed
-- Kontrol: `RESULTAT: BESTÅET (0 fejl, 13 advarsler)`. Udgivet side: nået, matcher main (tjek 07:00 UTC; siden da er kun ai/-filer ændret). Advarsler af betydning: monotoni (3 af 27 felter bliver dyrere, størst Lidl +45,30 kr). Browser-QA: ingen vandret scroll, 0 JavaScript-fejl, 0 ødelagte billeder, 30–31 små tryk-flader (under 40 px).
-- IKKE tjekket: sidefodens Chromium-test (Playwright mangler i skyen), udseende (skærmbilleder ikke åbnet), farvekontrast, tastaturbrug, login.
+- Kontrol: `RESULTAT: FEJLET (1 fejl, 14 advarsler)` (rema: kun 39 retter). Udgivet side: nået, matcher main (Vagtpost 07:01 UTC, 544 retter; siden da kun ai/-filer ændret). Browser-QA grøn: ingen vandret scroll, 0 JS-fejl, 0 ødelagte billeder, 30–31 små tryk-flader. Advarsler af betydning: få vegetarretter (1–11 pr. butik, mål 12), monotoni (lidl 2+0 +45,30 kr).
+- IKKE tjekket: sidefodens Chromium-test (Playwright mangler her), udseende (skærmbilleder ikke åbnet), farvekontrast, tastaturbrug, login.
 ## I morgen
-- Spar-andelår kobles forkert til and-tilbud (DATA, A) – backend-udvikleren. Derefter Kost trin 1 "Uden svinekød" (forsøg 8, parkeret, Ejeren har den) og Favoritter.
+- Øverste krav: HASTER Rema-retter (data) – backend-udvikleren retter asparges-teksten, eller udvikleren tilføjer før/efter-tabellen; kontrollanten slår derefter én gren sammen. Derefter spar-andelår og Kost trin 1.
 ## Til prøve hos Jonas
 - Intet.
 ## Til Jonas
-- Ejeren foreslår igen (4. gang) en grundlovsændring: tilbudsrutinen bør selv køre byg + `kontrol.py` før commit, så døde tilbudskoblinger ikke gør main rød. Kun Jonas kan beslutte det.
+- Intet, der ikke kan løses af holdet. Til orientering: Ejeren foreslår for 5. gang, at tilbudsrutinen selv kører kontrollen før commit, så main ikke bliver rød af data (kræver din ændring af grundloven).
