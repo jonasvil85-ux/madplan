@@ -31,7 +31,7 @@ TYPER = {
     'tun':           (r'\btun\b', r''),
     'chorizo':       (r'chorizo', r''),
     # Nye typer (bibliotek_5): varer, der ofte er på tilbud, men som biblioteket manglede opskrifter til
-    'and':           (r'andebryst|andelår|berberi|pekingand|peking and|frilandsand|fritgående and|canette|(?<![a-zæøå])and$', r'menu|pålæg|paté|pate|sandwich|leverpostej|sauce|chips|spyd|confit'),
+    'and':           (r'andebryst|andelår|berberi|pekingand|peking and|frilandsand|fritgående and|canette|(?<![a-zæøå])and$', r'^hel and|menu|pålæg|paté|pate|sandwich|leverpostej|sauce|chips|spyd|confit'),
     'osso_buco':     (r'osso buco', r''),
     'kalvegryde':    (r'kalvegrydesteg|grydesteg.{0,20}kalv|kalv.{0,20}grydesteg|kalvekød i tern|kalv.{0,12}tern|kalveskank|kalvekølle|kalvebov|kalvecuvette', r'hakket|pålæg|leverpostej|osso'),
     'kalvekotelet':  (r'kalvekotelet|kalveculotte|kalvefilet|kalvemørbrad|kalveentrecote|koteletter af dansk kalv|koteletter af kalv', r'paneret|wiener|pålæg'),
@@ -85,7 +85,7 @@ TYPER = {
     'peanutbutter':  (r'peanutbutter', r''),
     'oliven':        (r'oliven', r'olie'),
     # Mejeri
-    'maelk': (r'(?<![a-zæøå])(let|sød|mini|skummet|kær|græs)?mælk(?![a-zæøå])', r'lactofree|laktosefri|kokos|chokolade|kakao|drik|mælkeris|shake|havre|soja|mandel|skummer|opskum|frother|test|allergi|bar|is\b'),
+    'maelk': (r'(?<![a-zæøå])(let|sød|mini|skummet|kær|græs)?mælk(?![a-zæøå])', r'kondenser|lactofree|laktosefri|kokos|chokolade|kakao|drik|mælkeris|shake|havre|soja|mandel|skummer|opskum|frother|test|allergi|bar|is\b'),
     'piskeflode':    (r'piskefløde|fløde 36', r'lactofree|laktosefri'),
     'madlavningsflode': (r'madlavningsfløde|madlavning.{0,6}fløde|madlavningsfl', r''),
     'creme_fraiche': (r'creme fraiche', r'lactofree|laktosefri'),
