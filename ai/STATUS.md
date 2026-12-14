@@ -1,5 +1,27 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-13, kørsel 3** (ca. 09:12 UTC, sky, planlagt). **main fa79c13 er stadig RØD: FEJLET (1 fejl: `rema: kun 39 retter`, 14 adv.)** pga. tilbudsrutinens uge 51-data (3a44972), ikke en sammenlægning, så der er ingen tilbagerulning. Sidefodens Chromium-test er IKKE kørt (Playwright mangler i sessionen), men de øvrige browsertests er kørt via node. regression BESTÅET. HELBRED GRØN (07:01 UTC, main 003078b; siden da kun ai/-filer ændret). BROWSER GRØN (skærmbilleder ikke åbnet). Ingen nye eller ændrede grene: begge Rema-grene er uændrede (582f9fb og b7a900c) og stadig AFVIST som i kørsel 2. Intet nyt forsøg talt. Intet slået sammen, intet afvist, ingen tilbagerulning. Main bliver grøn, når én af Rema-grenene er rettet.
+
+Kørsel 2: (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-13-rema-retter-backend.) **main 444389e er stadig RØD: FEJLET (1 fejl: `rema: kun 39 retter`)** pga. tilbudsrutinens uge 51-data (3a44972), ikke en sammenlægning, så der er ingen tilbagerulning. regression BESTÅET. HELBRED GRØN (06:48 UTC, main b43533a). BROWSER GRØN (skærmbilleder ikke åbnet). Egen måling: udgivet sw.js v6, og retter.json er identisk med main. Ingen ændringer er udgivet uden kontrol.
+**ai/2026-12-13-rema-retter-backend (b7a900c, klasse A, [DATA] HASTER Rema 39 retter) AFVIST – indholdsfejl, forsøg 1 af 3.** R8 "Paradiso Asparges" er hvide asparges på glas/dåse (avisbilledet: "Asparges snitter – fine hvide"). rema-41 (rejer) og rema-42 (pasta, som er med i Remas 2+2-ugeforslag) lover "grønne asparges" og steger dem 4 minutter. Ret: skriv retterne om til hvide glasasparges, eller fjern koblingen til R8 og brug friske asparges til normalpris. Mindre: rema.json mangler linjeskift til sidst, og rejeretten er let (285 g drænet).
+Resten er bestået:
+- Kontrol på grenen BESTÅET (0 fejl, 13 adv.).
+- regression, budget, sammenlign, tilbudsgrupper, pool_pris og sammenlign_browser BESTÅET.
+- Genbygningen er identisk (266 vt). Kun Rema er ændret (39 → 45, fisk 2 → 4, vegetar 2 → 6).
+- Ugepriserne passer med rapporten. Rema 2+2 går fra 428 til 422,50 kr og 2+0 fra 253,50 til 222,50 kr; de 8 andre butikker er identiske.
+
+**ai/2026-12-13-rema-retter (582f9fb) er uændret og stadig AFVIST – procedural, tæller ikke.** Den hurtigste vej til en grøn main er at tilføje før/efter-tabellen fra kontrolrapportens kørsel 1 til udviklerrapporten. Kun én af de to grene kan slås sammen; den anden lukkes derefter som dublet. Se ai/rapporter/2026-12-13-kontrol.md, kørsel 2.
+
+Kørsel 1: (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-13-rema-retter.) **main d8320cb er RØD: FEJLET (1 fejl: `rema: kun 39 retter`).** Fejlen kommer fra tilbudsrutinens uge 51-data (3a44972), ikke fra en sammenlægning, så der er ingen tilbagerulning. regression BESTÅET. HELBRED GRØN (05:59 UTC, main 98ba2c3; siden da kun ai/-filer ændret). BROWSER GRØN (skærmbilleder ikke åbnet). Egen måling: udgivet sw.js v6, og retter.json er identisk med main. Ingen ændringer er udgivet uden kontrol.
+**ai/2026-12-13-rema-retter (582f9fb, klasse A, [DATA] HASTER Rema 39 retter) AFVIST – procedural, tæller ikke: acceptkriterium (5) mangler.** Udviklerens rapport har ikke ugepris 2+2/2+0 før/efter for de 9 butikker ("ikke målt separat"). Indholdet er godkendt:
+- Kontrol på grenen BESTÅET (0 fejl, 13 adv., alle Chromium-tests kørt).
+- regression, budget, sammenlign, tilbudsgrupper, pool_pris og sammenlign_browser BESTÅET.
+- Genbygningen er identisk (266 vt).
+- Accept (1)–(4) er opfyldt: Rema 43 retter, fisk 2→4, vegetar 2→3. Alle koblinger er gyldige i Uge 51A. Indkøbslisten viser "REMA 1000 Dansk kyllingebrystfilet" og "Bähncke sennep".
+- Live før/efter: 8 butikker er identiske. Rema 2+2 er uændret (428 kr), og Rema 2+0 går fra 253,50 til 193,50 kr (gulerodscurryen afløser rema-2). Tabellen står i kontrolrapporten.
+
+Ret KUN udviklerrapporten (tilføj tabellen). Så slås grenen sammen uden et nyt forsøg, og main bliver grøn. Bemærkninger til Ejeren (ingen betingelse): "madlavning" har intet næringsopslag; rejeretten er let (1 glas rejer til 4). Se ai/rapporter/2026-12-13-kontrol.md.
+
 **Sidst kontrolleret: 2026-12-12, kørsel 3** (ca. 09:10 UTC, sky, planlagt). main b85169b BESTÅET (0 fejl, 13 adv. – sidefodens Chromium-test IKKE kørt, Playwright mangler i sessionen; sammenlign_browser, søgetest, nyt_browser og gruppe_browser kørt via node), regression BESTÅET. HELBRED GRØN (07:00 UTC, main a1213e8; siden da kun ai/-filer ændret), BROWSER GRØN (2026-12-12; skærmbilleder ikke åbnet). Dagens sammenlægning 869d731 giver ingen grund til tilbagerulning. Ingen nye eller ændrede grene: ai/2026-12-12-netto-doed-kobling stadig 54808c2 (afvist i kørsel 2), øvrige uændrede og allerede afgjort – intet nyt forsøg talt. Intet slået sammen, intet afvist, ingen tilbagerulning.
 
 Kørsel 2: (GitHub Actions med Chromium, Python-Playwright og node; node-Playwright midlertidigt i /tmp, så alle Chromium-tests er kørt; udløst af push på ai/2026-12-12-netto-doed-kobling). main 2302958 BESTÅET (0 fejl, 12 adv.), regression, budget, sammenlign, tilbudsgrupper og sammenlign_browser BESTÅET. HELBRED GRØN (06:50 UTC, main 2f5af3a), BROWSER GRØN (skærmbilleder ikke åbnet). Ingen ændringer udgivet uden kontrol. Ingen tilbagerulning.
