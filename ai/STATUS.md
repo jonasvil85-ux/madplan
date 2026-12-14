@@ -1,5 +1,13 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-14, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-14-favoritter.)
+HELBRED GRØN (06:48 UTC). Egen måling: den udgivne sw.js (v6), retter.json og index.html er identiske med main 59cba74, så Rema-sammenlægningen eed3192 er udgivet korrekt. Ingen ændringer er udgivet uden kontrol. main før: BESTÅET (0 fejl, 13 adv.). regression BESTÅET.
+**ai/2026-12-14-favoritter (714461f, klasse A, [UX] Favoritter med stjerne) SLÅET SAMMEN** (merge 0bcf8a9; rul tilbage med `git revert -m 1 0bcf8a9`).
+- Kontrol på grenen (flettet med main) og på main efter: BESTÅET (0 fejl, 13 adv.), inkl. den nye "favoritter i Chromium". Disse er også BESTÅET: regression, budget, sammenlign og sammenlign_browser.
+- Accept (1)–(9) er opfyldt. Egen før/efter: regressionsudtrækket for 9 butikker er byte-identisk. Udviklerrapporten manglede tabellen, men kriteriet er "uændret" og bevist af mig. Begrundelsen står i rapporten.
+- 7 rød-hold-forsøg er OK. Revert-prøve er gjort. Kun Chromium 390 px er set.
+- Til brugerprøve: ja. Se ai/rapporter/2026-12-14-kontrol.md, kørsel 2.
+
 **Sidst kontrolleret: 2026-12-14, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-14-rema-retter.)
 **HELBRED.md er mere end 8 timer gammel** (2026-12-13 21:50 UTC, GRØN). Egen måling 06:40 UTC i stedet: udgivet sw.js v6, og retter.json og index.html er identiske med main c0ffe83. Ingen ændringer er udgivet uden kontrol. BROWSER GRØN (2026-12-13; skærmbilleder ikke åbnet). main c0ffe83 før: FEJLET (`rema: kun 39 retter`, data 3a44972, ingen tilbagerulning). regression BESTÅET.
 **ai/2026-12-14-rema-retter (36df97c, klasse A, [DATA] HASTER Rema 39) SLÅET SAMMEN** (merge eed3192; rul tilbage med `git revert -m 1 eed3192`). **main er GRØN igen.**
