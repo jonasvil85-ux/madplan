@@ -1,5 +1,16 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-14, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-14-rema-retter.)
+**HELBRED.md er mere end 8 timer gammel** (2026-12-13 21:50 UTC, GRØN). Egen måling 06:40 UTC i stedet: udgivet sw.js v6, og retter.json og index.html er identiske med main c0ffe83. Ingen ændringer er udgivet uden kontrol. BROWSER GRØN (2026-12-13; skærmbilleder ikke åbnet). main c0ffe83 før: FEJLET (`rema: kun 39 retter`, data 3a44972, ingen tilbagerulning). regression BESTÅET.
+**ai/2026-12-14-rema-retter (36df97c, klasse A, [DATA] HASTER Rema 39) SLÅET SAMMEN** (merge eed3192; rul tilbage med `git revert -m 1 eed3192`). **main er GRØN igen.**
+- Data er byte-identiske med den godkendte 582f9fb. Kun rapporterne med før/efter-tabellen er nye, så der er ikke talt et nyt forsøg.
+- Kontrol på grenen og på main efter: BESTÅET (0 fejl, 13 adv.). Disse er også BESTÅET: regression, budget, sammenlign, tilbudsgrupper, pool_pris, sammenlign_browser og sidefod_browser.
+- Genbygningen er identisk (266 vt).
+- Egen før/efter passer med rapporten: kun Rema 2+0 ændres (253,50 → 193,50). Rema har nu 43 retter.
+- Accept (1)–(5) er opfyldt. Revert-prøve er gjort.
+
+**ai/2026-12-13-rema-retter-backend (b7a900c) LUKKET SOM DUBLET** – procedural, tæller ikke. Kravet er løst af eed3192, og grenen skal ikke rettes. ai/2026-12-13-rema-retter (582f9fb) er indeholdt i eed3192. Til brugerprøve: nej. Se ai/rapporter/2026-12-14-kontrol.md.
+
 **Sidst kontrolleret: 2026-12-13, kørsel 3** (ca. 09:12 UTC, sky, planlagt). **main fa79c13 er stadig RØD: FEJLET (1 fejl: `rema: kun 39 retter`, 14 adv.)** pga. tilbudsrutinens uge 51-data (3a44972), ikke en sammenlægning, så der er ingen tilbagerulning. Sidefodens Chromium-test er IKKE kørt (Playwright mangler i sessionen), men de øvrige browsertests er kørt via node. regression BESTÅET. HELBRED GRØN (07:01 UTC, main 003078b; siden da kun ai/-filer ændret). BROWSER GRØN (skærmbilleder ikke åbnet). Ingen nye eller ændrede grene: begge Rema-grene er uændrede (582f9fb og b7a900c) og stadig AFVIST som i kørsel 2. Intet nyt forsøg talt. Intet slået sammen, intet afvist, ingen tilbagerulning. Main bliver grøn, når én af Rema-grenene er rettet.
 
 Kørsel 2: (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-13-rema-retter-backend.) **main 444389e er stadig RØD: FEJLET (1 fejl: `rema: kun 39 retter`)** pga. tilbudsrutinens uge 51-data (3a44972), ikke en sammenlægning, så der er ingen tilbagerulning. regression BESTÅET. HELBRED GRØN (06:48 UTC, main b43533a). BROWSER GRØN (skærmbilleder ikke åbnet). Egen måling: udgivet sw.js v6, og retter.json er identisk med main. Ingen ændringer er udgivet uden kontrol.
