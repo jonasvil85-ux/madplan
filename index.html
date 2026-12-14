@@ -110,6 +110,24 @@ button.slet-valg[hidden] { display: none; }
 .filtre { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
 .chip { background: var(--surface); border: 1px solid var(--border); color: var(--text-2); padding: 6px 12px; border-radius: 999px; font-size: 13px; }
 .chip.aktiv { border-color: var(--accent); color: var(--accent); }
+/* Favoritter: stjerne øverst til venstre på retkortets billede (44 px tryk-flade) og chip "Mine favoritter" */
+.fav-knap { position: absolute; top: 8px; left: 8px; z-index: 2; width: 32px; height: 32px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(255,226,190,.28); background: rgba(21,16,12,.72); color: #F5EBDD; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.fav-knap::after { content: ''; position: absolute; inset: -6px; }
+.fav-knap svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.fav-knap.paa { color: #F2C16B; }
+.fav-knap.paa svg { fill: #F2C16B; stroke: #7A4F00; }
+.fav-knap.pop svg { animation: fav-pop .16s ease-out; }
+@keyframes fav-pop { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.fav-knap:focus-visible, .fav-chip:focus-visible { outline: 2px solid var(--valgt, var(--accent)); outline-offset: 2px; }
+.fav-raekke { margin-bottom: 12px; }
+.fav-chip { position: relative; display: inline-flex; align-items: center; gap: 6px; }
+.fav-chip::after { content: ''; position: absolute; inset: -7px 0; }
+.fav-chip .fav-st { color: #F2C16B; }
+.fav-status { font-size: 13px; color: var(--text-2); margin: 0 0 10px; }
+.fav-status:empty { display: none; }
+.fav-linje { font-size: 13px; color: var(--text-2); margin: 0 0 10px; }
+.ret.fav-vaek { opacity: 0; transition: opacity .15s; }
+@media (prefers-reduced-motion: reduce) { .fav-knap.pop svg { animation: none; } .ret.fav-vaek { transition: none; } }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .ret { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; cursor: pointer; transition: border-color .15s, transform .15s; position: relative; }
@@ -932,6 +950,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
   .panel, .dag { box-shadow: none; break-inside: avoid; }
   .seddel-status { position: static; }
   .opskrift-bil { max-width: 260px; }
+  .fav-knap, .fav-raekke, .fav-status, .fav-linje { display: none !important; }
 }
 html { scrollbar-gutter: stable; }
 @supports not (scrollbar-gutter: stable) { html { overflow-y: scroll; } }
@@ -2418,25 +2437,69 @@ function retSoegStatus(retter, ids) {
   return `${n ? `${n} ${n === 1 ? 'ret passer' : 'retter passer'} til "${q}" – søgt i alle retter` : ''}`
     + (skjult ? `<div>${skjult} ${skjult === 1 ? 'valgt ret passer' : 'valgte retter passer'} ikke til søgningen, men er stadig med i din madplan.</div>` : '');
 }
+// ---------- Favoritter (ren visning: gemmes lokalt på enheden under rettens NAVN; ugeforslag, priser og indkøbsliste røres ikke) ----------
+const FAV_GEM = 'madplan-favoritter';
+let FAV = new Set(), favLager = true, favKun = false, favForste = false, favTid = 0;
+try { const a = JSON.parse(localStorage.getItem(FAV_GEM) || '[]'); if (Array.isArray(a)) FAV = new Set(a.filter(x => typeof x === 'string')); } catch (e) { favLager = false; }  // blokeret lager: favoritterne bor kun i hukommelsen
+const FAV_STJERNE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>';
+function favGem() { try { localStorage.setItem(FAV_GEM, JSON.stringify([...FAV])); return true; } catch (e) { return false; } }
+const favKnap = r => { const p = FAV.has(r.navn), t = `${p ? 'Fjern' : 'Gem'} ${r.navn} ${p ? 'fra favoritter' : 'som favorit'}`; return `<button type="button" class="fav-knap ${p ? 'paa' : ''}" data-fav="${esc(r.navn)}" aria-pressed="${p}" aria-label="${esc(t)}" title="${esc(t)}">${FAV_STJERNE}</button>`; };
+const favNavne = retter => new Set(retter.filter(r => FAV.has(r.navn)).map(r => r.navn));  // gemte retter, der findes i den valgte butik (eller mindst én af de valgte) i denne uge
+function favRaekke(retter) { const n = favNavne(retter).size; return `<div class="filtre fav-raekke"><button type="button" class="chip fav-chip ${favKun ? 'aktiv' : ''}" data-favfilter aria-pressed="${favKun}"><span class="fav-st" aria-hidden="true">★</span><span>Mine favoritter (<span class="fav-tal">${n}</span>)</span></button></div>`; }
+function favLinje(retter) {
+  const mangler = FAV.size - favNavne(retter).size;
+  return mangler > 0 ? `<p class="fav-linje">${mangler === 1 ? '1 gemt ret er ikke med denne uge. Den glemmes ikke.' : `${mangler} gemte retter er ikke med denne uge. De glemmes ikke.`}</p>` : '';
+}
+function favTomHtml(retter) {
+  const ingen = !FAV.size, filter = favNavne(retter).size > 0;  // filter: der er favoritter denne uge, men kategorien eller "Bruger min rest" skjuler dem
+  return `<div class="panel soeg-tom"><h2>${ingen ? 'Du har ingen favoritter endnu' : filter ? 'Ingen af dine favoritter passer til det valgte' : 'Ingen af dine favoritter er med denne uge'}</h2>${ingen ? '<p>Tryk på stjernen på en ret for at gemme den her.</p>' : filter ? '<p>Vælg en anden kategori, eller vis alle retter.</p>' : ''}${favLinje(retter)}<button type="button" class="knap sekundaer" data-favfilter>Vis alle retter</button></div>`;
+}
+function favBesked(tekst, ms) {
+  const el = document.getElementById('fav-status'); if (!el) return;
+  el.textContent = tekst; const mit = ++favTid;
+  if (ms) setTimeout(() => { if (favTid === mit) el.textContent = ''; }, ms);
+}
+function favLive(tekst) { const el = document.getElementById('fav-live'); if (el) el.textContent = tekst; }
+function favSkift(navn) {
+  const paa = !FAV.has(navn);
+  paa ? FAV.add(navn) : FAV.delete(navn);
+  const ok = favGem(); if (!ok) favLager = false;
+  const retter = pool(aktivS());
+  document.querySelectorAll('.fav-knap').forEach(b => {
+    if (b.dataset.fav !== navn) return;
+    b.classList.toggle('paa', paa); b.setAttribute('aria-pressed', String(paa));
+    const t = `${paa ? 'Fjern' : 'Gem'} ${navn} ${paa ? 'fra favoritter' : 'som favorit'}`; b.setAttribute('aria-label', t); b.title = t;
+    if (paa) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+  });
+  const tal = document.querySelector('.fav-tal'); if (tal) tal.textContent = favNavne(retter).size;
+  if (paa && !favForste) { favForste = true; favBesked(favLager ? "Gemt på denne enhed. Find den under 'Mine favoritter'. Ryddes browserens data, forsvinder favoritterne." : 'Favoritter huskes ikke på denne enhed, når du lukker siden.', 6000); }
+  if (favKun && !paa) {
+    const kort = [...document.querySelectorAll('.ret[data-ret]')].find(k => k.querySelector('.fav-knap')?.dataset.fav === navn);
+    if (kort && !matchMedia('(prefers-reduced-motion: reduce)').matches) { kort.classList.add('fav-vaek'); return void setTimeout(() => { opdaterRetSoeg(); favLive(`Viser ${favNavne(pool(aktivS())).size} favoritter.`); }, 150); }
+    opdaterRetSoeg(); favLive(`Viser ${favNavne(retter).size} favoritter.`);
+  }
+}
 function retIndhold(retter, restMap, antalRest, prPers, valgtKat) {
   const ids = soegRetter(retter, retSoeg), soegt = !!ids;
   const vk = soegt ? 'alle' : valgtKat;  // en søgning gælder alle retter og markerer ingen kategori
-  const synlige = retter.filter(r => soegt ? ids.has(r.id) : katIKat(r, vk, prPers) && (!state.kunRest || restMap[r.id])).sort(katSort(vk, prPers));
+  const synlige = retter.filter(r => (!favKun || FAV.has(r.navn)) && (soegt ? ids.has(r.id) : katIKat(r, vk, prPers) && (!state.kunRest || restMap[r.id]))).sort(katSort(vk, prPers));
   const uge = ugeplanValg(retter);
   const ugeTal = (uge.match(/<span class="ugetal">([^<]*)<\/span>/) || [])[1] || '';
   return `
+    ${favRaekke(retter)}
     ${katRaekke(retter, prPers, vk)}
     ${antalRest && !soegt ? `<div class="filtre"><button class="chip rest-chip ${state.kunRest ? 'aktiv' : ''}" data-kunrest>${ikon('refresh')} Bruger min rest (${antalRest})</button></div>` : ''}
     ${soegt ? `<details class="uge-fold" id="uge-fold" ${retUgeAaben ? 'open' : ''}><summary>Din uge · ${esc(ugeTal)}</summary>${uge}</details>` : uge}
     ${vk === 'fitness' ? FITNESS_INFO : ''}
     ${soegt && !synlige.length ? `<div class="panel soeg-tom"><h2>Ingen retter passer til "${esc(retSoeg.trim())}"</h2><p>Prøv et kortere ord, eller tjek stavningen.</p><button type="button" class="knap sekundaer" data-retsoeg-ryd>Vis alle retter</button></div>` : ''}
+    ${favKun && !synlige.length && !soegt ? favTomHtml(retter) : favKun && synlige.length ? favLinje(retter) : ''}
     <div class="grid">${synlige.map(r => {
       const tilbudsvarer = r.ingredienser.filter(i => butiksTilbud(i).length);
       const restTil = restMap[r.id] || [];
       const kp = kortPriser(r);
       return `
         <div class="ret ${vk === 'fitness' ? 'fit' : ''} ${state.valgte.includes(r.id) ? 'valgt' : ''} ${restTil.length ? 'bruger-rest' : ''}" data-ret="${r.id}">
-          <div class="bil">${r.billede ? `<img src="${esc(r.billede)}" alt="Illustration af ${esc(r.navn)}" loading="lazy" width="720" height="540"><span class="bil-maerke">Illustration</span>` : `<span class="bil-ikon">${ikon('utensils')}</span>`}${ingKnap(r.id)}</div>
+          <div class="bil">${r.billede ? `<img src="${esc(r.billede)}" alt="Illustration af ${esc(r.navn)}" loading="lazy" width="720" height="540"><span class="bil-maerke">Illustration</span>` : `<span class="bil-ikon">${ikon('utensils')}</span>`}${favKnap(r)}${ingKnap(r.id)}</div>
           ${restTil.length ? `<div class="restmaerke">${ikon('refresh')} Bruger din rest: ${restTil.map(x => `ca. ${esc(maengde(x.behov, x.enhed, true))} ${esc(x.navn)}`).join(', ')}</div>` : ''}
           <h3>${esc(r.navn)}</h3>
           ${vk === 'fitness' ? fitnessKortHtml(r, kp, tilbudsvarer) : retKortHtml(r, kp, tilbudsvarer)}
@@ -2472,6 +2535,7 @@ function renderRetter() {
       <button type="button" id="ret-soeg-x" class="ret-soeg-x" data-retsoeg-ryd aria-label="Ryd søgning" ${retSoeg ? '' : 'hidden'}>${ikon('luk')}</button>
     </div>
     <div class="ret-soeg-status" id="ret-soeg-status" aria-live="polite">${retSoegStatus(retter, soegRetter(retter, retSoeg))}</div>` : ''}
+    <div id="fav-status" class="fav-status" role="status"></div><div id="fav-live" class="kun-skaerm" role="status" aria-live="polite"></div>
     <div id="ret-indhold">${retIndhold(retter, restMap, antalRest, prPers, valgtKat)}</div>`);
 
   bund(`<span>${state.valgte.length} ${state.valgte.length === 1 ? 'ret' : 'retter'} valgt</span>
@@ -3061,7 +3125,7 @@ document.addEventListener('click', e => {
   const i = e.target.closest('.info-i');
   document.querySelectorAll('.info-i.aaben').forEach(x => { if (x !== i) x.classList.remove('aaben'); });
   if (i) { e.preventDefault(); e.stopPropagation(); i.classList.toggle('aaben'); return; }  // på mobil: tryk åbner og lukker
-  const t = e.target.closest('[data-ing],[data-intro],[data-intro-naeste],[data-intro-luk],[data-sorter],[data-seddelfane],[data-husstand-aabn],[data-butikvalg],[data-sammvalg],[data-sammkombi],[data-sammalle],[data-sammigen],[data-maxb],[data-aktivbutik],[data-husstand],[data-voksne],[data-boern],[data-sim-fjern],[data-sim-gendan],[data-sim-byt],[data-sim-nulstil],[data-sim-indkoeb],[data-sim-vaelg],[data-trin],[data-niveau],[data-filter],[data-ret],[data-gaa],[data-skift],[data-handlet],[data-kopier],[data-forfra],[data-sletvalg],[data-alle],[data-ekstra],[data-katalog],[data-fjern],[data-egen],[data-online-til],[data-online],[data-kunrest],[data-koekken],[data-retsoeg-ryd],[data-udskriv]');
+  const t = e.target.closest('[data-ing],[data-intro],[data-intro-naeste],[data-intro-luk],[data-sorter],[data-seddelfane],[data-husstand-aabn],[data-butikvalg],[data-sammvalg],[data-sammkombi],[data-sammalle],[data-sammigen],[data-maxb],[data-aktivbutik],[data-husstand],[data-voksne],[data-boern],[data-sim-fjern],[data-sim-gendan],[data-sim-byt],[data-sim-nulstil],[data-sim-indkoeb],[data-sim-vaelg],[data-trin],[data-niveau],[data-filter],[data-ret],[data-gaa],[data-skift],[data-handlet],[data-kopier],[data-forfra],[data-sletvalg],[data-alle],[data-ekstra],[data-katalog],[data-fjern],[data-egen],[data-online-til],[data-online],[data-kunrest],[data-koekken],[data-retsoeg-ryd],[data-udskriv],[data-fav],[data-favfilter]');
   if (!t || t.disabled) return;
   const d = t.dataset;
   if ('ing' in d) { e.stopPropagation(); const pop = document.getElementById('ing-pop'); if (pop && pop.style.display === 'block' && ingKilde === t && !pop.dataset.fast) return ingSkjul(); return ingVis(t, false); }
@@ -3069,6 +3133,8 @@ document.addEventListener('click', e => {
   else if ('introNaeste' in d) { return introVis(introNr + 1); }
   else if ('introLuk' in d) { return introLuk(); }
   else if (d.husstandAabn !== undefined) { husstandAaben = !husstandAaben; return husstandLinje(); }
+  else if (d.fav !== undefined) { e.stopPropagation(); return favSkift(d.fav); }  // stjernen vælger ikke retten
+  else if ('favfilter' in d) { favKun = !favKun; opdaterRetSoeg(); favLive(favKun ? `Viser ${favNavne(pool(aktivS())).size} favoritter.` : 'Viser alle retter.'); return; }
   else if (d.koekken) { state.koekken = d.koekken; retSoeg = ''; }  // et tryk på en kategori rydder søgningen
   else if ('retsoegRyd' in d) retSoeg = '';
   else if (d.simByt !== undefined) { simByt(simK(), +d.simByt); return opdaterButik(`#sim-plads .kalender > .dag-kort:nth-child(${+d.simByt + 1})`); }
