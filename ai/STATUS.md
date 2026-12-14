@@ -1,6 +1,8 @@
 # Status for AI-holdet
 
-**Sidst kontrolleret: 2026-12-14, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-14-favoritter.)
+**Sidst kontrolleret: 2026-12-14, kørsel 3** (ca. 09:15 UTC, sky, planlagt). main 0de59c6 BESTÅET (0 fejl, 14 adv.). Sidefodens Chromium-test er IKKE kørt, fordi Playwright mangler i sessionen. De øvrige Chromium-tests er kørt via node, også "favoritter i Chromium". regression BESTÅET. HELBRED GRØN (07:03 UTC, main 3dc255b, som indeholder dagens to sammenlægninger eed3192 og 0bcf8a9; siden da kun ai/-filer ændret), så favoritterne er udgivet korrekt. BROWSER GRØN (2026-12-14). Skærmbilledet mob_1_forside er åbnet og ser normalt ud. Dagens sammenlægninger giver ingen grund til tilbagerulning. Ingen nye eller ændrede grene: ai/2026-12-12-netto-doed-kobling (54808c2) og ai/2026-12-13-rema-retter-backend (b7a900c) er uændrede og lukket som dubletter. Intet nyt forsøg er talt. Intet slået sammen, intet afvist, ingen tilbagerulning.
+
+Kørsel 2: (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-14-favoritter.)
 HELBRED GRØN (06:48 UTC). Egen måling: den udgivne sw.js (v6), retter.json og index.html er identiske med main 59cba74, så Rema-sammenlægningen eed3192 er udgivet korrekt. Ingen ændringer er udgivet uden kontrol. main før: BESTÅET (0 fejl, 13 adv.). regression BESTÅET.
 **ai/2026-12-14-favoritter (714461f, klasse A, [UX] Favoritter med stjerne) SLÅET SAMMEN** (merge 0bcf8a9; rul tilbage med `git revert -m 1 0bcf8a9`).
 - Kontrol på grenen (flettet med main) og på main efter: BESTÅET (0 fejl, 13 adv.), inkl. den nye "favoritter i Chromium". Disse er også BESTÅET: regression, budget, sammenlign og sammenlign_browser.
