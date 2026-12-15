@@ -95,13 +95,14 @@ if opskr:
 if opskr:
     try:
         sitemap = laes('sitemap.xml')
-        mangler_side, mangler_sitemap, ugyldig = [], [], []
+        mangler_side, mangler_sitemap, ugyldig, gammel_tekst = [], [], [], []
         for o in opskr['opskrifter']:
             sl = re.sub(r'[^a-z0-9]+', '-', o['navn'].lower().replace('æ', 'ae').replace('ø', 'oe').replace('å', 'aa')).strip('-')[:90]
             sti = f'opskrift/{sl}/index.html'
             if not os.path.exists(os.path.join(ROD, sti)): mangler_side.append(o['navn']); continue
             if f'/opskrift/{sl}/' not in sitemap: mangler_sitemap.append(o['navn'])
             blokke = re.findall(r'<script type="application/ld\+json">(.*?)</script>', laes(sti), re.S)
+            if '<h2>Lav den af ugens tilbud</h2>' not in laes(sti) or 'Hvad koster den i denne uge' in laes(sti): gammel_tekst.append(o['navn'])
             try:
                 r = [json.loads(b) for b in blokke if '"Recipe"' in b][0]
                 if not (r.get('recipeIngredient') and r.get('recipeInstructions') and r.get('name')): ugyldig.append(o['navn'])
@@ -126,8 +127,9 @@ if opskr:
         if foraeldrelose: fejl.append(f'{len(foraeldrelose)} mapper i opskrift/ uden opskrift (kør scripts/byg_sider.py): ' + '; '.join(foraeldrelose[:3]))
         if mangler_side: fejl.append(f'{len(mangler_side)} opskrifter mangler opskriftsside (kør scripts/byg_sider.py): ' + '; '.join(mangler_side[:3]))
         if mangler_sitemap: fejl.append(f'{len(mangler_sitemap)} opskriftssider mangler i sitemap.xml: ' + '; '.join(mangler_sitemap[:3]))
+        if gammel_tekst: fejl.append(f'{len(gammel_tekst)} opskriftssider har ikke den ærlige tilbudsblok (kør scripts/byg_sider.py): ' + '; '.join(gammel_tekst[:3]))
         if ugyldig: fejl.append(f'{len(ugyldig)} opskriftssider har ugyldig Recipe-JSON-LD: ' + '; '.join(ugyldig[:3]))
-        if not (mangler_side or mangler_sitemap or ugyldig or forkert or foraeldrelose): ok.append(f'{len(opskr["opskrifter"])} opskriftssider i orden')
+        if not (mangler_side or mangler_sitemap or ugyldig or gammel_tekst or forkert or foraeldrelose): ok.append(f'{len(opskr["opskrifter"])} opskriftssider i orden')
     except FileNotFoundError:
         fejl.append('sitemap.xml mangler')
 

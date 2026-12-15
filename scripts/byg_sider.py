@@ -160,9 +160,9 @@ def main():
 <h2>Sådan gør du</h2>
 <ol class="trin">{''.join(f'<li>{esc(t)}</li>' for t in o['fremgangsmaade'])}</ol>
 {naer}
-<h2>Hvad koster den i denne uge?</h2>
-<p>Måltidsjagten finder ugens tilbud i Netto, MENY, Bilka, REMA 1000, Kvickly, SuperBrugsen, Lidl, 365discount, SPAR og Min Købmand og viser, hvad retten koster i den butik, du handler i.</p>
-<p><a class="knap" href="/">Se ugens tilbud og lav din madplan</a></p>
+<h2>Lav den af ugens tilbud</h2>
+<p>Tilbuddene skifter hver uge. Vælg din butik, så laver Måltidsjagten en madplan og en indkøbsliste, hvor ugens tilbud er brugt – og viser, hvad ugen koster.</p>
+<p><a class="knap" href="/">Se ugens tilbud og din madplan</a></p>
 <h2>Flere opskrifter i samme stil</h2>
 <ul class="net">{''.join(f'<li><a href="/opskrift/{slugs[x["navn"]]}/">' + (f'<img src="/{esc(x["billede"])}" alt="" loading="lazy" width="720" height="540">' if x.get('billede') else '') + f'<span>{esc(x["navn"])}</span></a></li>' for x in valgte)}</ul>"""
         ud = os.path.join(ROD, 'opskrift', s)
