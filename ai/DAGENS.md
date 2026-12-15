@@ -1,19 +1,20 @@
-# Dagsrapport 2026-12-14
-**Siden i dag:** Sund. Den udgivne side er grøn (Vagtpost og Browser-QA), og main er grøn igen efter to sammenlægninger i går/i dag.
+# Dagsrapport 2026-12-15
+**Siden i dag:** sund. Udgivet side GRØN, main grøn, men ingen nye funktioner er udgivet i dag (to ændringer er afvist).
 ## Ændret på siden (slået sammen)
-- Rema 39 → 43 retter (merge eed3192, kontrollant): main blev grøn igen; flere fisk- og kødfri retter hos Rema. Bestået: kontrol, regression, budget, sammenlign, tilbudsgrupper, pool_pris. Kun Rema ændret (2+0 253,50 → 193,50 kr).
-- Favoritter (merge 0bcf8a9, kontrollant, klasse A): stjerne på retkort og "Mine favoritter" i Vælg selv; huskes på enheden. Bestået: kontrol, regression og ny Chromium-test (390 px); priser uændrede i alle 9 butikker.
+- Intet i dag. På main kom kun ai-filer og billedhandlingens commit 64924e5 (25 nye billeder til retter, automatisk).
 ## Afvist eller rullet tilbage
-- Intet afvist i dag. ai/2026-12-13-rema-retter-backend lukket som dublet (tæller ikke). Ingen tilbagerulning.
+- ai/2026-12-15-byg-graenser (8c4f2b2, [H]): afvist, forsøg 1 af 3. Byggeren fanger ikke en butik, hvis kildefil mangler helt (rød-hold RH1: exit 0 uden Rema). Ordmatch er kun advarsel; Ejeren skal afgøre kravet (selvmodsigende). Ret: fejl med butiksnavn + test. Se ai/rapporter/2026-12-15-kontrol.md.
+- ai/2026-12-15-opskriftsside-overgang (2aec6de): afvist, procedural (rapporten mangler før/efter-tal for [H]); tæller ikke som forsøg. Selve ændringen opfylder acceptkriterierne.
+- Ingen tilbagerulning.
 ## Data
-- Retter pr. butik: netto 50, meny 72, bilka 71, rema 43, kvickly 69, lidl 75, 365 49, spar 65, minkoebmand 54. Retter uden billede: rema 18, lidl 17 (øvrige 0). 662 ubrugte billeder.
-- Feedback fra brugerne: ingen nye beskeder siden 2026-11-25 (ai/FEEDBACK.md); ingen HASTER-punkter.
+- Retter: 548 i alt. Netto 50, Meny 72, Bilka 71, Rema 43, Kvickly 69, Lidl 75, 365discount 49, Spar 65, Min Købmand 54. Retter uden billede: 0 (1007 filer i billeder/).
+- Feedback fra brugerne: ingen nye beskeder i dag (seneste feedbackfil 2026-11-25); intet HASTER.
 ## Sundhed
-- Kontrol: `RESULTAT: BESTÅET (0 fejl, 14 advarsler)`. Udgivet side: nået, matcher main (Vagtpost 07:03 UTC, 548 retter, begge domæner OK; siden da kun ai/-filer ændret). Browser-QA grøn: ingen vandret scroll, 0 JS-fejl, 0 ødelagte billeder, 30–31 små tryk-flader. Advarsler af betydning: få vegetarretter (1–11 pr. butik, mål 12), monotoni (lidl 2+0 +45,30 kr), 35 retter uden billede.
-- IKKE tjekket: sidefodens Chromium-test (Playwright mangler her), udseende (skærmbilleder ikke åbnet), farvekontrast, login.
+- Kontrol (kørt af mig, main cb12923): RESULTAT: BESTÅET (0 fejl, 12 advarsler). Udgivet side: nået, matcher main (Vagtpost 07:07 UTC, begge domæner, 548 retter; siden da kun ai-filer ændret). Browser-QA GRØN: 0 JS-fejl, intet vandret scroll, men 30 små tryk-flader (<40 px) på mobil (uændret problem).
+- Ikke tjekket: sidefodens Chromium-test (Playwright mangler i kontrollantens session), skærmbilleder, udseende i browser, trafik/adfærd.
 ## I morgen
-- Øverste åbne krav: Spar-andelår fejlkoblet til and-tilbud (data), derefter Kost trin 1 "Uden svinekød" (Ejerens liste). Backend-/dataudvikleren tager det første, kontrollanten kontrollerer.
+- Øverst: [BACKEND][H] "Byggeren stopper dårlige data" (femte røde main af samme årsag); Backend-udvikleren retter forsøg 2 (manglende kildefil + test). Frontend/Ejer: opskriftssiden-overgang får H-tal i rapporten.
 ## Til prøve hos Jonas
-- Favoritter: tryk på stjernen på en ret du kan lide, og find den igen under "Mine favoritter" i Vælg selv. Spørgsmål: Kan du finde stjernen? Er "Mine favoritter" let at finde igen næste gang? Er noget forvirrende?
+- Favoritter (udgivet 12-14, i "Vælg selv"): hvert retkort har en stjerne; tryk "Mine favoritter" øverst for kun at se dem. Er det tydeligt, hvad stjernen gør? Giver teksten "Gemt på denne enhed…" mening? Er det bedre end før, når du vil finde en ret igen?
 ## Til Jonas
-- Intet, der ikke kan løses af holdet. Til orientering: Ejeren foreslår igen, at tilbudsrutinen selv kører kontrollen før commit (kræver din ændring af grundloven).
+- Intet
