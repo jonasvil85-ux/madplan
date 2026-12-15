@@ -23,6 +23,7 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tilbud import BUTIKKER, SNAPSHOT  # noqa: E402
 from billeder import slug  # noqa: E402
+from graenser import MIN_RETTER_PR_BUTIK, MAX_RET_PRIS  # noqa: E402
 
 ROD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FELTER = ['navn', 'maengde', 'enhed', 'basisvare', 'tilbud']
@@ -221,6 +222,26 @@ def udfold(r, bibliotek, fejl, butik):
     return ret
 
 
+ORD_SKIP = {'dansk', 'danske', 'økologisk', 'økologiske', 'frisk', 'friske', 'hakket', 'hakkede', 'stor', 'store'}
+
+
+def sammensat_uden_match(ingrediens, tilbud):
+    """(ingrediensord, kortere titelord), hvis ingrediensen er et sammensat ord (fx 'andelår'), hvor tilbuddets tekst kun har et
+    kortere helt ord, den starter med ('and'), og ikke selve varen. Det fanger and-tilbud koblet til andelår. Kun en ADVARSEL:
+    på nuværende data giver reglen et antal mulige falske alarmer (fx 'hakket oksekød' mod 'okse-, økologisk okse- eller grise/kalvekød'),
+    så den kan ikke gøres til fejl uden en undtagelsesliste. Ord matches som helt ord (ikke delstreng)."""
+    tekst = (tilbud.get('navn', '') + ' ' + (tilbud.get('beskrivelse') or '')).lower()
+    ord_ = set(re.findall(r'(?<![a-zæøå])[a-zæøå]{3,}(?![a-zæøå])', tekst))
+    for c in re.findall(r'[a-zæøå]{6,}', ingrediens.lower()):
+        if c in ORD_SKIP or c[:5] in tekst:
+            continue
+        for k in range(3, len(c) - 2):  # de første bogstaver ('and' i 'andelår') må ikke findes som del af et titelord uden selve varen
+            for w in sorted(ord_):
+                if w != c and (w == c[:k] or (k == 3 and (w.startswith(c[:k]) or w.endswith(c[:k])))):
+                    return c, w
+    return None
+
+
 advarsler = []
 rest_tips = []
 # Udskiftninger der betyder det samme, så der ikke advares (gammelt ord, ord i det nye navn)
@@ -283,6 +304,10 @@ def main():
                     fp = forbudt_par(d['navn'], alle[t]['navn'])
                     if fp:
                         fejl.append(f"{butik}: '{r['navn']}' kobler '{d['navn']}' til {t} ({alle[t]['navn'][:50]}) – forbudt par ('{fp[0]}' må ikke kobles til '{fp[1]}')")
+                for t in d['tilbud'][:1]:
+                    sm = None if d['basisvare'] else sammensat_uden_match(d['navn'], alle[t])
+                    if sm:
+                        advarsler.append(f"{butik}: '{r['navn']}' kobler '{d['navn']}' til {t} ({alle[t]['navn'][:40]}), som kun har '{sm[1]}', ikke '{sm[0]}' – tjek koblingen")
                 for t in d['tilbud'][:1]:  # det første tilbud er det, retten prissættes efter
                     dk = daekning(alle[t], d['maengde'], d['enhed'])
                     if dk is not None and dk < MIN_DAEKNING:
@@ -308,6 +333,8 @@ def main():
             andel = sum(1 for i in ikke_basis if i['tilbud']) / max(1, len(ikke_basis))
             if not behov:
                 fejl.append(f"{butik}: '{r['navn']}' har ingen tilbudsvarer")
+            if pris + oevrigt > MAX_RET_PRIS:
+                fejl.append(f"FEJL butik={butik} regel=maxpris ret='{r['navn']}' pris={round(pris + oevrigt, 2)} kr (højst {MAX_RET_PRIS} kr)")
             if SOED_RET.search(r['navn']):
                 fejl.append(f"{butik}: '{r['navn']}' er en sød ret/dessert – kun rigtig aftensmad (fjern den)")
             billede = f"billeder/{slug(r['navn'])}.jpg"
@@ -317,6 +344,8 @@ def main():
                            'pris_tilbud': round(pris, 2), 'pris_oevrigt': round(oevrigt, 2),
                            'pris_i_alt': round(pris + oevrigt, 2), 'pris_forbrug': round(forbrug, 2),
                            'andel_tilbud': round(andel, 2)})
+        if len(retter) < MIN_RETTER_PR_BUTIK:
+            fejl.append(f"FEJL butik={butik} regel=min{MIN_RETTER_PR_BUTIK} antal={len(retter)} (mindst {MIN_RETTER_PR_BUTIK} retter)")
         if len(sjaeldne) > MAX_SJAELDEN:
             advarsler.append(f"{butik}: {len(sjaeldne)} retter bruger frysepizza/paneret/pommes (højst {MAX_SJAELDEN} 'i ny og næ'): {', '.join(sorted(sjaeldne))}")
         # Rest-tip: store pakker (efter 4 personers behov bliver >=30 % tilbage) som kun få retter bruger,

@@ -14,6 +14,8 @@ ROD = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '
 sys.stdout.reconfigure(encoding='utf-8')
 TJEK = 'if dk is not None and dk < MIN_DAEKNING:'
 PAR = "FORBUDTE_PAR = {'ris': 'kiks'}"
+MIN = 'if len(retter) < MIN_RETTER_PR_BUTIK:'
+MAX = 'if pris + oevrigt > MAX_RET_PRIS:'
 
 fejl = []
 def tjek(navn, ok, info=''):
@@ -24,12 +26,12 @@ def tilbud(kort, navn, maengde):
     return {'id': 'x' + kort, 'side': 1, 'butik': 'rema', 'navn': navn, 'beskrivelse': '', 'pris': 20, 'forPris': None,
             'stk': 1, 'maengde': maengde, 'enhed': 'g', 'billede': '', 'gyldigTil': '2099-01-01T00:00:00+0000', 'kort': kort}
 
-def ret(navn, maengde, tid, ing='kyllingebryst'):
+def ret(navn, maengde, tid, ing='kyllingebryst', basis=0):
     return {'navn': navn, 'beskrivelse': 'Test', 'niveau': 'familie', 'koekken': 'dansk', 'kategori': 'kylling',
             'tid_minutter': 30, 'spis_tidligt': False, 'fremgangsmaade': ['Tilbered.'],
             'ingredienser': [[ing, maengde, 'g', 0, [tid]]]}
 
-def kor(mappe, maengde, tilbudsmaengde, uden_tjek=False, ing='kyllingebryst', titel='Kyllingebryst', uden_par=False):
+def kor(mappe, maengde, tilbudsmaengde, uden_tjek=False, ing='kyllingebryst', titel='Kyllingebryst', uden_par=False, antal=40, pris=20, uden_min=False, uden_max=False, tid='R1'):
     """Bygger en frisk sandkasse og kører byggeren; returnerer (exit, output, retter.json findes)."""
     if os.path.exists(mappe):
         shutil.rmtree(mappe)
@@ -45,12 +47,18 @@ def kor(mappe, maengde, tilbudsmaengde, uden_tjek=False, ing='kyllingebryst', ti
     if uden_par:
         tjek('rød-hold kan udføres (forbudt-par-listen står i byg_retter.py)', kode.count(PAR) == 1, 'ændret liste? opdatér PAR i byggertest.py')
         kode = kode.replace(PAR, 'FORBUDTE_PAR = {}')
+    if uden_min:
+        tjek('rød-hold kan udføres (min-tjekket står i byg_retter.py)', kode.count(MIN) == 1, 'ændret tjek? opdatér MIN i byggertest.py')
+        kode = kode.replace(MIN, 'if False:')
+    if uden_max:
+        tjek('rød-hold kan udføres (pris-tjekket står i byg_retter.py)', kode.count(MAX) == 1, 'ændret tjek? opdatér MAX i byggertest.py')
+        kode = kode.replace(MAX, 'if False:')
     open(kopi, 'w', encoding='utf-8').write(kode)
     snap = {'butikker': {'rema': {'navn': 'REMA 1000', 'logo': '', 'logo2': None, 'farve': '#014693',
                                   'aviser': [{'fast': False, 'id': 'TESTAVIS', 'navn': 'Uge 1', 'fra': '', 'til': ''}]}},
-            'tilbud': [tilbud('R1', titel, tilbudsmaengde)]}
+            'tilbud': [{**tilbud('R1', titel, tilbudsmaengde), 'pris': pris}]}
     json.dump(snap, open(os.path.join(mappe, 'scripts', 'tilbud_snapshot.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-    json.dump({'avis': 'TESTAVIS', 'retter': [ret('Testret æøå', maengde, 'R1', ing)]},
+    json.dump({'avis': 'TESTAVIS', 'retter': [ret(f'Testret æøå {n}', maengde, tid, ing) for n in range(antal)]},
               open(os.path.join(mappe, 'scripts', 'retter', 'rema.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     p = subprocess.run([sys.executable, '-I', kopi], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=120, cwd=mappe)
     return p.returncode, p.stdout + p.stderr, os.path.exists(os.path.join(mappe, 'retter.json'))
@@ -86,6 +94,35 @@ try:
     # 6. Rød-hold: uden forbudt-par-listen i kopien bygger riskiks-koblingen – beviser, at listen er det, der stopper den
     kode, ud, skrevet = kor(m, 500, '500', ing='risnudler', titel='Nordthy Mini ris- eller majskiks', uden_par=True)
     tjek('rød-hold: uden forbudt-par bygges riskiks-koblingen (exit 0)', kode == 0, ud[-200:])
+    # 7. Under 40 retter i en butik stopper bygget med butiksnavn og tal (grænsen 40 bygger, 39 stopper)
+    kode, ud, skrevet = kor(m, 500, '500', antal=39)
+    tjek('39 retter giver exit 1', kode == 1, f'exit {kode}: {ud[-200:]}')
+    tjek('39 retter: fejlen nævner butik og tal', 'FEJL butik=rema regel=min40 antal=39' in ud, ud[-300:])
+    tjek('39 retter skriver ingen retter.json', not skrevet)
+    tjek('40 retter bygger', kor(m, 500, '500', antal=40)[0] == 0)
+    kode, ud, skrevet = kor(m, 500, '500', antal=0)
+    tjek('0 retter giver exit 1 (tom butik)', kode == 1 and 'antal=0' in ud, f'exit {kode}: {ud[-200:]}')
+    kode, ud, skrevet = kor(m, 500, '500', antal=39, uden_min=True)
+    tjek('rød-hold: uden min-tjek bygges 39 retter (exit 0)', kode == 0, ud[-200:])
+    # 8. Ret over 450 kr stopper bygget med rettens navn (pris 450 bygger, 450,01 stopper; én pakke à 451 kr)
+    kode, ud, skrevet = kor(m, 500, '500', pris=451)
+    tjek('ret til 451 kr giver exit 1', kode == 1, f'exit {kode}: {ud[-200:]}')
+    tjek('451 kr: fejlen nævner butik, regel og rettens navn (æøå)', "regel=maxpris ret='Testret æøå 0'" in ud, ud[-300:])
+    tjek('451 kr skriver ingen retter.json', not skrevet)
+    tjek('450 kr bygger', kor(m, 500, '500', pris=450)[0] == 0)
+    tjek('rød-hold: uden pris-tjek bygges 451 kr (exit 0)', kor(m, 500, '500', pris=451, uden_max=True)[0] == 0)
+    # 9. Tilbuds-id, der ikke findes i butikkens aviser (som Nettos N10), stopper bygget og nævner rettens navn
+    kode, ud, skrevet = kor(m, 500, '500', tid='R99')
+    tjek('ukendt tilbuds-id giver exit 1', kode == 1, f'exit {kode}: {ud[-200:]}')
+    tjek('ukendt tilbuds-id: fejlen nævner rettens navn og id', "'Testret æøå 0' bruger ugyldigt tilbuds-id R99" in ud, ud[-300:])
+    tjek('ukendt tilbuds-id skriver ingen retter.json', not skrevet)
+    # 10. Alle fejl samles: 39 retter OG 451 kr OG ukendt id står i ét og samme forsøg
+    kode, ud, skrevet = kor(m, 500, '500', antal=39, pris=451)
+    tjek('flere fejl samles i ét forsøg', kode == 1 and 'regel=min40' in ud and 'regel=maxpris' in ud, ud[-400:])
+    # 11. Ordmatch er kun en advarsel: and-tilbud koblet til andelår bygger, men advarer
+    kode, ud, skrevet = kor(m, 500, '500', ing='andelår', titel='Landand eller Andebryststeg')
+    tjek("ordmatch: 'andelår' mod and-tilbud bygger (kun advarsel)", kode == 0 and "ikke 'andelår'" in ud, ud[-300:])
+    tjek('ordmatch: rigtig vare giver ingen advarsel', "ikke 'kyllingebryst'" not in kor(m, 500, '500')[1])
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
@@ -97,4 +134,4 @@ for f, (mt, sz) in foer.items():
 if fejl:
     print('FEJL i byggertest:\n- ' + '\n- '.join(fejl))
     sys.exit(1)
-print('byggertest bestået (10 % stopper bygget, 20 % bygger, ris → kiks stopper bygget, rød-hold virker, retter.json urørt)')
+print('byggertest bestået (10 % stopper bygget, 20 % bygger, ris → kiks, under 40 retter, over 450 kr og ukendt tilbuds-id stopper bygget, ordmatch advarer, rød-hold virker, retter.json urørt)')
