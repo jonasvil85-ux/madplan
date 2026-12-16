@@ -159,7 +159,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Kontrol 2026-11-30: ai/2026-11-30-kontrol-rettelser AFVIST, procedural (før/efter-tal mangler i rapporten). Klassen er H (rører byg_retter.py), ikke A. Se ai/rapporter/2026-11-30-kontrol.md.
 
 ## Venter på Jonas / sikkerhedsagenten (tæller ikke med i de 15 åbne)
-Sikkerhedskravene ligger her. Klasse A-kontrollerne (L1, kontrollen i M5, kontrollen i N1 (b)) kan holdet tage uden Jonas; ingen er taget i fire uger (sikkerhed uge 50). Sikkerhedsagenten foreslår L1-kontrollen i top 5 nu (mindst, ca. 10 linjer i kontrol.py). N3 er rettet i kostgrenen ai/2026-12-08-kost-trin1 (egen lokal nøgle `madplan-kost`, intet `kost` til Supabase) og lukkes, når grenen er slået sammen. Ingen nye fund i uge 50 (ai/rapporter/2026-uge-50-sikkerhed.md).
+Sikkerhedskravene ligger her. Klasse A-kontrollerne (L1, kontrollen i M5, kontrollen i N1 (b)) kan holdet tage uden Jonas; ingen er taget i fire uger (sikkerhed uge 50). Sikkerhedsagenten foreslår L1-kontrollen i top 5 nu (mindst, ca. 10 linjer i kontrol.py). N3 er rettet i kostgrenen ai/2026-12-08-kost-trin1 (egen lokal nøgle `madplan-kost`, intet `kost` til Supabase) og lukkes, når grenen er slået sammen. Uge 51: ét nyt lavt fund (L6, favoritter); ingen af kravene taget i fem uger (ai/rapporter/2026-uge-51-sikkerhed.md).
 
 - [ ] [SIKKERHED] [H] Middel: Kostvalget gemmes kun på enheden, ikke på brugeren i Supabase (N3, uge 49; uge 50: rettet i grenen ai/2026-12-08-kost-trin1, ikke på main – luk ved sammenlægning)
   Uge 50: når trin 2 (`'veg'`) bygges, udvides `laesKost()` med samme faste liste, og samme regel gælder (kun `localStorage`, ingen sky).
@@ -220,6 +220,11 @@ Sikkerhedskravene ligger her. Klasse A-kontrollerne (L1, kontrollen i M5, kontro
   Hvorfor: tilbudstekster kommer fra en tredjepart og sættes enkelte steder ind i `innerHTML` uden escaping.
   Accept: (1) en datafil med `<b>` giver FEJLET; (2) main giver BESTÅET.
   Ikke-mål: ændre datafilerne.
+- [ ] [SIKKERHED] [A] Lav: Favoritterne kan ryddes, og "Slet valg" lover ikke mere, end den gør (L6, uge 51)
+  Krav: brugeren kan rydde alle favoritter med én tydelig knap (fx "Ryd favoritter" ved chippen "Mine favoritter" eller i tom-tilstanden) med bekræftelse; nøglen `madplan-favoritter` fjernes fra `localStorage`. Favoritterne sendes fortsat ikke til Supabase.
+  Hvorfor: favoritterne gemmes i `localStorage`, men "Slet valg" sletter dem ikke, og `privatlivspolitik.html:29` lover, at valg kan slettes med "Slet valg". Favoritter skal med vilje overleve en ny uge, så de skal have deres egen sletning (politikteksten er et forslag til grundloven, se ai/rapporter/2026-uge-51-sikkerhed.md).
+  Accept: (1) en Chromium-test gemmer to favoritter, trykker "Ryd favoritter", bekræfter og viser, at `localStorage.getItem('madplan-favoritter')` er tom/null, og at stjernerne er slukket; (2) fortryder man bekræftelsen, er favoritterne der stadig; (3) "Slet valg" ændrer ikke favoritterne (uændret adfærd); (4) koden sender ikke favoritter med `gemSky()` eller `updateUser` (læses i koden, og testen med en falsk `sb` viser det); (5) kontrol.py BESTÅET.
+  Ikke-mål: ændre `privatlivspolitik.html` (grundlov); synkronisere favoritter til brugeren.
 - [ ] [SIKKERHED] [H] Lav: `.vercelignore` så kun selve siden udgives (L4)
   Krav: en `.vercelignore` med `ai/`, `scripts/`, `.github/` og `*.md`.
   Hvorfor: i dag udgives hele repoet, også SQL-filer, testdata og agentrapporter.
