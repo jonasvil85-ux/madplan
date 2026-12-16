@@ -270,6 +270,7 @@ def main():
 
     for butik, b in BUTIKKER.items():
         if butik not in kilder:
+            fejl.append(f"FEJL butik={butik} regel=min{MIN_RETTER_PR_BUTIK} antal=0 (kildefil scripts/retter/{butik}.json mangler)")
             continue
         info = data['butikker'].get(butik)
         if not info:

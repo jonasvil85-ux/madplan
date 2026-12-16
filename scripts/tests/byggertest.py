@@ -16,6 +16,7 @@ TJEK = 'if dk is not None and dk < MIN_DAEKNING:'
 PAR = "FORBUDTE_PAR = {'ris': 'kiks'}"
 MIN = 'if len(retter) < MIN_RETTER_PR_BUTIK:'
 MAX = 'if pris + oevrigt > MAX_RET_PRIS:'
+KILDE = 'fejl.append(f"FEJL butik={butik} regel=min{MIN_RETTER_PR_BUTIK} antal=0 (kildefil'
 
 fejl = []
 def tjek(navn, ok, info=''):
@@ -31,7 +32,7 @@ def ret(navn, maengde, tid, ing='kyllingebryst', basis=0):
             'tid_minutter': 30, 'spis_tidligt': False, 'fremgangsmaade': ['Tilbered.'],
             'ingredienser': [[ing, maengde, 'g', 0, [tid]]]}
 
-def kor(mappe, maengde, tilbudsmaengde, uden_tjek=False, ing='kyllingebryst', titel='Kyllingebryst', uden_par=False, antal=40, pris=20, uden_min=False, uden_max=False, tid='R1'):
+def kor(mappe, maengde, tilbudsmaengde, uden_tjek=False, ing='kyllingebryst', titel='Kyllingebryst', uden_par=False, antal=40, pris=20, uden_min=False, uden_max=False, tid='R1', uden_kilde=None, uden_kilde_tjek=False):
     """Bygger en frisk sandkasse og kører byggeren; returnerer (exit, output, retter.json findes)."""
     if os.path.exists(mappe):
         shutil.rmtree(mappe)
@@ -53,13 +54,25 @@ def kor(mappe, maengde, tilbudsmaengde, uden_tjek=False, ing='kyllingebryst', ti
     if uden_max:
         tjek('rød-hold kan udføres (pris-tjekket står i byg_retter.py)', kode.count(MAX) == 1, 'ændret tjek? opdatér MAX i byggertest.py')
         kode = kode.replace(MAX, 'if False:')
+    if uden_kilde_tjek:
+        tjek('rød-hold kan udføres (kildefil-tjekket står i byg_retter.py)', kode.count(KILDE) == 1, 'ændret tjek? opdatér KILDE i byggertest.py')
+        kode = kode.replace(KILDE, 'pass; (lambda x: x)(f"(kildefil')
     open(kopi, 'w', encoding='utf-8').write(kode)
-    snap = {'butikker': {'rema': {'navn': 'REMA 1000', 'logo': '', 'logo2': None, 'farve': '#014693',
-                                  'aviser': [{'fast': False, 'id': 'TESTAVIS', 'navn': 'Uge 1', 'fra': '', 'til': ''}]}},
-            'tilbud': [{**tilbud('R1', titel, tilbudsmaengde), 'pris': pris}]}
+    sys.path.insert(0, os.path.join(ROD, 'scripts'))
+    from tilbud import BUTIKKER
+    snap = {'butikker': {}, 'tilbud': []}
+    for b, bi in BUTIKKER.items():  # alle 9 butikker, ellers stopper byggeren med "kildefil mangler"
+        pre = bi['prefix']
+        snap['butikker'][b] = {'navn': b, 'logo': '', 'logo2': None, 'farve': '#014693',
+                               'aviser': [{'fast': False, 'id': 'TESTAVIS', 'navn': 'Uge 1', 'fra': '', 'til': ''}]}
+        t = {**tilbud(pre + '1', titel, tilbudsmaengde), 'pris': pris, 'butik': b}
+        snap['tilbud'].append(t)
+        if b == uden_kilde:
+            continue
+        n = antal if b == 'rema' else 40
+        json.dump({'avis': 'TESTAVIS', 'retter': [ret(f'Testret æøå {i}', maengde, tid if b == 'rema' else pre + '1', ing) for i in range(n)]},
+                  open(os.path.join(mappe, 'scripts', 'retter', b + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     json.dump(snap, open(os.path.join(mappe, 'scripts', 'tilbud_snapshot.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-    json.dump({'avis': 'TESTAVIS', 'retter': [ret(f'Testret æøå {n}', maengde, tid, ing) for n in range(antal)]},
-              open(os.path.join(mappe, 'scripts', 'retter', 'rema.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     p = subprocess.run([sys.executable, '-I', kopi], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=120, cwd=mappe)
     return p.returncode, p.stdout + p.stderr, os.path.exists(os.path.join(mappe, 'retter.json'))
 
@@ -123,6 +136,13 @@ try:
     kode, ud, skrevet = kor(m, 500, '500', ing='andelår', titel='Landand eller Andebryststeg')
     tjek("ordmatch: 'andelår' mod and-tilbud bygger (kun advarsel)", kode == 0 and "ikke 'andelår'" in ud, ud[-300:])
     tjek('ordmatch: rigtig vare giver ingen advarsel', "ikke 'kyllingebryst'" not in kor(m, 500, '500')[1])
+    # 12. En butik uden kildefil (slettet scripts/retter/rema.json) stopper bygget med butiksnavn og antal=0
+    kode, ud, skrevet = kor(m, 500, '500', uden_kilde='rema')
+    tjek('butik uden kildefil giver exit 1', kode == 1, f'exit {kode}: {ud[-200:]}')
+    tjek('butik uden kildefil: fejlen nævner butik og antal=0', 'FEJL butik=rema regel=min40 antal=0' in ud, ud[-300:])
+    tjek('butik uden kildefil skriver ingen retter.json', not skrevet)
+    kode, ud, skrevet = kor(m, 500, '500', uden_kilde='rema', uden_kilde_tjek=True)
+    tjek('rød-hold: uden kildefil-tjek bygges uden Rema (exit 0)', kode == 0 and 'antal=0' not in ud, ud[-200:])
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
@@ -134,4 +154,4 @@ for f, (mt, sz) in foer.items():
 if fejl:
     print('FEJL i byggertest:\n- ' + '\n- '.join(fejl))
     sys.exit(1)
-print('byggertest bestået (10 % stopper bygget, 20 % bygger, ris → kiks, under 40 retter, over 450 kr og ukendt tilbuds-id stopper bygget, ordmatch advarer, rød-hold virker, retter.json urørt)')
+print('byggertest bestået (10 % stopper bygget, 20 % bygger, ris → kiks, under 40 retter, butik uden kildefil, over 450 kr og ukendt tilbuds-id stopper bygget, ordmatch advarer, rød-hold virker, retter.json urørt)')
