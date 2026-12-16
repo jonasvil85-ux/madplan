@@ -1,5 +1,16 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-16, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node; node-Playwright midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-16-byg-graenser.) main 50aa6b2: BESTÅET (0 fejl, 11 adv.), og regression BESTÅET. HELBRED GRØN (06:51 UTC, main ea48d11; udgivet sw.js v6). BROWSER GRØN (2026-12-15; skærmbilleder ikke åbnet). Ingen ændringer er udgivet uden kontrol. Ingen tilbagerulning.
+**ai/2026-12-16-byg-graenser (e001cb1, klasse H, [BACKEND] Byggeren stopper dårlige data) AFVIST – indholdsfejl (accept 7), forsøg 2 af 3.** Fundet fra forsøg 1 er rettet: en manglende kildefil giver `FEJL butik=… regel=min40 antal=0`. Men accept (7) kræver, at alle regelbrud skrives som `FEJL butik=… regel=…`, og det gør kun min40 og maxpris:
+- Et ugyldigt tilbuds-id (regel 2) skrives som `minkoebmand: '…' bruger ugyldigt tilbuds-id X9999` (RH-C).
+- Forkert avis-id og en butik, der mangler i øjebliksbilledet, giver exit 1, men uden `FEJL butik=` og uden antal (RH-A/RH-E).
+Ret i forsøg 3, som er det sidste: regel 2 og de to butiks-spring skal skrives i `FEJL butik=<butik> regel=…`-formatet (spring med antal=0), og byggertest skal tjekke formatet med rød-hold.
+Resten er bestået:
+- Kontrol BESTÅET (0 fejl, 11 adv.). regression, regression.js (identisk), budget, sammenlign, sammenlign_browser og byggertest BESTÅET.
+- Genbygningen er identisk (266 vt). Før/efter er selv genskabt for alle 9 butikker (retter, højeste ret-pris, ugepris 2+2/2+0) og er identisk.
+- RH-B (365 uden fil) og RH-D (spar med tom liste) er OK. Revert-prøven er OK.
+Se ai/rapporter/2026-12-16-kontrol.md, kørsel 2.
+
 **Sidst kontrolleret: 2026-12-16, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-15-opskriftsside-overgang.) main 4ab1f97 før: BESTÅET (0 fejl), og regression BESTÅET. HELBRED GRØN (2026-12-16 05:59 UTC, main deac2b4). BROWSER GRØN (2026-12-15; skærmbilleder ikke åbnet). Ingen ændringer er udgivet uden kontrol. Ingen tilbagerulning.
 **ai/2026-12-15-opskriftsside-overgang (13bb2fe, klasse H fordi den rører byg_sider.py, kun tekst) SLÅET SAMMEN** (merge 3501688; rul tilbage med `git revert -m 1 3501688`). Den proceduremæssige mangel er rettet: rapporten har før/efter-tabellen. Ud over rapporten er intet ændret siden 2aec6de. H-punkterne 1–6 er opfyldt: regression BESTÅET, og regression.js er byte-identisk før/efter, så tabellen passer for alle 9 butikker. 5 nye rød-hold er OK: æøå-navn, ændret overskrift, gammel tekst i en kommentar, genbygning identisk og Chromium 320/390/1280. Kontrol på grenen og på main efter er BESTÅET (0 fejl, 11 adv.), og budget, sammenlign og sammenlign_browser er BESTÅET. Revert-prøven er OK. Dagens første H. Til brugerprøve: ja ("Når du har læst en opskrift, er det så tydeligt, hvad du får ud af at trykke på knappen nederst?"). Udgivet: pasta-carbonara viser den nye tekst (målt med curl, sw.js v6). Den er ikke klikket igennem i browser. ai/2026-12-15-byg-graenser er stadig 8c4f2b2 (AFVIST, forsøg 1 af 3), og der er ikke talt et nyt forsøg. Se ai/rapporter/2026-12-16-kontrol.md.
 
