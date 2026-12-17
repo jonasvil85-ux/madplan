@@ -365,3 +365,9 @@ Sikkerhedskravene ligger her. Klasse A-kontrollerne (L1, kontrollen i M5, kontro
   Accept: (1) forklaret i teksten på siden, (2) regressionstest og før/efter-tal, (3) `naering.json` bygges med den nye regel.
   Ikke-mål: ændre andre kategorier.
 
+
+- [ ] [SEO] [A] Samlingsside "Hurtig aftensmad" (højst 30 minutter) (SEO/vækst 2026-12-17, uge 51; hypotese)
+  Krav: efter kategorikravet ("Samlingssider efter kategori") bygger `scripts/byg_sider.py` én ekstra samlingsside `/opskrifter/hurtig-aftensmad/` ud fra `tid_minutter` ≤ 30 i `opskrifter.json` (i dag 62 af 193 opskrifter). Egen `<h1>`, 2–3 ærlige sætninger skrevet af holdet og links til alle opskrifter på listen, sorteret efter tid.
+  Hvorfor: hastighed er en almindelig grund til at søge aftensmad til familien, og feltet findes allerede. HYPOTESE: siden matcher søgninger som "hurtig aftensmad" bedre end enkelt-opskrifter; efterspørgsel er ikke målt, ingen placering lovet.
+  Accept: (1) kun opskrifter med `tid_minutter` ≤ 30 er på siden, mindst 25, og siden bygger kun, hvis det holder, (2) unik titel (≤ 60 tegn), beskrivelse (70–160), canonical, BreadcrumbList og alt på alle billeder, (3) ingen priser eller tilbud, (4) sitemap og kontrollen dækker siden (ikke tom, ikke dublet af en kategoriside), (5) `kontrol.py` BESTÅET.
+  Ikke-mål: kombinationssider, flere tidsgrænser, ændre opskrifterne eller forsiden.
