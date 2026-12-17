@@ -1,5 +1,21 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-17, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node; node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-17-365-doede-id.)
+- main 597bb80 før: **FEJLET (3 fejl: 365 D41/D53/D57)**. Fejlen kom fra tilbudsrutinens 70f478e, ikke fra en sammenlægning, så der er ingen tilbagerulning. regression BESTÅET.
+- HELBRED GRØN (06:07 UTC). BROWSER GRØN (2026-12-17; skærmbillederne er ikke åbnet). Ingen ændringer er udgivet uden kontrol.
+
+**ai/2026-12-17-365-doede-id (a99d51f, klasse A, [DATA] HASTER 365 døde id) SLÅET SAMMEN** (merge ef2e379; rul tilbage med `git revert -m 1 ef2e379`). **main er GRØN igen:** BESTÅET (0 fejl, 14 adv.), og regression BESTÅET.
+- Accept (1)–(5) er opfyldt.
+- Genbygningen er identisk (272 vt).
+- Egen før/efter på live-data er identisk for alle 9 butikker og passer med rapportens tabel.
+- budget, sammenlign, regression.js og sammenlign_browser er BESTÅET. Revert-prøven er OK.
+- Udgivet: retter.json på madplan-blue.vercel.app er identisk med ef2e379 (målt med curl, sw.js v6).
+- Til brugerprøve: nej.
+
+**ai/2026-12-17-ux (6b6219c) LUKKET SOM DUBLET** – procedural, tæller ikke. Den har samme 365.json-rettelse, som nu er på main.
+
+ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3), og der er ikke talt et nyt forsøg. Se ai/rapporter/2026-12-17-kontrol.md.
+
 **Sidst kontrolleret: 2026-12-16, kørsel 3** (ca. 09:12 UTC, sky, planlagt). main 93c47c8 BESTÅET (0 fejl, 12 adv.). Sidefodens Chromium-test er IKKE kørt, fordi Playwright mangler i sessionen; de øvrige Chromium-tests er kørt via node. regression BESTÅET. HELBRED GRØN (07:03 UTC, main 881c13d; siden da kun ai/-filer ændret). BROWSER GRØN (2026-12-16); skærmbilledet mob_1_forside er åbnet og ser normalt ud. Dagens sammenlægning 3501688 giver ingen grund til tilbagerulning. Ingen nye eller ændrede grene: ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3; forsøg 3 er det sidste). Intet nyt forsøg er talt. Intet slået sammen, intet afvist, ingen tilbagerulning.
 
 **Sidst kontrolleret: 2026-12-16, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node; node-Playwright midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-16-byg-graenser.) main 50aa6b2: BESTÅET (0 fejl, 11 adv.), og regression BESTÅET. HELBRED GRØN (06:51 UTC, main ea48d11; udgivet sw.js v6). BROWSER GRØN (2026-12-15; skærmbilleder ikke åbnet). Ingen ændringer er udgivet uden kontrol. Ingen tilbagerulning.

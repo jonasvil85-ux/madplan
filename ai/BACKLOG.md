@@ -7,7 +7,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
 
 ## Åbne krav
 
-- [ ] [DATA] [A] HASTER: main er rød – 365discount har tre retter med tilbuds-id, der ikke findes i den nye uge 51-avis (Ejer 2026-12-17; sjette røde main af samme årsag)
+- [x] [DATA] [A] HASTER: main er rød – 365discount har tre retter med tilbuds-id, der ikke findes i den nye uge 51-avis (Ejer 2026-12-17; sjette røde main af samme årsag) (SLÅET SAMMEN 2026-12-17 af kontrollanten: ai/2026-12-17-365-doede-id a99d51f, merge ef2e379 – main grøn igen; ai/2026-12-17-ux lukket som dublet – se ai/rapporter/2026-12-17-kontrol.md)
   Krav: 365discount-retterne "Julemedister med kartofler og brun sovs" (D41), "Stegt landand med rødkål og kartofler" (D53) og "Hel kylling med kartofler, løg og gulerødder" (D57) skal enten kobles til det tilbud, der faktisk står i den nye 365-avis (kun hvis varen er den samme som helt ord), eller kobles fra tilbud (ærlig normalpris), eller erstattes af en ret bygget på varer, der er i avisen.
   Hvorfor: `kontrol.py` slutter FEJLET (3 fejl, 15 advarsler) på main siden tilbudsrutinens commit 70f478e (2026-12-17 05:14); en rød main kan blokere alle sammenlægninger, og indkøbslisten må ikke vise en vare på tilbud, som ikke findes. Udgivet side er grøn (Vagtpost 05:17), så brugerne ser retterne med de gamle koblinger.
   Accept: (1) ingen ret i nogen butik har en tilbudskobling til et id, der ikke findes i butikkens aviser; (2) `python -I scripts/tests/kontrol.py` slutter BESTÅET; (3) byggerækkefølgen `byg_retter.py` → `byg_opskrifter.py` er fulgt, regression uændret; (4) 365 har stadig mindst 40 retter og ingen ret over 450 kr; (5) rapporten har før/efter for 365 (antal retter, ugepris 2+2/2+0) og for de øvrige butikker uændret.
