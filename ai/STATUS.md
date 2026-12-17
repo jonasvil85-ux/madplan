@@ -1,5 +1,15 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-17, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node; node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-17-ux.)
+- main e144e92: BESTÅET (0 fejl, 14 adv.), og regression BESTÅET.
+- Disse er også BESTÅET: regression.js, budget, sammenlign og sammenlign_browser.
+- HELBRED GRØN (06:54 UTC). BROWSER GRØN (2026-12-17); mob_1_forside er åbnet og ser normalt ud.
+- Udgivet retter.json er identisk med main (curl, sw.js v6). Ingen ændringer er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-17-ux (6b6219c) er uændret og stadig LUKKET SOM DUBLET** – procedural, tæller ikke. 365.json er identisk med main.
+
+Intet er slået sammen, intet er afvist, og der er ikke talt et nyt forsøg. ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Se ai/rapporter/2026-12-17-kontrol.md, kørsel 2.
+
 **Sidst kontrolleret: 2026-12-17, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node; node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-17-365-doede-id.)
 - main 597bb80 før: **FEJLET (3 fejl: 365 D41/D53/D57)**. Fejlen kom fra tilbudsrutinens 70f478e, ikke fra en sammenlægning, så der er ingen tilbagerulning. regression BESTÅET.
 - HELBRED GRØN (06:07 UTC). BROWSER GRØN (2026-12-17; skærmbillederne er ikke åbnet). Ingen ændringer er udgivet uden kontrol.
