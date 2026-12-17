@@ -28,7 +28,7 @@ NYE_TILBUD_BONUS = 0.05  # pr. tilbud, retten bruger, som ingen valgt ret bruger
 
 
 # Ikke-mad (og drikkevarer), som aldrig må kobles til en ingrediens, selv om navnet ligner en madvare
-IKKE_MAD = re.compile(r"lillebror|ris cuisine|brød- eller kageblanding|kageblanding|brødblanding|plantekøkken|test|maske|mask|collagen|shampoo|vitamin|lotion|parfume|spejl|massage|trimmer|batteri|vaskemiddel|opvask|"
+IKKE_MAD = re.compile(r"coca-cola|fanta|lillebror|ris cuisine|brød- eller kageblanding|kageblanding|brødblanding|plantekøkken|test|maske|mask|collagen|shampoo|vitamin|lotion|parfume|spejl|massage|trimmer|batteri|vaskemiddel|opvask|"
                       r"toilet|legetøj|dukke|julekalender|pude|plaid|sengetøj|krus|glas|gryde|kniv|lampe|pærer|kapsel|vodka|whisky|"
                       r"gin|likør|champagne|prosecco|rødvin|hvidvin|vin|øl|pilsner|sodavand|cola|energidrik|hundemad|kattemad|"
                       r"foder|gel|creme|serum|plaster|tablet|medicin|pastel|pastis", re.I)
@@ -60,6 +60,8 @@ def kandidater(tilbud, typ):
             continue
         if 'indbagt' in t['navn'].lower():
             continue  # færdigvare (Rahbek indbagt fisk/rejer)
+        if re.search(r'coca-cola|fanta', t['navn'].lower()):
+            continue  # sodavand, ikke squash (grøntsag)
         if uden_krav(typ, t):
             continue  # skyr/yoghurt uden "naturel" i avisen kan være sødet
         if typ in BESKRIVELSE_EKSKL and re.search(BESKRIVELSE_EKSKL[typ], (t.get('beskrivelse') or '').split('.')[0].lower()):
