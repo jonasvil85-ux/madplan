@@ -1,5 +1,7 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-17, kørsel 3** (ca. 09:10 UTC, sky, planlagt). main 73101eb BESTÅET (0 fejl, 15 adv.). Sidefodens Chromium-test er IKKE kørt, fordi Python-Playwright mangler i sessionen. regression BESTÅET. HELBRED GRØN (07:01 UTC, main ee6ac99; siden da kun ai/-filer ændret). BROWSER GRØN (2026-12-17); skærmbilleder ikke åbnet i denne kørsel. Dagens sammenlægning ef2e379 og 3501688 (12-16) giver ingen grund til tilbagerulning. Ingen nye eller ændrede grene: ai/2026-12-17-ux (6b6219c) er stadig lukket som dublet, og ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Intet nyt forsøg er talt. Intet slået sammen, intet afvist, ingen tilbagerulning.
+
 **Sidst kontrolleret: 2026-12-17, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node; node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-17-ux.)
 - main e144e92: BESTÅET (0 fejl, 14 adv.), og regression BESTÅET.
 - Disse er også BESTÅET: regression.js, budget, sammenlign og sammenlign_browser.
