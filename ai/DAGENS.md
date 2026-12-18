@@ -1,22 +1,24 @@
-# Dagsrapport 2026-12-17
-**Siden i dag:** sund. Udgivet side og Browser-QA er GRØNNE; main var rød om morgenen (365discount), men er grøn igen.
+# Dagsrapport 2026-12-18
+**Siden i dag:** udgivet side er sund (Vagtpost og Browser-QA GRØNNE), men main er RØD i `kontrol.py` (2 fejl, 16 advarsler) efter morgenens nye aviser.
 ## Ændret på siden (slået sammen)
-- 365discount: tre retter (julemedister, landand, hel kylling) pegede på tilbud, der ikke kom med i butikkens tilbudsliste, og gjorde kontrollen rød efter morgenens nye aviser (merge ef2e379, klasse A, kun data). Det sikrer, at indkøbslisten ikke viser en vare på tilbud uden at tilbuddet findes. Godkendt af kontrollanten: kontrol BESTÅET, regression, budget og sammenlign bestået, før/efter for alle 9 butikker identisk, revert prøvet.
-- Tilbudsrutinen (70f478e, 05:14): nye uge 51-aviser for Rema og 365discount, Lidl suppleret. Retter i alt 597 (i går 548).
+- Intet slået sammen af kontrollanten i dag.
+- Tilbudsrutinen (4a9b80a, 05:11): nye uge 52-aviser for Meny, Bilka, Kvickly, Spar og Min Købmand. Kontrollanten har efterprøvet den og siger, at den holder (en regex-rettelse i byg_retter.py, klasse H, udgivet uden forudgående kontrol).
+- Billedhandlingen (9c990e2, i går 11:54): billeder til nye retter.
 ## Afvist eller rullet tilbage
-- Intet nyt i dag. ai/2026-12-16-byg-graenser (e001cb1, H, [BACKEND] byggeren stopper dårlige data) står uændret som afvist, forsøg 2 af 3; forsøg 3 er det sidste. ai/2026-12-17-ux (6b6219c) er lukket som dublet. Ingen tilbagerulning.
+- ai/2026-12-18-minkoebmand-andelaar (0b3944a): afvist, indholdsfejl, forsøg 1 af 3. minkoebmand-69 viser stadig en andebryststeg til 110 kr på indkøbslisten, og -10/-13 regner 4 friske andelår til 40 kr (billigere end ugens billigste tilbud).
+- ai/2026-12-16-byg-graenser (e001cb1): stadig afvist, forsøg 2 af 3 (ikke ændret).
+- ai/2026-12-18-seo-opskriftslinks (95c82b6): venter på grøn main (procedural, tæller ikke).
+- Ingen tilbagerulning.
 ## Data
-- Retter: 597. Netto 50, Meny 72, Bilka 71, Rema 66, Kvickly 69, Lidl 75, 365discount 75, Spar 65, Min Købmand 54.
-- Retter uden billede: 34 (Rema 28, 365discount 6) – kontrollen skriver, at de kræver lokal billeder.py. Billedhandlingen har ikke lavet dem endnu (ikke undersøgt hvorfor).
+- Retter i alt 639 (i går 597): Netto 50, Meny 74, Bilka 74, Rema 66, Kvickly 79, Lidl 75, 365discount 75, Spar 75, Min Købmand 71. Retter uden billede: 0 (talt i retter.json).
 - Feedback fra brugerne: ingen nye beskeder (seneste i ai/FEEDBACK.md er 2026-11-25); intet HASTER.
 ## Sundhed
-- Kontrol (kørt af mig, main 109e8e4): BESTÅET (0 fejl, 15 advarsler). Udgivet side: nået, matcher main (Vagtpost 07:01 UTC, begge domæner, 597 retter; siden da kun ai-filer ændret). Browser-QA GRØN: 0 JS-fejl, intet vandret scroll, 30 små tryk-flader (<40 px) på mobil.
-- Advarsler af betydning: 34 retter uden billede; få vegetarretter (Min Købmand 1, Netto og Spar 2, Rema 6; mål 12); Rema-ret "Gulerodscurry med kikærter og rødløg" har mærkelig pris (11 kr); monotoni (lidl 2+0 bliver 45,30 kr dyrere, når en billig ret tilføjes).
-- Ikke tjekket: sidefodens Chromium-test (Playwright mangler her), skærmbilleder, udseende i browser, trafik og adfærd.
+- Kontrol (kørt af mig på main 983726b): FEJLET (2 fejl, 16 adv.). Fejlene: minkoebmand-10 (487 kr) og -13 (503,5 kr) over 450 kr. Udgivet side: nået, matcher main (Vagtpost 09:45 UTC, begge domæner, 639 retter). Browser-QA GRØN (2026-12-18).
+- Advarsler af betydning: vegetarretter under mål 12 i alle butikker; Meny-ret over 450 kr (mix-149, 509 kr) holdt ude af "Vælg selv"; monotoni (Lidl 2+0 +45,30 kr); 706 ubrugte billeder.
+- Ikke tjekket: browsertesten af sidefoden (Playwright mangler her), skærmbilleder og udseende i browser, trafik og adfærd. Browser-QA-tal (tryk-flader, scroll) er læst fra BROWSER.md, ikke målt af mig.
 ## I morgen
-- Øverst: [BACKEND][H] "Byggeren stopper dårlige data" – forsøg 3 (sidste) hos backend-udvikleren. Derefter [DATA] Spar-andelår fejlkoblet til and-tilbud.
+- Øverst: HASTER [DATA] Min Købmand-andelår over 450 kr (forsøg 2 af 3), derefter [BACKEND][H] byggeren stopper dårlige data (forsøg 3, sidste).
 ## Til prøve hos Jonas
-- Opskriftssiderne (udgivet 12-16): åbn en opskrift og se bunden. Er det tydeligt, hvad du får ud af at trykke på knappen nederst? Giver teksten mening?
-- Favoritter (udgivet 12-14, i "Vælg selv"): stjerne på retkortene og "Mine favoritter". Intuitivt? Bedre end før?
+- Intet nyt udgivet. Fra før venter: opskriftssidernes knap til ugens tilbud og favoritter i "Vælg selv" – intuitivt? bedre end før?
 ## Til Jonas
-- Intet. (Ejeren gentager forslag til grundloven: tilbudsrutinen bør selv køre byggerens kontrol og supplere retter; og en bestået gren, hvor kun rapportens tabel mangler, bør kunne slås sammen.)
+- Intet. (Ejeren gentager forslag til grundloven: tilbudsrutinen bør selv køre kontrollen før commit; syvende røde main af samme type.)
