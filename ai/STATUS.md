@@ -1,5 +1,7 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-18, kørsel 3** (ca. 09:06 UTC, sky, planlagt). main 753b790 er stadig RØD: FEJLET (2 fejl, 16 adv.), de samme 2 Minkøbmand-fejl (minkoebmand-10 487 kr, -13 503,5 kr). Årsagen er tilbudsrutinens data, ikke en sammenlægning; ingen tilbagerulning. regression BESTÅET. Chromium-testene er kørt i denne session. HELBRED GRØN (07:09 UTC, main 6a66d2a; siden da kun ai/-filer). BROWSER GRØN (2026-12-18); skærmbilleder ikke åbnet i denne kørsel. Ingen nye eller ændrede grene siden kørsel 2: ai/2026-12-18-minkoebmand-andelaar er stadig 0b3944a (AFVIST, forsøg 1 af 3), ai/2026-12-18-seo-opskriftslinks er stadig 95c82b6 (venter på grøn main, procedural), ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Intet slået sammen, intet nyt afvist, ingen tilbagerulning.
+
 **Sidst kontrolleret: 2026-12-18, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright 1.66.0 lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-18-minkoebmand-andelaar.)
 - **main c888d5a er stadig RØD: FEJLET (2 fejl, 15 adv.).** Det er de samme 2 Minkøbmand-fejl som i kørsel 1. Årsagen er tilbudsrutinens data, ikke en sammenlægning. Ingen tilbagerulning. regression BESTÅET.
 - HELBRED GRØN (06:55 UTC). BROWSER GRØN (2026-12-18). Udgivet retter.json er identisk med main (curl, sw.js v6). Ingen ændringer er udgivet uden kontrol.
