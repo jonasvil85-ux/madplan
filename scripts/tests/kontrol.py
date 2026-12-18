@@ -129,7 +129,17 @@ if opskr:
         if mangler_sitemap: fejl.append(f'{len(mangler_sitemap)} opskriftssider mangler i sitemap.xml: ' + '; '.join(mangler_sitemap[:3]))
         if gammel_tekst: fejl.append(f'{len(gammel_tekst)} opskriftssider har ikke den ærlige tilbudsblok (kør scripts/byg_sider.py): ' + '; '.join(gammel_tekst[:3]))
         if ugyldig: fejl.append(f'{len(ugyldig)} opskriftssider har ugyldig Recipe-JSON-LD: ' + '; '.join(ugyldig[:3]))
-        if not (mangler_side or mangler_sitemap or ugyldig or gammel_tekst or forkert or foraeldrelose): ok.append(f'{len(opskr["opskrifter"])} opskriftssider i orden')
+        # Interne links (SEO): forsiden -> oversigten, hver opskriftsside -> forsiden og oversigten, robots.txt -> sitemap
+        uden_links = []
+        for o in opskr['opskrifter']:
+            sti = f'opskrift/{byg_sider.slug(o["navn"])}/index.html'
+            if not os.path.exists(os.path.join(ROD, sti)): continue
+            t = laes(sti)
+            if not ('class="spor"' in t and 'href="/"' in t and 'href="/opskrifter/"' in t): uden_links.append(o['navn'])
+        if uden_links: fejl.append(f'{len(uden_links)} opskriftssider mangler brødkrumme/link til forsiden eller /opskrifter/ (kør scripts/byg_sider.py): ' + '; '.join(uden_links[:3]))
+        if 'href="/opskrifter/"' not in laes('index.html'): fejl.append('forsiden linker ikke til /opskrifter/')
+        if not re.search(r'(?im)^Sitemap:\s*https?://\S+/sitemap\.xml\s*$', laes('robots.txt')): fejl.append('robots.txt mangler Sitemap-linjen')
+        if not (mangler_side or mangler_sitemap or ugyldig or gammel_tekst or forkert or foraeldrelose or uden_links): ok.append(f'{len(opskr["opskrifter"])} opskriftssider i orden')
     except FileNotFoundError:
         fejl.append('sitemap.xml mangler')
 
