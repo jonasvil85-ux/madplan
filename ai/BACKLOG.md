@@ -121,6 +121,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Hvorfor: Google finder siderne via links; kun sitemap giver svag indeksering.
   Accept: (1) link fra forsiden, (2) brødkrumme/tilbage-link på alle 193 sider, (3) robots.txt indeholder Sitemap-linjen, (4) kontrollen tjekker (2) og (3), (5) ingen priser på siderne.
   Ikke-mål: ændre appen eller prisberegningen.
+  KONTROL 2026-12-18: ai/2026-12-18-seo-opskriftslinks (95c82b6) opfylder accept (1)–(5), men er AFVIST procedural (tæller ikke), fordi kontrollen er rød på grund af main's Minkøbmand-fejl. Den slås sammen uændret, når main er grøn.
 - [ ] [SEO] [A] Opskriftssider: titler under 60 tegn og beskrivelser 70–160 tegn (SEO/vækst 2026-11-19, uge 47)
   Krav: byg-scriptet (`scripts/byg_sider.py`) skriver titler på formen "Navn | Måltidsjagten" (eller kortere), højst 60 tegn, og beskrivelser på 70–160 tegn. Bevar unikke titler og beskrivelser.
   Hvorfor: 171 af 193 titler er over 60 tegn (længste 99), og 13 beskrivelser er under 70, så søgeresultater afkortes. Effekten på placering er en hypotese; ingen placering lovet.

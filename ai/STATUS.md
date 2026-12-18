@@ -1,5 +1,25 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-18, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright 1.66.0 lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-18-seo-opskriftslinks.)
+- **main c403e8d er RØD: FEJLET (2 fejl, 15 adv.).** minkoebmand-10 koster 487 kr og minkoebmand-13 koster 503,5 kr, begge over 450 kr.
+  - Årsagen er tilbudsrutinens 4a9b80a (uge 52), ikke en sammenlægning. Derfor er der ingen tilbagerulning.
+  - HASTER-kravet står øverst i backloggen.
+- Disse er BESTÅET: regression, regression.js, budget, sammenlign og sammenlign_browser.
+- HELBRED GRØN (05:14 UTC). BROWSER GRØN (2026-12-18); mob_1_forside er åbnet og ser normal ud.
+- Udgivet retter.json er identisk med main (curl, sw.js v6).
+- **Udgivet uden kontrol:** 4a9b80a ændrede scripts/byg_retter.py (klasse H, `hamburger(?!ryg)`). Jeg har efterprøvet den, og den HOLDER:
+  - Den lader kun Menys bacon-tilbud M82 (meny-34) igennem. Retten blev før fejlagtigt stoppet som færdigvare.
+  - Genbygningen er identisk (292 vt), og regression er BESTÅET.
+  - Rød-hold af regexen er OK. Lille hul: "hamburgerrygsalat" passerer.
+  - Ingen tilbagerulning.
+
+**ai/2026-12-18-seo-opskriftslinks (95c82b6, klasse A, kun test, [SEO] forsiden linker til opskriftssiderne) AFVIST – procedural, tæller ikke.**
+- Kontrollen er FEJLET på grenen, men kun med main's 2 Minkøbmand-fejl. Grenen giver ingen nye fejl.
+- Accept (1)–(5) er opfyldt. Rød-hold: 3 af 4 forsøg fanges. Det fjerde fanges ikke: en brødkrumme uden links, når siden har links andre steder. Det er en anbefaling, ikke et krav. Revert-prøven er OK.
+- Grenen skal ikke ændres. Den slås sammen uændret, så snart main er grøn og en ny kontrol på grenen er BESTÅET.
+
+Intet er slået sammen, og der er ingen tilbagerulning. ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Se ai/rapporter/2026-12-18-kontrol.md.
+
 **Sidst kontrolleret: 2026-12-17, kørsel 3** (ca. 09:10 UTC, sky, planlagt). main 73101eb BESTÅET (0 fejl, 15 adv.). Sidefodens Chromium-test er IKKE kørt, fordi Python-Playwright mangler i sessionen. regression BESTÅET. HELBRED GRØN (07:01 UTC, main ee6ac99; siden da kun ai/-filer ændret). BROWSER GRØN (2026-12-17); skærmbilleder ikke åbnet i denne kørsel. Dagens sammenlægning ef2e379 og 3501688 (12-16) giver ingen grund til tilbagerulning. Ingen nye eller ændrede grene: ai/2026-12-17-ux (6b6219c) er stadig lukket som dublet, og ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Intet nyt forsøg er talt. Intet slået sammen, intet afvist, ingen tilbagerulning.
 
 **Sidst kontrolleret: 2026-12-17, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node; node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-17-ux.)
