@@ -139,9 +139,10 @@
     {
       "som": "Andelår i fad med æbler, svesker og kartofler",
       "tilbud": {
-        "Julius ferske andelår": [
-          "X15"
-        ],
+        "Julius ferske andelår": {
+          "tilbud": [],
+          "maengde": 2
+        },
         "æbler": [
           "X7"
         ],
@@ -187,9 +188,10 @@
     {
       "som": "Sprøde andelår med flødekartofler og rødkål",
       "tilbud": {
-        "ferske andelår": [
-          "X15"
-        ],
+        "ferske andelår": {
+          "tilbud": [],
+          "maengde": 2
+        },
         "kartofler": [
           "X12"
         ],
@@ -4108,9 +4110,7 @@
           800,
           "g",
           0,
-          [
-            "X15"
-          ]
+          []
         ],
         [
           "rødkål",
