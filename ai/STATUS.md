@@ -1,5 +1,18 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-18, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright 1.66.0 lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-18-minkoebmand-andelaar.)
+- **main c888d5a er stadig RØD: FEJLET (2 fejl, 15 adv.).** Det er de samme 2 Minkøbmand-fejl som i kørsel 1. Årsagen er tilbudsrutinens data, ikke en sammenlægning. Ingen tilbagerulning. regression BESTÅET.
+- HELBRED GRØN (06:55 UTC). BROWSER GRØN (2026-12-18). Udgivet retter.json er identisk med main (curl, sw.js v6). Ingen ændringer er udgivet uden kontrol.
+
+**ai/2026-12-18-minkoebmand-andelaar (0b3944a, klasse A, [DATA] HASTER Minkøbmand-andelår) AFVIST – indholdsfejl, forsøg 1 af 3.**
+- Kontrollen er BESTÅET på grenen (0 fejl, 13 adv., alle Chromium-tests er kørt). Genbygningen er identisk (292 vt).
+- Ugeforslag og indkøbslister er identiske i alle 9 butikker, målt på live-data.
+- Fejl 1: minkoebmand-69 viser stadig "Julius Andebryststeg 110 kr" på indkøbslisten. Årsagen er typekoblingen `ty: and`, som virker selv om `tilbud` er tom. Kortet viser 113 kr, men listen koster ca. 154 kr.
+- Fejl 2: minkoebmand-10 og -13 regner 4 friske andelår til 40 kr. Det er billigere end ugens billigste tilbud (Netto 25 kr pr. stk.). Kortet viser 87 og 103,50 kr, men listen koster ca. 159 og 158 kr.
+- Forslag: fjern de tre retter (så har Minkøbmand 68 retter), eller giv dem en ærlig grampris uden typekoblingen `and`.
+
+ai/2026-12-18-seo-opskriftslinks (95c82b6) er uændret og venter, indtil main er grøn (procedural, tæller ikke). ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Intet er slået sammen, og der er ingen tilbagerulning. Se ai/rapporter/2026-12-18-kontrol.md, kørsel 2.
+
 **Sidst kontrolleret: 2026-12-18, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright 1.66.0 lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-18-seo-opskriftslinks.)
 - **main c403e8d er RØD: FEJLET (2 fejl, 15 adv.).** minkoebmand-10 koster 487 kr og minkoebmand-13 koster 503,5 kr, begge over 450 kr.
   - Årsagen er tilbudsrutinens 4a9b80a (uge 52), ikke en sammenlægning. Derfor er der ingen tilbagerulning.
