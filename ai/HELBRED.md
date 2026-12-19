@@ -1,6 +1,6 @@
 # Helbred for den udgivne side
 
-Sidst tjekket: 2026-12-19 12:24 UTC · main: 7ed5b88
+Sidst tjekket: 2026-12-19 19:08 UTC · main: d027c88
 
 **Resultat: GRØN**
 
