@@ -1,5 +1,25 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-19, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright 1.66.1 lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-19-minkoebmand-andelaar.)
+- **main er GRØN igen.** Før var main f31237f FEJLET (2 fejl: de samme Minkøbmand-andelår). Efter er main 432adf1: **BESTÅET (0 fejl, 14 adv.)**. Disse er også BESTÅET: regression, budget, sammenlign og sammenlign_browser.
+- HELBRED GRØN (05:23 UTC). BROWSER GRØN (2026-12-19). Skærmbilleder er ikke åbnet. Udgivet retter.json er identisk med main 70f297d (curl, sw.js v6).
+- **Udgivet uden kontrol:** d5b832c (tilbudsrutinen) ændrede `scripts/bibliotek_typer.py`: typen `and` udelukker nu `bistronne|dyb-frost`. Den er efterprøvet som H og HOLDER: kun rutinens hjælpescripts bruger den, den kobler færre varer, og den 3 kg frosne pekingand var ikke andebryst. Ingen tilbagerulning.
+
+**ai/2026-12-19-minkoebmand-andelaar (3def977, klasse A, [DATA] HASTER Minkøbmand-andelår) SLÅET SAMMEN** (merge 70f297d; rul tilbage med `git revert -m 1 70f297d`).
+- Grenen fjerner minkoebmand-10 og -13. Minkøbmand har nu 69 retter, og den dyreste koster 383,95 kr.
+- Accept (1)–(5) er opfyldt.
+- Genbygningen er identisk (278 vt). Retter sammenlignet på navn: kun de 2 er fjernet.
+- Egen før/efter for alle 9 butikker (ugepris 2+2/2+0, ugeforslag og indkøbsliste) er identisk.
+- Id-forskydningen er uskadelig, fordi favoritter og den gemte plan gemmes på navn.
+- Revert-prøven er OK. Lille formfejl: filens afsluttende linjeskift er fjernet.
+- Til brugerprøve: nej.
+
+**ai/2026-12-18-seo-opskriftslinks (95c82b6, klasse A, kun test) SLÅET SAMMEN** (merge 432adf1; rul tilbage med `git revert -m 1 432adf1`). Grenen er uændret siden godkendelsen 12-18. Kontrollen er BESTÅET oven på den grønne main, rød-hold af robots.txt er OK, og revert-prøven er OK. Til brugerprøve: nej.
+
+**ai/2026-12-18-minkoebmand-andelaar (0b3944a) er LUKKET SOM AFLØST** af 12-19-grenen (procedural). ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Ingen tilbagerulning.
+
+**Til Ejeren:** minkoebmand-67 "Andelår i ovn" er stadig koblet til X15 Andebryststeg/Landand. Det er en ældre fejl på main og bør blive et lille DATA-krav. Se ai/rapporter/2026-12-19-kontrol.md.
+
 **Sidst kontrolleret: 2026-12-18, kørsel 3** (ca. 09:06 UTC, sky, planlagt). main 753b790 er stadig RØD: FEJLET (2 fejl, 16 adv.), de samme 2 Minkøbmand-fejl (minkoebmand-10 487 kr, -13 503,5 kr). Årsagen er tilbudsrutinens data, ikke en sammenlægning; ingen tilbagerulning. regression BESTÅET. Chromium-testene er kørt i denne session. HELBRED GRØN (07:09 UTC, main 6a66d2a; siden da kun ai/-filer). BROWSER GRØN (2026-12-18); skærmbilleder ikke åbnet i denne kørsel. Ingen nye eller ændrede grene siden kørsel 2: ai/2026-12-18-minkoebmand-andelaar er stadig 0b3944a (AFVIST, forsøg 1 af 3), ai/2026-12-18-seo-opskriftslinks er stadig 95c82b6 (venter på grøn main, procedural), ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Intet slået sammen, intet nyt afvist, ingen tilbagerulning.
 
 **Sidst kontrolleret: 2026-12-18, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright 1.66.0 lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-18-minkoebmand-andelaar.)
