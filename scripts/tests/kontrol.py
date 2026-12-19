@@ -129,6 +129,19 @@ if opskr:
         if mangler_sitemap: fejl.append(f'{len(mangler_sitemap)} opskriftssider mangler i sitemap.xml: ' + '; '.join(mangler_sitemap[:3]))
         if gammel_tekst: fejl.append(f'{len(gammel_tekst)} opskriftssider har ikke den ærlige tilbudsblok (kør scripts/byg_sider.py): ' + '; '.join(gammel_tekst[:3]))
         if ugyldig: fejl.append(f'{len(ugyldig)} opskriftssider har ugyldig Recipe-JSON-LD: ' + '; '.join(ugyldig[:3]))
+        # SEO: titel højst 60 tegn, beskrivelse 70-160 tegn, ingen dubletter (opskriftssider)
+        titler, beskrs, seo_fejl = {}, {}, []
+        for m in sorted(os.listdir(os.path.join(ROD, 'opskrift'))):
+            sti = f'opskrift/{m}/index.html'
+            if not os.path.exists(os.path.join(ROD, sti)): continue
+            h = laes(sti)
+            mt, mb = re.search(r'<title>(.*?)</title>', h), re.search(r'<meta name="description" content="(.*?)">', h)
+            if not mt or not mb: seo_fejl.append(f'{m}: mangler title eller description'); continue
+            if len(mt.group(1)) > 60: seo_fejl.append(f'{m}: titel {len(mt.group(1))} tegn (højst 60)')
+            if not 70 <= len(mb.group(1)) <= 160: seo_fejl.append(f'{m}: beskrivelse {len(mb.group(1))} tegn (70-160)')
+            if titler.setdefault(mt.group(1), m) != m: seo_fejl.append(f'{m}: samme titel som {titler[mt.group(1)]}')
+            if beskrs.setdefault(mb.group(1), m) != m: seo_fejl.append(f'{m}: samme beskrivelse som {beskrs[mb.group(1)]}')
+        if seo_fejl: fejl.append(f'{len(seo_fejl)} opskriftssider med dårlig titel/beskrivelse (kør scripts/byg_sider.py): ' + '; '.join(seo_fejl[:3]))
         if not (mangler_side or mangler_sitemap or ugyldig or gammel_tekst or forkert or foraeldrelose): ok.append(f'{len(opskr["opskrifter"])} opskriftssider i orden')
     except FileNotFoundError:
         fejl.append('sitemap.xml mangler')
