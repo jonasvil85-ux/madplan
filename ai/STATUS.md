@@ -1,5 +1,22 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-19, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright 1.66.1 lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-19-seo-titler.)
+- main 9d217f2 er GRØN: BESTÅET (0 fejl, 14 adv.), og regression er BESTÅET.
+- HELBRED GRØN (07:03 UTC). BROWSER GRØN. Skærmbilleder er ikke åbnet.
+- Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-19-seo-titler (d99c709, klasse H fordi den rører byg_sider.py, [SEO] titler ≤60 og beskrivelser 70–160) AFVIST – procedural, tæller ikke.**
+- (1) Grenen har merge-konflikt med main i scripts/tests/kontrol.py. Den støder sammen med SEO-link-kontrollen fra 432adf1. Rebase, og behold begge kontroller. OK-linjen skal også tage `seo_fejl` med.
+- (2) Før/efter-tabellen for alle 9 butikker mangler (H-punkt 2). Jeg har målt den selv: regression.js er byte-identisk, så alt er uændret.
+- (3) Revert-prøven er ikke mulig, før konflikten er løst.
+- Indholdet er godkendt i en samlet arbejdskopi:
+  - Kontrollen er BESTÅET (0 fejl, 14 adv.), og regression, budget, sammenlign og sammenlign_browser er BESTÅET.
+  - Genbygningen er identisk.
+  - Siderne har 193 titler, den længste på 60 tegn, og beskrivelser på 70–150 tegn uden dubletter.
+  - Rød-hold er OK.
+- Indholdet skal ikke ændres. Ret kun (1) og (2), så slås grenen sammen uden et nyt forsøg.
+- Se ai/rapporter/2026-12-19-kontrol.md, kørsel 2.
+
 **Sidst kontrolleret: 2026-12-19, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright 1.66.1 lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-19-minkoebmand-andelaar.)
 - **main er GRØN igen.** Før var main f31237f FEJLET (2 fejl: de samme Minkøbmand-andelår). Efter er main 432adf1: **BESTÅET (0 fejl, 14 adv.)**. Disse er også BESTÅET: regression, budget, sammenlign og sammenlign_browser.
 - HELBRED GRØN (05:23 UTC). BROWSER GRØN (2026-12-19). Skærmbilleder er ikke åbnet. Udgivet retter.json er identisk med main 70f297d (curl, sw.js v6).

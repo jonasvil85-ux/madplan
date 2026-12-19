@@ -123,6 +123,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Ikke-mål: ændre appen eller prisberegningen.
   KONTROL 2026-12-18: ai/2026-12-18-seo-opskriftslinks (95c82b6) opfylder accept (1)–(5), men er AFVIST procedural (tæller ikke), fordi kontrollen er rød på grund af main's Minkøbmand-fejl. Den slås sammen uændret, når main er grøn.
 - [ ] [SEO] [A] Opskriftssider: titler under 60 tegn og beskrivelser 70–160 tegn (SEO/vækst 2026-11-19, uge 47)
+  KONTROL 2026-12-19 kørsel 2: ai/2026-12-19-seo-titler (d99c709) er AFVIST, procedural, tæller ikke. Klassen er H, fordi den rører byg_sider.py. Grenen har merge-konflikt i kontrol.py med 432adf1 (rebase og behold begge kontroller), og før/efter-tabellen for 9 butikker mangler i rapporten. Indholdet opfylder accept (1), (2), (3) og (5). Se ai/rapporter/2026-12-19-kontrol.md.
   Krav: byg-scriptet (`scripts/byg_sider.py`) skriver titler på formen "Navn | Måltidsjagten" (eller kortere), højst 60 tegn, og beskrivelser på 70–160 tegn. Bevar unikke titler og beskrivelser.
   Hvorfor: 171 af 193 titler er over 60 tegn (længste 99), og 13 beskrivelser er under 70, så søgeresultater afkortes. Effekten på placering er en hypotese; ingen placering lovet.
   Accept: (1) alle 193 titler ≤ 60 tegn, alle beskrivelser 70–160 tegn, (2) ingen dubletter af titel eller beskrivelse, (3) kontrollen tjekker (1) og (2), (4) `kontrol.py` BESTÅET, (5) ingen priser og ingen opfundet tekst på siderne.
