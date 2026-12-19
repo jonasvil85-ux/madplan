@@ -35,6 +35,29 @@ def ingrediens(i):
     return f'{tal(m)} {enh} {n}'
 
 
+def lav_titel(navn):
+    """Titel til <title>: 'Navn | Måltidsjagten' (højst 60 tegn). Er navnet for langt, bruges navnet alene; er det over 60, afkortes det ved et ord."""
+    for t in (f'{navn} | Måltidsjagten', navn):
+        if len(t) <= 60:
+            return t
+    ord_ = navn.split(' ')
+    while ord_ and len(' '.join(ord_)) > 59:
+        ord_.pop()
+    while len(ord_) > 1 and ord_[-1].rstrip(',') in ('og', 'med', 'i', 'af', 'små', 'til', 'på'):
+        ord_.pop()
+    return ' '.join(ord_).rstrip(',') + '…'
+
+
+def lav_beskrivelse(tekst, tid):
+    """Metabeskrivelse på 70-160 tegn: rettens egen tekst + tid; for lang tekst udelades 'til 4 personer'; for kort tekst tilføjes en fast, sand sætning."""
+    b = f"{tekst} {tid} min. til 4 personer."
+    if len(b) > 160:
+        b = f"{tekst} {tid} min."
+    if len(b) < 70:
+        b += ' Opskrift med ingredienser og fremgangsmåde.'
+    return b
+
+
 def esc(t):
     return html.escape(str(t), quote=True)
 
@@ -135,7 +158,7 @@ def main():
         start = sum(1 for x in idx if x.lower() < o['navn'].lower())
         valgte = [lignende[(start + k) % len(lignende)] for k in range(min(4, len(lignende)))]
         ings = [ingrediens(i) for i in o['ingredienser']]
-        beskr = f"{o['beskrivelse']} {o['tid_minutter']} min. til 4 personer."
+        beskr = lav_beskrivelse(o['beskrivelse'], o['tid_minutter'])
         ld_recipe = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': o['navn'], 'description': o['beskrivelse'], 'inLanguage': 'da',
                      'author': {'@type': 'Organization', 'name': 'Måltidsjagten', 'url': BASE + '/'}, 'recipeYield': '4 portioner',
                      'totalTime': f"PT{o['tid_minutter']}M", 'recipeCategory': 'Aftensmad', 'recipeCuisine': koek,
@@ -167,7 +190,7 @@ def main():
 <ul class="net">{''.join(f'<li><a href="/opskrift/{slugs[x["navn"]]}/">' + (f'<img src="/{esc(x["billede"])}" alt="" loading="lazy" width="720" height="540">' if x.get('billede') else '') + f'<span>{esc(x["navn"])}</span></a></li>' for x in valgte)}</ul>"""
         ud = os.path.join(ROD, 'opskrift', s)
         os.makedirs(ud, exist_ok=True)
-        open(os.path.join(ud, 'index.html'), 'w', encoding='utf-8', newline='\n').write(side(f"{o['navn']} – opskrift til 4 | Måltidsjagten", beskr, kanon, indhold, [ld_recipe, bread], img))
+        open(os.path.join(ud, 'index.html'), 'w', encoding='utf-8', newline='\n').write(side(lav_titel(o['navn']), beskr, kanon, indhold, [ld_recipe, bread], img))
     # oversigten
     grupper = {}
     for o in sorteret:
