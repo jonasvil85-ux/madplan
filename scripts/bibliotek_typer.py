@@ -31,7 +31,7 @@ TYPER = {
     'tun':           (r'\btun\b', r''),
     'chorizo':       (r'chorizo', r''),
     # Nye typer (bibliotek_5): varer, der ofte er på tilbud, men som biblioteket manglede opskrifter til
-    'and':           (r'andebryst|andelår|berberi|pekingand|peking and|frilandsand|fritgående and|canette|(?<![a-zæøå])and$', r'^hel and|menu|pålæg|paté|pate|sandwich|leverpostej|sauce|chips|spyd|confit'),
+    'and':           (r'andebryst|andelår|berberi|pekingand|peking and|frilandsand|fritgående and|canette|(?<![a-zæøå])and$', r'^hel and|menu|pålæg|paté|pate|sandwich|leverpostej|sauce|chips|spyd|confit|bistronne|dyb-frost'),
     'osso_buco':     (r'osso buco', r''),
     'kalvegryde':    (r'kalvegrydesteg|grydesteg.{0,20}kalv|kalv.{0,20}grydesteg|kalvekød i tern|kalv.{0,12}tern|kalveskank|kalvekølle|kalvebov|kalvecuvette', r'hakket|pålæg|leverpostej|osso'),
     'kalvekotelet':  (r'kalvekotelet|kalveculotte|kalvefilet|kalvemørbrad|kalveentrecote|koteletter af dansk kalv|koteletter af kalv', r'paneret|wiener|pålæg'),
