@@ -147,12 +147,24 @@ def daekning(t, maengde, enhed):
 FORBUDTE_PAR = {'ris': 'kiks'}
 FORBUDT_SUFFIKS = r'(?:nud(?:el|len|ler|lerne)|papir[a-zæøå]*|otto[a-zæøå]*)?'
 
+# Kræv-par: (ingrediensord, ord tilbuddets titel SKAL indeholde som helt ord). "andelår" må ikke kobles til and, andebryst eller pekingand (andelår-fejlen, 2026-12).
+KRAEVER_ORD = {'andelår': 'andelår'}
+
 
 def forbudt_par(ingrediens, titel):
     """Returnerer (ingrediensord, titelord), hvis koblingen ingrediens -> tilbudstitel er et forbudt par, ellers None."""
     ing, tit = ingrediens.lower(), titel.lower()
     for ord_i, ord_t in FORBUDTE_PAR.items():
         if re.search(r'(?<![a-zæøå])(?:[a-zæøå]*(?<!g))?' + re.escape(ord_i) + FORBUDT_SUFFIKS + r'(?![a-zæøå])', ing) and ord_t in tit and ord_t not in ing:
+            return ord_i, ord_t
+    return None
+
+
+def mangler_krav(ingrediens, titel):
+    """Returnerer (ingrediensord, kravord), hvis ingrediensen kræver et ord, som tilbudstitlen ikke indeholder som helt ord, ellers None."""
+    ing, tit = ingrediens.lower(), titel.lower()
+    for ord_i, ord_t in KRAEVER_ORD.items():
+        if re.search(r'(?<![a-zæøå])' + re.escape(ord_i) + r'(?![a-zæøå])', ing) and not re.search(r'(?<![a-zæøå])' + re.escape(ord_t) + r'(?:e|ene|en|et)?(?![a-zæøå])', tit):
             return ord_i, ord_t
     return None
 
@@ -283,6 +295,10 @@ def main():
                     fp = forbudt_par(d['navn'], alle[t]['navn'])
                     if fp:
                         fejl.append(f"{butik}: '{r['navn']}' kobler '{d['navn']}' til {t} ({alle[t]['navn'][:50]}) – forbudt par ('{fp[0]}' må ikke kobles til '{fp[1]}')")
+                for t in d['tilbud']:  # kræv-par: ingrediensen må kun kobles til et tilbud, der nævner varen som helt ord
+                    mk = mangler_krav(d['navn'], alle[t]['navn'])
+                    if mk:
+                        fejl.append(f"{butik}: '{r['navn']}' kobler '{d['navn']}' til {t} ({alle[t]['navn'][:50]}) – tilbuddet nævner ikke '{mk[1]}'")
                 for t in d['tilbud'][:1]:  # det første tilbud er det, retten prissættes efter
                     dk = daekning(alle[t], d['maengde'], d['enhed'])
                     if dk is not None and dk < MIN_DAEKNING:
