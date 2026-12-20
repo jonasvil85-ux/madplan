@@ -67,6 +67,18 @@ tjek('risengrød/risalamande er ikke ris-ingredienser (ingen falsk alarm)', b.fo
 tjek('riskiks mod riskiks accepteres (ingrediensen er selv kiks)', b.forbudt_par('riskiks', R101) is None)
 tjek('æøå i navne giver ikke crash', b.forbudt_par('ærter og løg', 'Grønne ærter åben æske') is None)
 tjek('tom ingrediens', b.forbudt_par('', R101) is None)
+# 6b. Kræv-par: andelår må kun kobles til et tilbud, der selv nævner andelår som helt ord (rød-hold: and/andebryst/pekingand afvises)
+tjek('andelår mod "Julius Fersk andelår" accepteres', b.mangler_krav('andelår', 'Julius Fersk andelår') is None)
+tjek('ferske andelår mod "BUTCHER\'S Andelår" accepteres', b.mangler_krav('ferske andelår', "BUTCHER'S Andelår") is None)
+tjek('andelår mod "Landand eller Andebryststeg" afvises', b.mangler_krav('andelår', 'Anton Landand eller Julius Andebryststeg') == ('andelår', 'andelår'))
+tjek('andelår mod pekingand afvises', b.mangler_krav('andelår', 'Oscar hel fersk pekingand') is not None)
+tjek('Julius ferske andelår mod andebryst (MED SKIND) afvises', b.mangler_krav('Julius ferske andelår', 'FERSK FRITGÅENDE JULIANE ANDEBRYST MED SKIND') is not None)
+tjek('ANDELÅR med stort accepteres', b.mangler_krav('ANDELÅR', 'FRITGÅENDE ANDELÅR 4 stk') is None)
+tjek('andelårene (bestemt flertal) i titel accepteres', b.mangler_krav('andelår', 'Andelårene fra Gårdbutikken') is None)
+tjek('and rammes ikke af kravet', b.mangler_krav('and', 'Landand') is None)
+tjek('tom ingrediens og tom titel giver ingen crash', b.mangler_krav('', '') is None and b.mangler_krav('andelår', '') is not None)
+tjek('æøå: "ærter og andelår" mod "Grønne ærter" afvises', b.mangler_krav('ærter og andelår', 'Grønne ærter') is not None)
+
 # 7. Ingen ingrediens i den byggede retter.json er koblet til et forbudt par (tjekker de rigtige data)
 import json
 sti = os.path.join(ROD, 'retter.json')
@@ -79,6 +91,8 @@ if os.path.exists(sti):
                 for t in i['tilbud']:
                     fp = b.forbudt_par(i['navn'], bd['tilbud'][t]['navn']) if t in bd['tilbud'] else None
                     tjek(f"{bk}: '{r['navn']}' kobler '{i['navn']}' til {t} – forbudt par", fp is None)
+                    mk = b.mangler_krav(i['navn'], bd['tilbud'][t]['navn']) if t in bd['tilbud'] else None
+                    tjek(f"{bk}: '{r['navn']}' kobler '{i['navn']}' til {t} – tilbuddet mangler kravordet", mk is None)
 
 if fejl:
     print('DÆKNING: FEJLET – ' + '; '.join(fejl)); sys.exit(1)
