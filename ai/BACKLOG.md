@@ -7,7 +7,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
 
 ## Åbne krav
 
-- [ ] [DATA] [A] Andelår må ikke vises som and-tilbud: minkoebmand-67 og Spar (Ejer 2026-12-20; samler den ældre Spar-post nedenfor og Kontrollantens note 2026-12-19)
+- [ ] [DATA] [A] Andelår må ikke vises som and-tilbud: minkoebmand-67 og Spar (Ejer 2026-12-20; samler den ældre Spar-post nedenfor og Kontrollantens note 2026-12-19) (AFVIST 2026-12-20 kørsel 1 af kontrollanten, forsøg 1 af 3: ai/2026-12-20-andelaar ac13846 – `ty: and` står stadig på de tømte ingredienser, så indkøbslisten viser and-tilbud som andelår for spar-38, minkoebmand-67, bilka-31 og meny-49; biblioteksopskriften "Andelår i ovn" er stadig koblet til and/andebryst; før/efter for alle 9 butikker mangler (H, procedural); se ai/rapporter/2026-12-20-kontrol.md)
   Krav: "Andelår i ovn" i Minkøbmand (minkoebmand-67) er stadig koblet til X15 "Andebryststeg/Landand", og Spar-andelår har haft samme fejl. Ingen ret må vise et and-tilbud som andelår på indkøbslisten; ellers normalpris.
   Hvorfor: forkert vare og pris på listen koster tillid (pris- og mængdefejl er værre end manglende funktioner).
   Accept: (1) ingen ret i nogen butik kobler en ingrediens til et tilbud, hvis tilbudstekst ikke indeholder varen som helt ord ("and" må ikke godkende "andelår"); (2) kontrol.py BESTÅET; (3) før/efter for Minkøbmand og Spar i rapporten; (4) regression uændret for øvrige butikker; (5) byggerækkefølge byg_retter.py -> byg_opskrifter.py fulgt.
