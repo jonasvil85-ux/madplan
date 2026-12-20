@@ -7,6 +7,18 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
 
 ## Åbne krav
 
+- [ ] [DATA] [A] Andelår må ikke vises som and-tilbud: minkoebmand-67 og Spar (Ejer 2026-12-20; samler den ældre Spar-post nedenfor og Kontrollantens note 2026-12-19)
+  Krav: "Andelår i ovn" i Minkøbmand (minkoebmand-67) er stadig koblet til X15 "Andebryststeg/Landand", og Spar-andelår har haft samme fejl. Ingen ret må vise et and-tilbud som andelår på indkøbslisten; ellers normalpris.
+  Hvorfor: forkert vare og pris på listen koster tillid (pris- og mængdefejl er værre end manglende funktioner).
+  Accept: (1) ingen ret i nogen butik kobler en ingrediens til et tilbud, hvis tilbudstekst ikke indeholder varen som helt ord ("and" må ikke godkende "andelår"); (2) kontrol.py BESTÅET; (3) før/efter for Minkøbmand og Spar i rapporten; (4) regression uændret for øvrige butikker; (5) byggerækkefølge byg_retter.py -> byg_opskrifter.py fulgt.
+  Ikke-mål: ugeforslagets beregning, andre butikker.
+
+- [ ] [BACKEND] [H] Ugeforslaget må ikke blive en kartoffeluge (Ejer 2026-12-20, uge 51-gennemgang)
+  Krav: i dag indeholder 22 af 50 (Netto) til 57 af 88 (Lidl) retter kartofler; i de store butikker er det ca. 2 ud af 3. Ugeforslaget (2 voksne + 2 børn) skal højst have kartofler som hovedkulhydrat i 2 af 5-7 aftener og have mindst én fisk-, én kødfri og én ris/pasta-ret, hvor butikkens data tillader det.
+  Hvorfor: regler.md kræver spændende, forskellige retter og ingen uge med fire brune kartoffelretter.
+  Accept: (1) før/efter for alle 9 butikker: antal kartoffelretter pr. foreslået uge over mindst 20 simulerede uger (tal i rapporten); (2) ingen butik får en dyrere ugepris end i dag (regression/monotoni uændret eller bedre); (3) ugeforslaget er stadig deterministisk for samme input; (4) kontrol.py BESTÅET og regression.js BESTÅET; (5) tilbagerulning prøvet.
+  Ikke-mål: priser, mængder, indkøbslisten, nye retter.
+
 - [x] [DATA] [A] HASTER: main er rød – to Minkøbmand-andelårsretter koster over 450 kr efter uge 52-avisen (SLÅET SAMMEN 2026-12-19 af kontrollanten: ai/2026-12-19-minkoebmand-andelaar 3def977, merge 70f297d – retterne fjernet, main grøn igen; minkoebmand-67 "Andelår i ovn" er stadig koblet til X15 (ældre fejl, til Ejeren); se ai/rapporter/2026-12-19-kontrol.md) (Ejer 2026-12-18; syvende røde main af samme type: 12-03, 12-04, 12-11, 12-12, 12-13, 12-17, 12-18) (AFVIST 2026-12-18 kørsel 2 af kontrollanten, forsøg 1 af 3: ai/2026-12-18-minkoebmand-andelaar 0b3944a – minkoebmand-69 viser stadig X15 "Julius Andebryststeg" på indkøbslisten via typen `and`, og -10/-13 prissætter 4 friske andelår til 40 kr (kort 87/103,50 kr, liste ca. 159/158 kr); se ai/rapporter/2026-12-18-kontrol.md, kørsel 2)
   Krav: "Andelår i fad med æbler, svesker og kartofler" (minkoebmand-10, 487 kr) og "Sprøde andelår med flødekartofler og rødkål" (minkoebmand-13, 503,50 kr) skal ned under 450 kr for hele retten, eller udgå. Begge bruger 4 pakker andelår (tilbud X15), som uge 52-avisen har gjort dyrere. Foretræk at rette mængden/pakkeantallet til det, en familie på 4 faktisk skal bruge (ærligt, ikke kunstigt lavt); ellers fjern retten og lav en billigere and- eller helligdagsret af ugens tilbud.
   Hvorfor: `kontrol.py` slutter FEJLET (2 fejl, 16 advarsler) på main efter tilbudsrutinens commit 4a9b80a (uge 52, 2026-12-18); en rød main kan blokere alle sammenlægninger. Udgivet side er grøn (Vagtpost 05:14, Browser-QA grøn), så brugerne ser ikke fejlen, men "Vælg selv" holder retterne ude.
