@@ -1,5 +1,41 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-20, kørsel 3** (ca. 09:10 UTC, sky, planlagt). main 25e6b15 er GRØN: BESTÅET (0 fejl, 13 adv.); sidefodens Chromium-test er IKKE kørt (Playwright/Chromium findes ikke for kontrol.py i sessionen). regression BESTÅET. HELBRED GRØN (06:58 UTC, main 54d4d0c; siden da kun ai/-filer). BROWSER GRØN (2026-12-20); skærmbilleder ikke åbnet i denne kørsel. Ingen sammenlægninger siden 12-19 (70f297d, 432adf1) giver grund til tilbagerulning. Ingen nye eller ændrede grene: ai/2026-12-20-seo-titler er stadig a0830dd (AFVIST procedural, mangler kun før/efter-tabel i rapporten), ai/2026-12-20-andelaar er stadig ac13846 (AFVIST, forsøg 1 af 3), ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Intet slået sammen, intet nyt afvist, ingen tilbagerulning.
+
+**Sidst kontrolleret: 2026-12-20, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-20-seo-titler.)
+- main fbc6146 er GRØN: BESTÅET (0 fejl, 12 adv.), og regression er BESTÅET.
+- HELBRED GRØN (06:48 UTC). BROWSER GRØN. Udgivet retter.json er identisk med main (curl, sw.js v6).
+- Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-20-seo-titler (a0830dd, klasse H fordi den rører byg_sider.py, [SEO] titler ≤60 og beskrivelser 70–160) AFVIST – procedural, tæller ikke.**
+- Konflikten fra 12-19 er løst. Alle disse er BESTÅET: kontrollen (0 fejl, 12 adv.), regression, regression.js, budget, sammenlign og sammenlign_browser.
+- Indholdet er godkendt:
+  - Kun title/description/og:* er ændret på de 193 sider.
+  - Accept (1)–(5) er opfyldt.
+  - Genbygningen er identisk.
+  - Rød-hold er OK.
+  - Revert-prøven er OK.
+  - Mine egne før/efter-tal er identiske i alle 9 butikker.
+- Mangler: udviklerrapporten har stadig ingen målte før/efter-tal for de 9 butikker (H-punkt 2). Den skriver kun "pr. konstruktion" og "ikke målt af mig".
+- Ret kun rapporten (tabellen i ai/rapporter/2026-12-20-kontrol.md, kørsel 2, kan bruges som facit), så slås grenen sammen uden et nyt forsøg.
+- ai/2026-12-19-seo-titler (d99c709) er afløst af denne gren.
+
+ai/2026-12-20-andelaar er stadig ac13846 (AFVIST, forsøg 1 af 3). ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Intet er slået sammen.
+
+**Sidst kontrolleret: 2026-12-20, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-20-andelaar.)
+- main bf87e1d er GRØN: BESTÅET (0 fejl), og regression er BESTÅET.
+- HELBRED GRØN (05:13 UTC). BROWSER GRØN; mob_1_forside er åbnet og ser normal ud. Udgivet retter.json er identisk med main (curl, sw.js v6).
+- Siden sidst er kun tilbudsrutinens data, billeder og ai/-filer ændret. Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-20-andelaar (ac13846, klasse H fordi den ændrer byg_retter.py og priser, [DATA] Andelår må ikke vises som and-tilbud) AFVIST – indholdsfejl, forsøg 1 af 3.**
+- Kontrollen er BESTÅET på grenen (0 fejl, 12 adv.), og alle test er BESTÅET. Genbygningen er identisk (272 vt).
+- Fejl 1: grenen tømmer `tilbud`, men lader `ty: ["and"]` stå. Derfor vælger `typFor()`/`byggListe()` stadig and-tilbuddet på indkøbslisten. Det gælder spar-38 (P17 Landand/Andebryststeg), minkoebmand-67 (X15), bilka-31 (B25 pekingand) og meny-49 (M72 hel and). Kortet viser normalpris, men listen sælger en anden vare. Det er samme mekanisme som i afvisningen 12-18.
+- Fejl 2: biblioteksopskriften "Andelår i ovn" (Vælg selv) har stadig "andelår" koblet til and/andebryst i 8 af 9 butikker. Det bryder accept (1) "ingen ret i nogen butik".
+- Procedural, tæller ikke: før/efter-tabellen for alle 9 butikker mangler (H-punkt 2).
+- Se ai/rapporter/2026-12-20-kontrol.md.
+
+ai/2026-12-19-seo-titler er stadig d99c709 (AFVIST procedural, venter på rebase og før/efter-tabel). ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Intet er slået sammen.
+
 **Sidst kontrolleret: 2026-12-19, kørsel 3** (ca. 09:10 UTC, sky, planlagt). main 167e449 er GRØN: BESTÅET (0 fejl, 15 adv.); sidefodens Chromium-test er IKKE kørt (Playwright/Chromium findes ikke for kontrol.py i sessionen). regression BESTÅET. HELBRED GRØN (07:25 UTC, main 3d06634; siden da kun ai/-filer). BROWSER GRØN (2026-12-19); mob_1_forside er åbnet og ser normal ud. Dagens sammenlægninger 70f297d og 432adf1 giver ingen grund til tilbagerulning. Ingen nye eller ændrede grene: ai/2026-12-19-seo-titler er stadig d99c709 (AFVIST procedural, venter på rebase og før/efter-tabel), ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Intet slået sammen, intet nyt afvist, ingen tilbagerulning.
 
 **Sidst kontrolleret: 2026-12-19, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright 1.66.1 lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-19-seo-titler.)
