@@ -139,7 +139,20 @@ if opskr:
         if uden_links: fejl.append(f'{len(uden_links)} opskriftssider mangler brødkrumme/link til forsiden eller /opskrifter/ (kør scripts/byg_sider.py): ' + '; '.join(uden_links[:3]))
         if 'href="/opskrifter/"' not in laes('index.html'): fejl.append('forsiden linker ikke til /opskrifter/')
         if not re.search(r'(?im)^Sitemap:\s*https?://\S+/sitemap\.xml\s*$', laes('robots.txt')): fejl.append('robots.txt mangler Sitemap-linjen')
-        if not (mangler_side or mangler_sitemap or ugyldig or gammel_tekst or forkert or foraeldrelose or uden_links): ok.append(f'{len(opskr["opskrifter"])} opskriftssider i orden')
+        # SEO: titel højst 60 tegn, beskrivelse 70-160 tegn, ingen dubletter (opskriftssider)
+        titler, beskrs, seo_fejl = {}, {}, []
+        for m in sorted(os.listdir(os.path.join(ROD, 'opskrift'))):
+            sti = f'opskrift/{m}/index.html'
+            if not os.path.exists(os.path.join(ROD, sti)): continue
+            h = laes(sti)
+            mt, mb = re.search(r'<title>(.*?)</title>', h), re.search(r'<meta name="description" content="(.*?)">', h)
+            if not mt or not mb: seo_fejl.append(f'{m}: mangler title eller description'); continue
+            if len(mt.group(1)) > 60: seo_fejl.append(f'{m}: titel {len(mt.group(1))} tegn (højst 60)')
+            if not 70 <= len(mb.group(1)) <= 160: seo_fejl.append(f'{m}: beskrivelse {len(mb.group(1))} tegn (70-160)')
+            if titler.setdefault(mt.group(1), m) != m: seo_fejl.append(f'{m}: samme titel som {titler[mt.group(1)]}')
+            if beskrs.setdefault(mb.group(1), m) != m: seo_fejl.append(f'{m}: samme beskrivelse som {beskrs[mb.group(1)]}')
+        if seo_fejl: fejl.append(f'{len(seo_fejl)} opskriftssider med dårlig titel/beskrivelse (kør scripts/byg_sider.py): ' + '; '.join(seo_fejl[:3]))
+        if not (mangler_side or mangler_sitemap or ugyldig or gammel_tekst or forkert or foraeldrelose or uden_links or seo_fejl): ok.append(f'{len(opskr["opskrifter"])} opskriftssider i orden')
     except FileNotFoundError:
         fejl.append('sitemap.xml mangler')
 
