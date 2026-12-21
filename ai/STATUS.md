@@ -2,7 +2,7 @@
 
 **Sidst kontrolleret: 2026-12-21, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-21-andelaar.)
 - main 44f8928 er GRØN: BESTÅET, og regression er BESTÅET. HELBRED GRØN (07:02 UTC). BROWSER GRØN. Udgivet retter.json er identisk med main (curl, sw.js v6). Intet er udgivet uden kontrol. Ingen tilbagerulning.
-- **ai/2026-12-21-andelaar (0cded19, klasse H, [DATA] Andelår må ikke vises som and-tilbud, forsøg 2) SLÅET SAMMEN** (merge 8c6a2c5; rul tilbage med `git revert -m 1 8c6a2c5`).
+- **ai/2026-12-21-andelaar (0cded19, klasse H, [DATA] Andelår må ikke vises som and-tilbud, forsøg 2) SLÅET SAMMEN** (commits ba0a083 + 6db1bc8 på main; rul tilbage med `git revert --no-commit 6db1bc8 ba0a083 && git commit`, se note om rebase i rapporten).
   - Begge fund fra 12-20 er rettet. Typen `and` matcher ikke længere andelår, og der er en ny type `andelaar`. "Andelår i ovn" er kun koblet til R7, K32 og L14. Byggeren stopper ved andelår → and-tilbud.
   - Indkøbslisten er kørt med `byggListe()` på de rigtige data. spar-38, minkoebmand-67, bilka-31 og meny-49 (og andelårsretterne -2/-3/-4/-12/-16) har intet and-tilbud mere. Andelår står til normalpris.
   - Accept (1)–(8) er opfyldt.
