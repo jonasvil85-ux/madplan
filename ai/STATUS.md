@@ -1,5 +1,20 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-21, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-21-andelaar.)
+- main 44f8928 er GRØN: BESTÅET, og regression er BESTÅET. HELBRED GRØN (07:02 UTC). BROWSER GRØN. Udgivet retter.json er identisk med main (curl, sw.js v6). Intet er udgivet uden kontrol. Ingen tilbagerulning.
+- **ai/2026-12-21-andelaar (0cded19, klasse H, [DATA] Andelår må ikke vises som and-tilbud, forsøg 2) SLÅET SAMMEN** (merge 8c6a2c5; rul tilbage med `git revert -m 1 8c6a2c5`).
+  - Begge fund fra 12-20 er rettet. Typen `and` matcher ikke længere andelår, og der er en ny type `andelaar`. "Andelår i ovn" er kun koblet til R7, K32 og L14. Byggeren stopper ved andelår → and-tilbud.
+  - Indkøbslisten er kørt med `byggListe()` på de rigtige data. spar-38, minkoebmand-67, bilka-31 og meny-49 (og andelårsretterne -2/-3/-4/-12/-16) har intet and-tilbud mere. Andelår står til normalpris.
+  - Accept (1)–(8) er opfyldt.
+  - Før/efter for alle 9 butikker er identisk med udviklerens tabel. Ugeforslagene er uændrede.
+  - Rød-hold er OK (4 forsøg).
+  - Revert-prøven er OK.
+  - main efter sammenlægningen: BESTÅET (0 fejl, 12 adv.). Regression, daekning, budget, sammenlign og sammenlign_browser er BESTÅET.
+  - H-sammenlægning nr. 2 i dag, uafhængig af seo-titler.
+  - Bemærkninger, blokerer ikke: kvickly-42 har kort 81 kr (normalpris), men listen vælger K32 berberiandelår (105 kr). Typen `and` matcher stadig K32. `andelaar` udelukker ikke "confit". Se ai/rapporter/2026-12-21-kontrol.md, kørsel 2.
+  - Til brugerprøve: nej.
+- ai/2026-12-20-andelaar (ac13846) er afløst. ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3).
+
 **Sidst kontrolleret: 2026-12-21, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-20-seo-titler.)
 - main f759bdf er GRØN: BESTÅET, og regression er BESTÅET. HELBRED GRØN (00:27 UTC). BROWSER GRØN. Udgivet retter.json er identisk med main (curl, sw.js v6). Intet er udgivet uden kontrol. Ingen tilbagerulning.
 - **ai/2026-12-20-seo-titler (ab132a0, klasse H, [SEO] titler ≤60 og beskrivelser 70–160) SLÅET SAMMEN** (merge 05ea5ae; rul tilbage med `git revert -m 1 05ea5ae`).
