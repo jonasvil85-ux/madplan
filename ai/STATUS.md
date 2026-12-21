@@ -1,5 +1,7 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-21, kørsel 3** (ca. 09:10 UTC, sky, planlagt). main 0842aee er GRØN: BESTÅET (0 fejl, 13 adv.); sidefodens Chromium-test er IKKE kørt (Playwright/Chromium findes ikke for kontrol.py i sessionen). regression BESTÅET. HELBRED GRØN (07:21 UTC, main 941be69 = efter begge dagens H-sammenlægninger). BROWSER GRØN (2026-12-21); mob_1_forside (07:21) er åbnet og ser normal ud. Dagens sammenlægninger (05ea5ae seo-titler, ba0a083+6db1bc8 andelår) giver ingen grund til tilbagerulning. Ingen nye eller ændrede grene: ai/2026-12-21-andelaar er patch-identisk med main (git cherry), ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Intet slået sammen, intet nyt afvist, ingen tilbagerulning.
+
 **Sidst kontrolleret: 2026-12-21, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-21-andelaar.)
 - main 44f8928 er GRØN: BESTÅET, og regression er BESTÅET. HELBRED GRØN (07:02 UTC). BROWSER GRØN. Udgivet retter.json er identisk med main (curl, sw.js v6). Intet er udgivet uden kontrol. Ingen tilbagerulning.
 - **ai/2026-12-21-andelaar (0cded19, klasse H, [DATA] Andelår må ikke vises som and-tilbud, forsøg 2) SLÅET SAMMEN** (commits ba0a083 + 6db1bc8 på main; rul tilbage med `git revert --no-commit 6db1bc8 ba0a083 && git commit`, se note om rebase i rapporten).
