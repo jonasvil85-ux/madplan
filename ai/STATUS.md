@@ -1,5 +1,18 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-21, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-20-seo-titler.)
+- main f759bdf er GRØN: BESTÅET, og regression er BESTÅET. HELBRED GRØN (00:27 UTC). BROWSER GRØN. Udgivet retter.json er identisk med main (curl, sw.js v6). Intet er udgivet uden kontrol. Ingen tilbagerulning.
+- **ai/2026-12-20-seo-titler (ab132a0, klasse H, [SEO] titler ≤60 og beskrivelser 70–160) SLÅET SAMMEN** (merge 05ea5ae; rul tilbage med `git revert -m 1 05ea5ae`).
+  - Siden afvisningen er kun rapporten ændret. Den har nu en målt før/efter-tabel, og den er identisk med mine egne tal for alle 9 butikker (regression.js er byte-identisk).
+  - Accept (1)–(5) er opfyldt.
+  - Alle test er BESTÅET.
+  - Rød-hold er OK (3 forsøg fanget).
+  - Revert-prøven er OK.
+  - main efter sammenlægningen: BESTÅET (0 fejl, 12 adv.), og regression er BESTÅET.
+  - Bemærkning, blokerer ikke: `lav_beskrivelse` afkorter ikke tekster over ca. 145 tegn. Kontrollen fanger det. Se ai/rapporter/2026-12-21-kontrol.md.
+  - Til brugerprøve: nej.
+- ai/2026-12-20-andelaar er stadig ac13846 (AFVIST, forsøg 1 af 3). ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). ai/2026-12-19-seo-titler er afløst.
+
 **Sidst kontrolleret: 2026-12-20, kørsel 3** (ca. 09:10 UTC, sky, planlagt). main 25e6b15 er GRØN: BESTÅET (0 fejl, 13 adv.); sidefodens Chromium-test er IKKE kørt (Playwright/Chromium findes ikke for kontrol.py i sessionen). regression BESTÅET. HELBRED GRØN (06:58 UTC, main 54d4d0c; siden da kun ai/-filer). BROWSER GRØN (2026-12-20); skærmbilleder ikke åbnet i denne kørsel. Ingen sammenlægninger siden 12-19 (70f297d, 432adf1) giver grund til tilbagerulning. Ingen nye eller ændrede grene: ai/2026-12-20-seo-titler er stadig a0830dd (AFVIST procedural, mangler kun før/efter-tabel i rapporten), ai/2026-12-20-andelaar er stadig ac13846 (AFVIST, forsøg 1 af 3), ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Intet slået sammen, intet nyt afvist, ingen tilbagerulning.
 
 **Sidst kontrolleret: 2026-12-20, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-20-seo-titler.)
