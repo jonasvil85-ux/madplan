@@ -2,7 +2,7 @@
 
   python -I scripts/tests/daekning.py   (exit 1 ved fejl)
 """
-import os, sys
+import os, re, sys
 
 ROD = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 sys.path.insert(0, os.path.join(ROD, 'scripts'))
@@ -93,6 +93,25 @@ if os.path.exists(sti):
                     tjek(f"{bk}: '{r['navn']}' kobler '{i['navn']}' til {t} – forbudt par", fp is None)
                     mk = b.mangler_krav(i['navn'], bd['tilbud'][t]['navn']) if t in bd['tilbud'] else None
                     tjek(f"{bk}: '{r['navn']}' kobler '{i['navn']}' til {t} – tilbuddet mangler kravordet", mk is None)
+
+    # 7b. Andelår må heller ikke nå and-tilbud via TYPEN (ty) i retter.json eller via biblioteksopskriften "Andelår i ovn" i opskrifter.json
+    for bk, bd in rj['butikker'].items():
+        for r in bd['retter']:
+            for i in r['ingredienser']:
+                if re.search(r'(?<![a-zæøå])andelår', i['navn'].lower()):
+                    tjek(f"{bk}: '{r['navn']}' har typen 'and' på '{i['navn']}' (typekoblingen finder and-tilbud som andelår)", 'and' not in (i.get('ty') or []))
+    stio = os.path.join(ROD, 'opskrifter.json')
+    if os.path.exists(stio):
+        with open(stio, encoding='utf-8') as f:
+            oj = json.load(f)
+        for o in oj['opskrifter']:
+            for i in o['ingredienser']:
+                if re.search(r'(?<![a-zæøå])andelår', i['navn'].lower()):
+                    tjek(f"opskrift '{o['navn']}': '{i['navn']}' har typen '{i.get('typ')}' (må ikke være 'and')", i.get('typ') != 'and')
+                    for t in i['tilbud']:
+                        # sammensatte ord som "berberiandelår" er ægte andelår, så her kræves kun delstrengen
+                        ok = t not in oj['tilbud'] or 'andelår' in oj['tilbud'][t]['navn'].lower()
+                        tjek(f"opskrift '{o['navn']}': '{i['navn']}' er koblet til {t} ({oj['tilbud'][t]['navn'][:40]}), som ikke er andelår", ok)
 
 if fejl:
     print('DÆKNING: FEJLET – ' + '; '.join(fejl)); sys.exit(1)

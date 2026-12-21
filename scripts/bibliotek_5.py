@@ -26,7 +26,7 @@ RETTER = [
        "Skær andebrystet i skiver, og server med mos og sauce."],
       "Sliced pan-seared duck breast with crispy skin, orange sauce and smooth mashed potatoes on a plate"),
     r("Andelår i ovn med rødkål og kartofler", "Mørt andelår fra ovnen med sprød skind, rødkål og kartofler.", 'weekend', 'and', 'dansk', 110,
-      [('andelår', 800, 'g', 0, 'and', 1), ('rødkål', 600, 'g', 0, 'rodkaal', 0), ('kartofler', 1000, 'g', 0, 'kartofler', 0), ('æbler', 1, 'stk', 0, 'aeble', 0),
+      [('andelår', 800, 'g', 0, 'andelaar', 1), ('rødkål', 600, 'g', 0, 'rodkaal', 0), ('kartofler', 1000, 'g', 0, 'kartofler', 0), ('æbler', 1, 'stk', 0, 'aeble', 0),
        ('eddike', 2, 'spsk', 1, '', 0), SALT],
       ["Gnid andelårene med salt, og steg dem i ovnen ved 160 grader i 1,5 time. Skru til sidst op på 220 grader, så skindet bliver sprødt.",
        "Snit rødkålen fint, og kog den langsomt med æble i tern, eddike og lidt vand i 45 minutter.", "Kog kartoflerne, og server med and og rødkål."],
