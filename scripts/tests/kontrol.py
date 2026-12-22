@@ -333,6 +333,15 @@ if _reg.fejltekst(_syn) != 'Error: forventede ét script, fandt 2': fejl.append(
 elif _reg.fejltekst('FEJL: x\nNode.js v20') != 'FEJL: x' or _reg.fejltekst('boom\nNode.js v20') != 'boom': fejl.append('regression.py fejltekst() svigter ved FEJL:-linje eller almindelig tekst')
 else: ok.append('regression.py viser læselig fejltekst')
 
+# ---------- 11. Forsiden: præcis én synlig <h1> med søgeord, logoet er ikke en overskrift, <noscript> linker til opskrifterne ----------
+_idx = laes('index.html')
+_h1 = re.findall(r'<h1[^>]*>(.*?)</h1>', _idx, re.S)
+_h1_tekst = [re.sub(r'<[^>]+>', '', h).strip() for h in _h1]
+if len(_h1) != 1 or len(_h1_tekst[0]) < 10: fejl.append('index.html skal have præcis én <h1> med synlig tekst (fandt ' + str(len(_h1)) + ')')
+elif 'aria-label' in re.search(r'<h1[^>]*>', _idx).group(0) or 'display:none' in re.search(r'<h1[^>]*>', _idx).group(0): fejl.append('index.html: <h1> må ikke skjules eller erstattes af aria-label')
+elif not re.search(r'<noscript>.*?href="/opskrifter/".*?</noscript>', _idx, re.S): fejl.append('index.html: <noscript> skal linke til /opskrifter/')
+else: ok.append('forsidens <h1> og <noscript> i orden')
+
 print('OK:      ' + '; '.join(ok))
 for a in advarsler[:40]: print('ADVARSEL:', a)
 if len(advarsler) > 40: print(f'… og {len(advarsler) - 40} flere advarsler')
