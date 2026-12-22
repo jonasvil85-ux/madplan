@@ -1,5 +1,17 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-22, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-22-forside-overskrift.)
+- main 3b3ae9c er GRØN: BESTÅET (0 fejl, 12 adv.), og regression er BESTÅET. HELBRED GRØN (02:42 UTC). BROWSER GRØN. Udgivet retter.json og index.html er identiske med main (curl, sw.js v6). Siden sidste kontrol er kun ai/-filer ændret. Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-22-forside-overskrift (23c41b2, klasse A, [SEO] Forside: synlig overskrift) AFVIST – procedural, tæller ikke.**
+- Alle test er BESTÅET på grenen: kontrol (0 fejl, 12 adv.), regression, budget, sammenlign, sammenlign_browser, sidefod og søg.
+- Rød-hold af den nye h1/noscript-kontrol er OK. Revert-prøven er OK. Accept (1), (2), (4), (5) og krav (c) er opfyldt.
+- Mangel (a): Ejeren har ikke afgjort, om der er 9 eller 10 butikker. Udvikleren har antaget 10.
+- Mangel (3): Ugens retter og "Brug forslaget" ligger allerede under folden på main ved 390×844 (1133/1391 px), så "stadig synlige uden scroll" kan ikke opfyldes. Grenen skubber dem 16 px længere ned. UX-designerens vurdering mangler.
+- Ejeren skal afgøre butikstallet og omformulere accept (3), så den kan måles (fx "header højst +16 px, butiksvalget synligt"). Så kan grenen slås sammen uden kodeændring.
+- Se ai/rapporter/2026-12-22-kontrol.md.
+- ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Intet slået sammen.
+
 **Sidst kontrolleret: 2026-12-21, kørsel 3** (ca. 09:10 UTC, sky, planlagt). main 0842aee er GRØN: BESTÅET (0 fejl, 13 adv.); sidefodens Chromium-test er IKKE kørt (Playwright/Chromium findes ikke for kontrol.py i sessionen). regression BESTÅET. HELBRED GRØN (07:21 UTC, main 941be69 = efter begge dagens H-sammenlægninger). BROWSER GRØN (2026-12-21); mob_1_forside (07:21) er åbnet og ser normal ud. Dagens sammenlægninger (05ea5ae seo-titler, ba0a083+6db1bc8 andelår) giver ingen grund til tilbagerulning. Ingen nye eller ændrede grene: ai/2026-12-21-andelaar er patch-identisk med main (git cherry), ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Intet slået sammen, intet nyt afvist, ingen tilbagerulning.
 
 **Sidst kontrolleret: 2026-12-21, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-21-andelaar.)
