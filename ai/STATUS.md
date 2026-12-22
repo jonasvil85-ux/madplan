@@ -1,5 +1,7 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-22, kørsel 3** (ca. 09:15 UTC, sky, planlagt). main ec4c8d6 er GRØN: BESTÅET (0 fejl, 13 adv.); sidefodens Chromium-test er IKKE kørt (Playwright/Chromium findes ikke for kontrol.py i sessionen). regression BESTÅET. HELBRED GRØN (07:02 UTC, main 169a1da; siden da kun ai/-filer). BROWSER GRØN (2026-12-22); mob_1_forside er åbnet og ser normal ud. Ingen sammenlægninger de seneste 3 dage giver grund til tilbagerulning. Ingen nye eller ændrede grene: ai/2026-12-22-kort-liste-samme-vare er stadig 58b39eb (AFVIST, forsøg 1 af 3), ai/2026-12-22-forside-overskrift er stadig 23c41b2 (AFVIST procedural, venter på Ejeren), ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Intet slået sammen, intet nyt afvist, ingen tilbagerulning.
+
 **Sidst kontrolleret: 2026-12-22, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright var ikke installeret, så tre node-Chromium-test er IKKE kørt. Udløst af push på ai/2026-12-22-kort-liste-samme-vare.)
 - main 8e6cce7 er GRØN: BESTÅET (0 fejl, 15 adv.), og regression er BESTÅET. HELBRED GRØN (06:55 UTC). BROWSER GRØN. Udgivet opskrifter.json er identisk med main (curl, sw.js v6). Intet er udgivet uden kontrol. Ingen tilbagerulning.
 
