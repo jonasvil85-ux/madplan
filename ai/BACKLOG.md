@@ -7,6 +7,12 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
 
 ## Åbne krav
 
+- [ ] [DATA] [A] Kvickly-42: listen må ikke vælge berberiandelår (105 kr), når retten ikke er andelår (Ejer 2026-12-22, fra kontrollantens bemærkning 2026-12-21)
+  Krav: kortet for kvickly-42 viser normalpris 81 kr, men indkøbslisten vælger K32 berberiandelår (105 kr). Kort og liste skal vise samme vare og pris.
+  Hvorfor: kort og liste, der ikke stemmer, koster tillid.
+  Accept: (1) kvickly-42: kortpris og listepris forklares af samme vare; (2) kontrol.py BESTÅET; (3) før/efter for alle 9 butikker i rapporten (H hvis typematch ændres, ellers A); (4) typen `and` og `andelaar` er ikke slækket for andre retter.
+  Ikke-mål: ugeforslagets beregning.
+
 - [x] [DATA] [A] Andelår må ikke vises som and-tilbud: minkoebmand-67 og Spar (SLÅET SAMMEN 2026-12-21 kørsel 2 af kontrollanten som klasse H: ai/2026-12-21-andelaar 0cded19, commits ba0a083 + 6db1bc8 (rebaset), forsøg 2; se ai/rapporter/2026-12-21-kontrol.md) (Ejer 2026-12-20; samler den ældre Spar-post nedenfor og Kontrollantens note 2026-12-19) (AFVIST 2026-12-20 kørsel 1 af kontrollanten, forsøg 1 af 3: ai/2026-12-20-andelaar ac13846 – `ty: and` står stadig på de tømte ingredienser, så indkøbslisten viser and-tilbud som andelår for spar-38, minkoebmand-67, bilka-31 og meny-49; biblioteksopskriften "Andelår i ovn" er stadig koblet til and/andebryst; før/efter for alle 9 butikker mangler (H, procedural); se ai/rapporter/2026-12-20-kontrol.md)
   Krav: "Andelår i ovn" i Minkøbmand (minkoebmand-67) er stadig koblet til X15 "Andebryststeg/Landand", og Spar-andelår har haft samme fejl. Ingen ret må vise et and-tilbud som andelår på indkøbslisten; ellers normalpris.
   Hvorfor: forkert vare og pris på listen koster tillid (pris- og mængdefejl er værre end manglende funktioner).
