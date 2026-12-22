@@ -325,6 +325,39 @@ if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests',
 else:
     advarsler.append('node findes ikke her – browsertesten af favoritter er IKKE kørt')
 
+# ---------- 9c. Kort og indkøbsliste viser samme vare (kvickly-42, 2026-12): sammenhængen mellem rettens tilbudskobling og typevalget ----------
+PROTEIN_TYPER = {'and', 'andelaar', 'bacon', 'chorizo', 'fasan', 'flaesk', 'flaeskesteg', 'hakket_gris', 'hakket_kylling', 'hakket_okse', 'hel_kylling', 'hvid_fisk', 'kalkun', 'kyllingebryst', 'kyllingelaar', 'laks', 'lam', 'medister', 'moerbrad', 'nakkefilet', 'okse_tern', 'oksebof', 'polser', 'rejer', 'roastbeef', 'roeget_laks', 'spareribs', 'svinekoteletter', 'tun'}
+
+
+def kort_liste_fejl(retter_data):
+    """Returnerer (fejl, advarsler) for kort/liste-sammenhæng. Kortet bruger ingrediensens tilbud-id; listen vælger tilbud efter ingrediensens type (vt)."""
+    f, a, afk = [], [], 0
+    for b, v in retter_data['butikker'].items():
+        for k, t in v['tilbud'].items():  # typerne må ikke slækkes: and og andelår holdes adskilt
+            vt, navn = t.get('vt') or {}, t['navn'].lower()
+            if 'andelaar' in vt and 'andelår' not in navn: f.append(f'{b} {k}: typen andelaar på tilbud uden "andelår" i titlen ({t["navn"][:40]})')
+            if 'and' in vt and 'andelår' in navn: f.append(f'{b} {k}: typen and på et andelårstilbud ({t["navn"][:40]})')
+        for r in v['retter']:
+            for i in r['ingredienser']:
+                if i.get('basisvare') or not i.get('ty'): continue
+                if i['tilbud']:
+                    if not set(i['ty']) & set(v['tilbud'][i['tilbud'][0]].get('vt') or {}): afk += 1
+                elif i['enhed'] in ('g', 'ml') and i['maengde'] >= 300 and set(i['ty']) & PROTEIN_TYPER:  # hovedvare (kød/fisk; mælk, smør og løg vælges bevidst efter type): listen må ikke vælge et tilbud, kortet ikke har regnet med
+                    m = [k for k, t in v['tilbud'].items() if set(i['ty']) & PROTEIN_TYPER & set(t.get('vt') or {})]
+                    if m: f.append(f'{b} {r["id"]}: kortet viser normalpris for "{i["navn"]}", men listen kan vælge {m[0]} ({v["tilbud"][m[0]]["navn"][:40]})')
+    if afk: a.append(f'{afk} ingredienser er koblet til et tilbud uden rettens type (kort og liste kan vise forskellig vare; typisk økologi/skæreost, ældre)')
+    return f, a
+
+
+_kf, _ka = kort_liste_fejl(data['retter.json']) if data.get('retter.json') else ([], [])
+# rød-hold: den konstruerede kvickly-42-fejl SKAL fanges, og en ren ret må ikke give fejl
+_syn = {'butikker': {'k': {'tilbud': {'K32': {'navn': 'Fersk berberiandelår', 'pris': 35, 'vt': {'and': [0]}}}, 'retter': [{'id': 'k-1', 'ingredienser': [{'navn': 'andebryst', 'maengde': 800, 'enhed': 'g', 'basisvare': False, 'tilbud': [], 'ty': ['and']}]}]}}}
+_sf, _ = kort_liste_fejl(_syn)
+if len(_sf) != 2: fejl.append('kort/liste-kontrollen fanger ikke den konstruerede kvickly-42-fejl (rød-hold): ' + str(_sf))
+else:
+    fejl.extend(_kf); advarsler.extend(_ka)
+    if not _kf: ok.append('kort og liste viser samme vare (and/andelår holdt adskilt, hovedvarer uden skjult tilbud)')
+
 # ---------- 10. regression.py skal vise selve fejlbeskeden, ikke kildekodelinjen ved synkron throw ----------
 sys.path.insert(0, os.path.join(ROD, 'scripts', 'tests'))
 import regression as _reg
