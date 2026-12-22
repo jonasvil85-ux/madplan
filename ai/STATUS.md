@@ -1,5 +1,16 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-22, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright var ikke installeret, så tre node-Chromium-test er IKKE kørt. Udløst af push på ai/2026-12-22-kort-liste-samme-vare.)
+- main 8e6cce7 er GRØN: BESTÅET (0 fejl, 15 adv.), og regression er BESTÅET. HELBRED GRØN (06:55 UTC). BROWSER GRØN. Udgivet opskrifter.json er identisk med main (curl, sw.js v6). Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-22-kort-liste-samme-vare (58b39eb, klasse A, kun test, [DATA] Kvickly-42 kort og liste samme vare) AFVIST – indholdsfejl, forsøg 1 af 3.**
+- Kontrollen på grenen er BESTÅET (0 fejl, 16 adv.).
+- Accept (1) er ikke opfyldt. Fejlen er der stadig på main og på den udgivne side: kortet viser 81 kr, men `byggListe()` vælger K32 "Irma fritgående berberiandelår" (3 × 35 = 105 kr). Det er målt med sidens egen kode på dagens data.
+- K32 står stadig i opskrifter.json (`tilbud` og `typer.andelaar`/`typer.and`), og listen vælger derfra. Rapportens "K32 findes ikke længere" gælder kun retter.json.
+- Den nye kontrol læser kun retter.json og fanger derfor ikke fejlen.
+- Se ai/rapporter/2026-12-22-kontrol.md, kørsel 2.
+- ai/2026-12-22-forside-overskrift er stadig 23c41b2 (AFVIST procedural, venter på Ejeren). ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Intet er slået sammen.
+
 **Sidst kontrolleret: 2026-12-22, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-tests er kørt. Udløst af push på ai/2026-12-22-forside-overskrift.)
 - main 3b3ae9c er GRØN: BESTÅET (0 fejl, 12 adv.), og regression er BESTÅET. HELBRED GRØN (02:42 UTC). BROWSER GRØN. Udgivet retter.json og index.html er identiske med main (curl, sw.js v6). Siden sidste kontrol er kun ai/-filer ændret. Intet er udgivet uden kontrol. Ingen tilbagerulning.
 
