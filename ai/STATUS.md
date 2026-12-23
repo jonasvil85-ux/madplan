@@ -1,5 +1,23 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-23, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-test er kørt. Udløst af push på ai/2026-12-23-kvickly-andelaar.)
+- main 5738445 er GRØN: BESTÅET (0 fejl), og regression er BESTÅET. HELBRED GRØN (06:53 UTC). BROWSER GRØN. Siden kørsel 1 er kun HELBRED.md ændret. Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-23-kvickly-andelaar (91e2e86, klasse H, [DATA] Kvickly-42 kort og liste samme vare, forsøg 2) SLÅET SAMMEN** (merge 6d35946; rul tilbage med `git revert -m 1 6d35946`).
+- Byggerens kræv-par accepterer nu "berberiandelår", og kvickly-42 er koblet til K32.
+- Kortet viser 138 kr (132 tilbud). Listen viser 105 + 12 + 15 = 132. Begge bruger samme vare. Målt med sidens kode.
+- Før/efter for 9 butikker er genskabt og identisk med rapporten. Ugeforslagene er uændrede.
+- Kun kvickly-42 ændrer sig blandt 15 andelårsretter (45 målinger).
+- Rød-hold: 4 forsøg, OK. Revert-prøven er OK. Dagens 1. H.
+- main efter sammenlægningen: BESTÅET (0 fejl, 13 adv.). Regression, daekning, budget, sammenlign og sammenlign_browser er BESTÅET.
+- Bemærkninger til Ejeren:
+  - Tilbuddet (105 kr) er dyrere end normalpris-skønnet (ca. 54 kr). Skal det vælges?
+  - `(?<!g)` afviser "Pekingandelår". Et sådant tilbud ville gøre main rød via 9c.
+  - 9c fanger ikke en ingrediens uden `ty`.
+  - Se ai/rapporter/2026-12-23-kontrol.md, kørsel 2.
+- Til brugerprøve: nej.
+- ai/2026-12-22-kort-liste-samme-vare (58b39eb) er afløst. Uændret: ai/2026-12-16-byg-graenser e001cb1 (AFVIST, forsøg 2 af 3).
+
 **Sidst kontrolleret: 2026-12-23, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-test er kørt. Udløst af push på ai/2026-12-23-forside-overskrift.)
 - main e2d2887 er GRØN: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET. HELBRED GRØN (05:14 UTC). BROWSER GRØN.
 - Siden sidste kontrol er kun tilbudsrutinens data (365discount uge 51) og ai/-filer ændret. Intet er udgivet uden kontrol. Ingen tilbagerulning.
