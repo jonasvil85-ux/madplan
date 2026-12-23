@@ -16,6 +16,7 @@
   - 9c fanger ikke en ingrediens uden `ty`.
   - Se ai/rapporter/2026-12-23-kontrol.md, kørsel 2.
 - Til brugerprøve: nej.
+- Udgivet: retter.json på madplan-blue.vercel.app er identisk med main (curl ca. 3 min efter push, sw.js v6). kvickly-42 andelår er koblet til K32. Browser-målingen står til Vagtpost/Browser-QA.
 - ai/2026-12-22-kort-liste-samme-vare (58b39eb) er afløst. Uændret: ai/2026-12-16-byg-graenser e001cb1 (AFVIST, forsøg 2 af 3).
 
 **Sidst kontrolleret: 2026-12-23, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-test er kørt. Udløst af push på ai/2026-12-23-forside-overskrift.)
