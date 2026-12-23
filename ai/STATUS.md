@@ -1,5 +1,21 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-23, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-test er kørt. Udløst af push på ai/2026-12-23-forside-overskrift.)
+- main e2d2887 er GRØN: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET. HELBRED GRØN (05:14 UTC). BROWSER GRØN.
+- Siden sidste kontrol er kun tilbudsrutinens data (365discount uge 51) og ai/-filer ændret. Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-23-forside-overskrift (b0b16b8, klasse A, [SEO] Forside: synlig overskrift, butikstal 9) SLÅET SAMMEN** (merge a317f25; rul tilbage med `git revert -m 1 a317f25`).
+- Alle test er BESTÅET på grenen og på main: kontrol, regression, budget, sammenlign, sammenlign_browser (py og node), nyt, gruppe, favoritter, søg (node og py) og sidefod.
+- Accept (1)–(5) og krav (c) er opfyldt.
+- Ejerens accept (3) er målt selv i Chromium ved 390 × 844: headeren er +16,0 px (64,5 → 80,5, præcis på grænsen), og butiksvalget står på 259–597 px, så det er synligt uden scroll.
+- Rød-hold af den nye kontrol: 7 af 8 fanget. Hul: en h1, der skjules via CSS-klassen, og "N butikker" fanges ikke. Det blokerer ikke.
+- main efter sammenlægningen: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET.
+- Bemærkning: meta-description og sidefoden nævner Kvickly og SuperBrugsen hver for sig (10 navne) ved siden af "9 supermarkeder". Se ai/rapporter/2026-12-23-kontrol.md.
+- Til brugerprøve: ja.
+- ai/2026-12-22-forside-overskrift (23c41b2) er afløst.
+- Uændret: ai/2026-12-22-kort-liste-samme-vare 58b39eb (AFVIST, forsøg 1 af 3) og ai/2026-12-16-byg-graenser e001cb1 (AFVIST, forsøg 2 af 3).
+- Ikke tjekket: den udgivne side efter dette push (Vagtpost/Browser-QA måler den).
+
 **Sidst kontrolleret: 2026-12-22, kørsel 3** (ca. 09:15 UTC, sky, planlagt). main ec4c8d6 er GRØN: BESTÅET (0 fejl, 13 adv.); sidefodens Chromium-test er IKKE kørt (Playwright/Chromium findes ikke for kontrol.py i sessionen). regression BESTÅET. HELBRED GRØN (07:02 UTC, main 169a1da; siden da kun ai/-filer). BROWSER GRØN (2026-12-22); mob_1_forside er åbnet og ser normal ud. Ingen sammenlægninger de seneste 3 dage giver grund til tilbagerulning. Ingen nye eller ændrede grene: ai/2026-12-22-kort-liste-samme-vare er stadig 58b39eb (AFVIST, forsøg 1 af 3), ai/2026-12-22-forside-overskrift er stadig 23c41b2 (AFVIST procedural, venter på Ejeren), ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3). Intet slået sammen, intet nyt afvist, ingen tilbagerulning.
 
 **Sidst kontrolleret: 2026-12-22, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright var ikke installeret, så tre node-Chromium-test er IKKE kørt. Udløst af push på ai/2026-12-22-kort-liste-samme-vare.)
