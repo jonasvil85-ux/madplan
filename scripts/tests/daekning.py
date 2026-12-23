@@ -76,6 +76,10 @@ tjek('Julius ferske andelår mod andebryst (MED SKIND) afvises', b.mangler_krav(
 tjek('ANDELÅR med stort accepteres', b.mangler_krav('ANDELÅR', 'FRITGÅENDE ANDELÅR 4 stk') is None)
 tjek('andelårene (bestemt flertal) i titel accepteres', b.mangler_krav('andelår', 'Andelårene fra Gårdbutikken') is None)
 tjek('and rammes ikke af kravet', b.mangler_krav('and', 'Landand') is None)
+tjek('andelår mod "Irma fritgående berberiandelår" (sammensat ord) accepteres', b.mangler_krav('andelår', 'Irma fritgående berberiandelår') is None)
+tjek('andelår mod "gåseandelår" accepteres, "gandelår"-lignende rod afvises', b.mangler_krav('andelår', 'Gåseandelår') is None and b.mangler_krav('andelår', 'Landand') is not None)
+tjek('berberiand og berberiandebryststeg afvises som andelår', b.mangler_krav('andelår', 'Fersk gul berberiandebryststeg') is not None and b.mangler_krav('andelår', 'Irma fritgående hel berberiand') is not None)
+tjek('ÆØÅ-sammensætning "Ærøandelår" accepteres', b.mangler_krav('andelår', 'ÆRØANDELÅR 2 stk') is None)
 tjek('tom ingrediens og tom titel giver ingen crash', b.mangler_krav('', '') is None and b.mangler_krav('andelår', '') is not None)
 tjek('æøå: "ærter og andelår" mod "Grønne ærter" afvises', b.mangler_krav('ærter og andelår', 'Grønne ærter') is not None)
 

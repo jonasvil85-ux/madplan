@@ -325,6 +325,22 @@ if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests',
 else:
     advarsler.append('node findes ikke her – browsertesten af favoritter er IKKE kørt')
 
+# ---------- 9c. Kort og indkøbsliste skal vise samme andelår (Kvickly-42, 2026-12-23) ----------
+# Retskortet regner med de tilbud, retten selv er koblet til (retter.json); indkøbslisten vælger blandt ALLE butikkens tilbud af typen
+# (opskrifter.json: typer + tilbud). Står et andelårstilbud fra butikken i typelisten, men ikke på rettens andelår-ingrediens, viser kortet
+# normalpris, mens listen køber tilbuddet til en anden pris.
+if retter and opskr:
+    _tid = set(opskr.get('typer', {}).get('andelaar', []))
+    _kl = []
+    for _b, _bd in retter['butikker'].items():
+        _bt = {t for t in _tid if opskr['tilbud'].get(t, {}).get('butik') == _b}
+        for _r in _bd['retter']:
+            for _i in _r['ingredienser']:
+                if 'andelaar' in (_i.get('ty') or []) and not _i.get('basisvare') and _bt and not (set(_i.get('tilbud') or []) & _bt):
+                    _kl.append(f"{_r['id']} ({', '.join(sorted(_bt))})")
+    if _kl: fejl.append(f'{len(_kl)} andelårsretter er ikke koblet til butikkens andelårstilbud, så kort og indkøbsliste viser forskellig vare/pris (kobl tilbuddet i scripts/retter/<butik>.json): ' + '; '.join(_kl[:6]))
+    else: ok.append('kort og liste viser samme andelår (9c)')
+
 # ---------- 10. regression.py skal vise selve fejlbeskeden, ikke kildekodelinjen ved synkron throw ----------
 sys.path.insert(0, os.path.join(ROD, 'scripts', 'tests'))
 import regression as _reg
