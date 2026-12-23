@@ -164,7 +164,7 @@ def mangler_krav(ingrediens, titel):
     """Returnerer (ingrediensord, kravord), hvis ingrediensen kræver et ord, som tilbudstitlen ikke indeholder som helt ord, ellers None."""
     ing, tit = ingrediens.lower(), titel.lower()
     for ord_i, ord_t in KRAEVER_ORD.items():
-        if re.search(r'(?<![a-zæøå])' + re.escape(ord_i) + r'(?![a-zæøå])', ing) and not re.search(r'(?<![a-zæøå])' + re.escape(ord_t) + r'(?:e|ene|en|et)?(?![a-zæøå])', tit):
+        if re.search(r'(?<![a-zæøå])' + re.escape(ord_i) + r'(?![a-zæøå])', ing) and not re.search(r'(?<![a-zæøå])(?:[a-zæøå]+(?<!g))?' + re.escape(ord_t) + r'(?:e|ene|en|et)?(?![a-zæøå])', tit):
             return ord_i, ord_t
     return None
 
