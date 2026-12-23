@@ -341,6 +341,12 @@ if len(_h1) != 1 or len(_h1_tekst[0]) < 10: fejl.append('index.html skal have pr
 elif 'aria-label' in re.search(r'<h1[^>]*>', _idx).group(0) or 'display:none' in re.search(r'<h1[^>]*>', _idx).group(0): fejl.append('index.html: <h1> må ikke skjules eller erstattes af aria-label')
 elif not re.search(r'<noscript>.*?href="/opskrifter/".*?</noscript>', _idx, re.S): fejl.append('index.html: <noscript> skal linke til /opskrifter/')
 else: ok.append('forsidens <h1> og <noscript> i orden')
+# Butikstallet er 9 (Ejeren 2026-12-23): ingen tekst om forsiden må nævne et andet tal
+_tal = set()
+for _f in ('index.html', 'manifest.webmanifest'):
+    _tal |= set(re.findall(r'(\d+) supermarkeder', laes(_f)))
+if _tal - {'9'}: fejl.append('forside/manifest nævner et andet butikstal end 9: ' + ', '.join(sorted(_tal - {'9'})))
+else: ok.append('butikstallet er 9 i forside og manifest')
 
 print('OK:      ' + '; '.join(ok))
 for a in advarsler[:40]: print('ADVARSEL:', a)
