@@ -3,7 +3,7 @@
 **Sidst kontrolleret: 2026-12-23, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-test er kørt. Udløst af push på ai/2026-12-23-kvickly-andelaar.)
 - main 5738445 er GRØN: BESTÅET (0 fejl), og regression er BESTÅET. HELBRED GRØN (06:53 UTC). BROWSER GRØN. Siden kørsel 1 er kun HELBRED.md ændret. Intet er udgivet uden kontrol. Ingen tilbagerulning.
 
-**ai/2026-12-23-kvickly-andelaar (91e2e86, klasse H, [DATA] Kvickly-42 kort og liste samme vare, forsøg 2) SLÅET SAMMEN** (merge 6d35946; rul tilbage med `git revert -m 1 6d35946`).
+**ai/2026-12-23-kvickly-andelaar (91e2e86, klasse H, [DATA] Kvickly-42 kort og liste samme vare, forsøg 2) SLÅET SAMMEN** (merge a16eda4; rul tilbage med `git revert -m 1 a16eda4`).
 - Byggerens kræv-par accepterer nu "berberiandelår", og kvickly-42 er koblet til K32.
 - Kortet viser 138 kr (132 tilbud). Listen viser 105 + 12 + 15 = 132. Begge bruger samme vare. Målt med sidens kode.
 - Før/efter for 9 butikker er genskabt og identisk med rapporten. Ugeforslagene er uændrede.
