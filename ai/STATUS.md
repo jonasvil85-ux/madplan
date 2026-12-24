@@ -1,5 +1,19 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-24, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-test er kørt. Udløst af push på ai/2026-12-24-byg-graenser.)
+- main før kørslen var GRØN. HELBRED GRØN (06:55 UTC). BROWSER GRØN.
+- Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-24-byg-graenser (3e2b250, klasse H, [BACKEND] Byggeren stopper dårlige data, forsøg 3 af 3) SLÅET SAMMEN** (merge fd57990; rul tilbage med `git revert -m 1 fd57990`).
+- byg_retter.py stopper nu med `FEJL butik=… regel=min40|ugyldigt_id|maxpris` og exit 1, før retter.json skrives. Grænserne står i scripts/graenser.py.
+- Før/efter for 9 butikker er genskabt ved genbygning: retter.json og opskrifter.json er identiske, og tallene passer med rapporten.
+- Rød-hold: 9 egne forsøg på rigtige data, alle OK (tom butik, 39/40 retter, × 1000 mængde med æøå, ugyldigt alternativ-id, butik uden snapshot, forkert avis, slettet kildefil, flere fejl samtidig). Revert-prøven er OK. Dagens 1. H.
+- main fd57990 efter sammenlægningen: BESTÅET (0 fejl, 13 adv.), og regression er BESTÅET.
+- Bemærkning: ældre fejltyper har stadig formatet `butik: …`. Det er forslag til et lille opfølgningskrav.
+- Se ai/rapporter/2026-12-24-kontrol.md, kørsel 2.
+- Til brugerprøve: nej.
+- ai/2026-12-15-byg-graenser og ai/2026-12-16-byg-graenser er afløst.
+
 **Sidst kontrolleret: 2026-12-24, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-test er kørt. Udløst af push på ai/2026-12-24-mobil-tryk-byt-butik.)
 - main 0cfe7d1 er GRØN: BESTÅET (0 fejl), og regression er BESTÅET. HELBRED GRØN (05:15 UTC). BROWSER GRØN.
 - Siden sidste kontrol er kun tilbudsrutinens data (uge 53), billeder og ai/-filer ændret. Intet er udgivet uden kontrol. Ingen tilbagerulning.
