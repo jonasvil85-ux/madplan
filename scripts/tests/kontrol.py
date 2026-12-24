@@ -325,6 +325,15 @@ if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests',
 else:
     advarsler.append('node findes ikke her – browsertesten af favoritter er IKKE kørt')
 
+# Tryk-flader på mobil: Byt, Spis ude, liste-ikon og butiksfelter mindst 44 px (tryk_browser.js, node-Playwright)
+if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'tryk_browser.js')):
+    p = subprocess.run([shutil.which('node'), os.path.join(ROD, 'scripts', 'tests', 'tryk_browser.js'), ROD], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600)
+    if p.returncode == 3: advarsler.append('Playwright/Chromium findes ikke i node her – browsertesten af tryk-flader er IKKE kørt')
+    elif p.returncode: fejl.append('Browsertest af tryk-flader fejlede:' + chr(10) + chr(10).join((p.stdout + p.stderr).strip().splitlines()[-12:]))
+    else: ok.append('tryk-flader på mobil i Chromium bestået')
+else:
+    advarsler.append('node findes ikke her – browsertesten af tryk-flader er IKKE kørt')
+
 # ---------- 9c. Kort og indkøbsliste skal vise samme andelår (Kvickly-42, 2026-12-23) ----------
 # Retskortet regner med de tilbud, retten selv er koblet til (retter.json); indkøbslisten vælger blandt ALLE butikkens tilbud af typen
 # (opskrifter.json: typer + tilbud). Står et andelårstilbud fra butikken i typelisten, men ikke på rettens andelår-ingrediens, viser kortet
