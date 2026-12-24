@@ -23,6 +23,7 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tilbud import BUTIKKER, SNAPSHOT  # noqa: E402
 from billeder import slug  # noqa: E402
+from graenser import MIN_RETTER_PR_BUTIK, MAX_RET_PRIS  # noqa: E402
 
 ROD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FELTER = ['navn', 'maengde', 'enhed', 'basisvare', 'tilbud']
@@ -261,14 +262,15 @@ def main():
 
     for butik, b in BUTIKKER.items():
         if butik not in kilder:
+            fejl.append(f"FEJL butik={butik} regel=min{MIN_RETTER_PR_BUTIK} antal=0 (kildefil scripts/retter/{butik}.json mangler)")
             continue
         info = data['butikker'].get(butik)
         if not info:
-            fejl.append(f"{butik}: ingen tilbud i øjebliksbilledet – kør scripts/tilbud.py {butik}")
+            fejl.append(f"FEJL butik={butik} regel=min{MIN_RETTER_PR_BUTIK} antal=0 (ingen tilbud i øjebliksbilledet – kør scripts/tilbud.py {butik})")
             continue
         avis_ids = [a['id'] for a in info['aviser']]
         if kilder[butik]['avis'] not in avis_ids:
-            fejl.append(f"{butik}: retterne er lavet til avis {kilder[butik]['avis']}, men øjebliksbilledet har {avis_ids}")
+            fejl.append(f"FEJL butik={butik} regel=min{MIN_RETTER_PR_BUTIK} antal=0 (retterne er lavet til avis {kilder[butik]['avis']}, men øjebliksbilledet har {avis_ids})")
             continue
         retter, brugte, navne = [], {}, set()
         sjaeldne = set()
@@ -289,7 +291,7 @@ def main():
                 d['basisvare'] = bool(d['basisvare'])
                 for tid in d['tilbud']:
                     if not tid.startswith(b['prefix']) or tid not in alle:
-                        fejl.append(f"{butik}: '{r['navn']}' bruger ugyldigt tilbuds-id {tid}")
+                        fejl.append(f"FEJL butik={butik} regel=ugyldigt_id ret='{r['navn']}' id={tid}")
                 d['tilbud'] = [t for t in d['tilbud'] if t.startswith(b['prefix']) and t in alle]
                 for t in d['tilbud']:  # forbudte par (ris -> riskiks) gælder alle tilbud, også alternativerne
                     fp = forbudt_par(d['navn'], alle[t]['navn'])
@@ -324,6 +326,8 @@ def main():
             andel = sum(1 for i in ikke_basis if i['tilbud']) / max(1, len(ikke_basis))
             if not behov:
                 fejl.append(f"{butik}: '{r['navn']}' har ingen tilbudsvarer")
+            if pris + oevrigt > MAX_RET_PRIS:
+                fejl.append(f"FEJL butik={butik} regel=maxpris ret='{r['navn']}' pris={round(pris + oevrigt, 2)} kr (højst {MAX_RET_PRIS} kr)")
             if SOED_RET.search(r['navn']):
                 fejl.append(f"{butik}: '{r['navn']}' er en sød ret/dessert – kun rigtig aftensmad (fjern den)")
             billede = f"billeder/{slug(r['navn'])}.jpg"
@@ -333,6 +337,8 @@ def main():
                            'pris_tilbud': round(pris, 2), 'pris_oevrigt': round(oevrigt, 2),
                            'pris_i_alt': round(pris + oevrigt, 2), 'pris_forbrug': round(forbrug, 2),
                            'andel_tilbud': round(andel, 2)})
+        if len(retter) < MIN_RETTER_PR_BUTIK:
+            fejl.append(f"FEJL butik={butik} regel=min{MIN_RETTER_PR_BUTIK} antal={len(retter)} (mindst {MIN_RETTER_PR_BUTIK} retter)")
         if len(sjaeldne) > MAX_SJAELDEN:
             advarsler.append(f"{butik}: {len(sjaeldne)} retter bruger frysepizza/paneret/pommes (højst {MAX_SJAELDEN} 'i ny og næ'): {', '.join(sorted(sjaeldne))}")
         # Rest-tip: store pakker (efter 4 personers behov bliver >=30 % tilbage) som kun få retter bruger,
