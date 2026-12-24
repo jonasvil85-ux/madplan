@@ -886,6 +886,22 @@ header.top .maerke .logo-navn span { color: var(--sek); }
   .kalender .dag-knapper .byt-knap { background: rgba(255,255,255,.9); padding: 3px 6px; }
   .kalender .dag-knapper .byt-knap span { display: none; }
   .kalender .dag-kort.fravalgt .dag-top { padding: 7px 10px 5px; }
+  /* Tryk-flader på mobil (kun madplanen): Byt og Spis ude som to rigtige knapper under retten, liste-ikonet med 44 px zone, butiksfelter 44 px */
+  .simulering .kalender > .dag-kort { flex-basis: 160px; }
+  .simulering .kalender .dag-knapper { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 8px 10px; margin: 0; }
+  .simulering .kalender .dag-knapper .byt-knap { min-height: 44px; padding: 0 2px; gap: 3px; justify-content: center; border-radius: 10px; font-size: 13px; background: var(--surface-2); border-color: var(--border); color: var(--text-2); }
+  .simulering .kalender .dag-knapper .byt-knap .ikon-svg { width: 15px; height: 15px; flex: none; }
+  .simulering .kalender .dag-knapper .byt-knap span { display: inline; white-space: nowrap; }
+  .simulering .kalender .dag-knapper .byt-knap:active, .simulering .kalender .dag-fra .byt-knap:active { transform: scale(.97); transition: transform 80ms; }
+  .simulering .kalender .dag-knapper .byt-knap:focus-visible, .simulering .kalender .dag-fra .byt-knap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .simulering .kalender .dag-fra .byt-knap { align-self: stretch; justify-content: center; min-height: 44px; margin: 8px 0 0; border-radius: 10px; }
+  .simulering .kalender .dag-bil-sim .ing-knap { width: 44px; height: 44px; right: 0; bottom: 0; background: transparent; border: 0; border-radius: 0; }
+  .simulering .kalender .dag-bil-sim .ing-knap::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: rgba(255,255,255,.9); border: 1px solid rgba(60,45,30,.2); }
+  .simulering .kalender .dag-bil-sim .ing-knap .ikon-svg { position: relative; }
+  .simulering .kalender .dag-bil-sim .ing-knap:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .butik-chips { gap: 8px; }
+  .butik-chip { height: 44px; }
+  .afkryds { pointer-events: none; }
   .kalender .dag-fra { padding: 10px; }
   .niveauer.katraekke { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -20px 12px; padding: 0 20px 4px; }
   .niveau.kat { flex: 0 0 150px; scroll-snap-align: start; min-height: 104px; }
@@ -2087,11 +2103,11 @@ function simuleringHtml() {
     }
     const kp = kortPriser(r);
     return `<div class="dag-kort">
-      <div class="dag-top"><b>${DAGE[dato.getDay()]}</b><small>${dato.getDate()}/${dato.getMonth() + 1}</small>
-        <span class="dag-knapper"><button type="button" class="byt-knap" data-sim-byt="${i}" title="Byt ret" aria-label="Byt ${DAGE[dato.getDay()]}s ret">${ikon('refresh')}<span>Byt</span></button>
-        <button type="button" class="byt-knap" data-sim-fjern="${i}" title="Fjern dagen (spiser ude)" aria-label="Fjern ${DAGE[dato.getDay()]} – spiser ude">${ikon('minus')}<span>Fjern</span></button></span></div>
+      <div class="dag-top"><b>${DAGE[dato.getDay()]}</b><small>${dato.getDate()}/${dato.getMonth() + 1}</small></div>
       <div class="dag-bil-sim ${r.billede ? '' : 'ingen'}">${r.billede ? `<img src="${esc(r.billede)}" alt="" loading="${i < 4 ? 'eager' : 'lazy'}" width="360" height="270">` : ikon('utensils')}${ingKnap(r.id, i)}</div>
       <div class="dag-ret">${esc(r.navn)}${mult > 1 ? '<span class="dobbelt" title="Retten laves i dobbelt portion, så resten af pakkerne bruges. Frys den ene halvdel til en anden dag.">Lav dobbelt – frys halvdelen</span>' : ''}</div>
+      <span class="dag-knapper"><button type="button" class="byt-knap" data-sim-byt="${i}" title="Byt ret" aria-label="Byt ${DAGE[dato.getDay()]}s ret">${ikon('refresh')}<span>Byt</span></button>
+        <button type="button" class="byt-knap" data-sim-fjern="${i}" title="Fjern dagen (spiser ude)" aria-label="Fjern ${DAGE[dato.getDay()]} – spiser ude">${ikon('minus')}<span>Spis ude</span></button></span>
       <div class="dag-meta" title="Ca. pris pr. person">${r.tid_minutter} min · ${kr(Math.round(kp.indkoeb / kp.pers))}/pers.</div>
     </div>`;
   }).join('');
@@ -2355,7 +2371,7 @@ function butikPanel() {
   return `<div class="panel butikpanel"><div class="butik-grid">
     <div class="butik-venstre"><h2>Hvor handler du?</h2><div class="butik-chips">${alle.map(k => { const b = data.butikker[k], valgt = state.butikker.includes(k); return `
       <button type="button" class="butik-chip ${valgt ? 'aktiv' : ''} ${ub.includes(k) ? 'ubrugt' : ''} ${udloebet(b) ? 'udloebet' : ''}" data-butikvalg="${k}" aria-pressed="${valgt}" title="${esc(b.navn)}${ub.includes(k) ? ' – ikke med i madplanen: det er ikke billigere' : ''}${udloebet(b) ? ' – avisen er udløbet' : ''}" style="--brand:${esc(b.farve || '#10B981')}">
-        ${logo(b)}<span class="bc-navn">${esc(b.navn)}${udloebet(b) ? ' – avisen er udløbet' : ''}</span><i class="afkryds">✓</i>
+        ${logo(b)}<span class="bc-navn">${esc(b.navn)}${udloebet(b) ? ' – avisen er udløbet' : ''}</span><i class="afkryds" aria-hidden="true">✓</i>
       </button>`; }).join('')}</div></div>
     <div class="butik-hoejre" id="antal-plads">${antalValgHtml()}</div>
     <p class="ubrugt-note" id="note-plads">${ubrugtNote()}</p>
@@ -3038,7 +3054,7 @@ const INTRO_TRIN = [
   { sel: '#husstand-plads', titel: 'Hvem skal spise med?', tekst: 'Vælg her, hvor mange voksne og børn I er. Så passer mængder og priser til jer.' },
   { sel: '.butik-chips', titel: 'Vælg dine butikker', tekst: 'Tryk på de butikker, du vil have tilbud fra. Du kan vælge flere.' },
   { sel: '#antal-plads', titel: 'Hvor mange butikker?', tekst: 'Se, hvad ugens mad koster, hvis du handler i 1, 2 eller 3 butikker. Tryk på det felt, du vil bruge.' },
-  { sel: '#sim-plads .dag-kort', titel: 'Din madplan', tekst: 'Her er ugens retter. Tryk Byt for en anden ret, eller Fjern, hvis du spiser ude den dag.' },
+  { sel: '#sim-plads .dag-kort', titel: 'Din madplan', tekst: 'Her er ugens retter. Tryk Byt for en anden ret, eller Spis ude, hvis du ikke skal have aftensmad den dag.' },
   { sel: '[data-sim-indkoeb]', side: 'over', titel: 'Klar til at handle?', tekst: 'Tryk her, når du er tilfreds – så laver vi indkøbssedlen til dig.' },
   { sel: '[data-sim-vaelg]', side: 'over', titel: 'Vil du vælge selv?', tekst: 'Tryk her for at se alle retter og selv vælge dem, du har lyst til. Brug kategorierne øverst, fx Budget eller Fitness.' },
 ];
