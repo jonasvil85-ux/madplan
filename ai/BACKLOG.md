@@ -7,6 +7,12 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
 
 ## Åbne krav
 
+- [ ] [UX] [A] Mobil: "Byt ret"-knapperne og butikvalget er for små at ramme (Ejer 2026-12-24; Browser-QA måler 30 tryk-flader under 40 px på mobil, 31 på computer)
+  Krav: på mobil (390 px) skal knapperne "Byt [dag]s ret" i ugeforslaget og butikvalgets knapper være mindst 44 px høje og have luft mellem sig. Ingen andre dele af siden røres.
+  Hvorfor: en familie vælger butik og bytter retter med tommelfingeren; for små knapper giver fejltryk og irritation. Tallet er målt af Browser-QA hver dag, så det kan følges.
+  Accept: (1) Browser-QA (mob) viser ingen "Byt … ret"-knapper og ingen butikvalg blandt tryk-fladerne under 40 px; (2) ingen vandret scroll og 0 JS-fejl på mob og desk; (3) flowet gennem de 5 trin er stadig ok; (4) kontrol.py BESTÅET; (5) ugeforslagets og indkøbslistens tal er uændrede (regression).
+  Ikke-mål: sidefod, filtre, beregning. Afløser ikke det parkerede, større "Mobil: tryk-flader og luft" længere nede.
+
 - [x] [DATA] [A] Kvickly-42: listen må ikke vælge berberiandelår (105 kr), når retten ikke er andelår (SLÅET SAMMEN 2026-12-23 kørsel 2 af kontrollanten som klasse H: ai/2026-12-23-kvickly-andelaar 91e2e86, merge a16eda4, forsøg 2 – kort og liste bruger nu begge K32; Ejeren bør afgøre, om tilbud dyrere end normalpris-skønnet skal vælges; se ai/rapporter/2026-12-23-kontrol.md, kørsel 2) (Ejer 2026-12-22, fra kontrollantens bemærkning 2026-12-21) (AFVIST 2026-12-22 kørsel 2 af kontrollanten, forsøg 1 af 3: ai/2026-12-22-kort-liste-samme-vare 58b39eb – listen vælger stadig K32 (105 kr) mod kortets 81 kr, fordi K32 står i opskrifter.json typer/tilbud; den nye kontrol læser kun retter.json og fanger det ikke; se ai/rapporter/2026-12-22-kontrol.md, kørsel 2)
   Krav: kortet for kvickly-42 viser normalpris 81 kr, men indkøbslisten vælger K32 berberiandelår (105 kr). Kort og liste skal vise samme vare og pris.
   Hvorfor: kort og liste, der ikke stemmer, koster tillid.
