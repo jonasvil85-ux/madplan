@@ -166,6 +166,12 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Hvorfor: ingen kan i dag se, hvor i flowet brugerne falder fra; fastholdelse og søgetrafik kan ikke vurderes uden måling.
   Accept: (1) hændelser sender kun navnet på hændelsen (ingen parametre med persondata eller indkøbsvarer), (2) siden virker uændret, hvis scriptet er blokeret, (3) browsertesten viser 0 JavaScript-fejl, (4) privatlivspolitikken dækker det; mener Ejeren, at den skal ændres, skrives forslaget til Jonas (grundlov), og kravet venter, (5) `kontrol.py` BESTÅET.
   Ikke-mål: cookies, bruger-id, tredjepartsværktøjer, egen tabel i Supabase.
+- [ ] [UX] [H] Opskriftssider: ren print-stil (SEO/vækst 2026-12-24, uge 52; hypotese)
+  Krav: `scripts/byg_sider.py` skriver en `@media print`-regel på opskriftssiderne, der skjuler topmenu, relaterede retter og knapper og viser titel, billede, ingredienser og fremgangsmåde læseligt på A4 uden at skære tekst over.
+  Hvorfor: en opskrift bruges i køkkenet. HYPOTESE: nogle printer eller gemmer som PDF; i dag har siderne ingen print-stil (forsiden har). Brug er ikke målt.
+  Accept: (1) alle 193 sider har reglen, (2) Chromium-test med print-emulering: navigation og relaterede retter er skjult, ingredienser og fremgangsmåde er synlige, (3) skærmvisningen er uændret (billedsammenligning eller DOM-tjek), (4) ingen priser, tilbud eller opskrifter ændres, (5) `kontrol.py` BESTÅET; klasse H fordi `byg_*.py` røres, før/efter-tabel for 9 butikker uændret.
+  Ikke-mål: udskriv af forsiden, indkøbsseddel eller ugeplan; PDF-generering.
+
 - [ ] [SEO] [A] Sitemap med ærlig lastmod (SEO/vækst 2026-12-03, uge 49; hypotese)
   Krav: `scripts/byg_sider.py` skriver `<lastmod>` (ÅÅÅÅ-MM-DD) på hver adresse i `sitemap.xml`, hentet fra den faktiske ændringsdato for siden (fx git-dato eller filens indhold), ikke dagens dato for alle.
   Hvorfor: sitemap har 196 adresser og ingen lastmod. HYPOTESE: ærlig lastmod hjælper gen-crawl; ingen placering lovet.
