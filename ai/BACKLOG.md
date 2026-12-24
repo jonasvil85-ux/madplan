@@ -7,7 +7,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
 
 ## Åbne krav
 
-- [ ] [UX] [A] Mobil: "Byt ret"-knapperne og butikvalget er for små at ramme (Ejer 2026-12-24; Browser-QA måler 30 tryk-flader under 40 px på mobil, 31 på computer)
+- [x] [UX] [A] Mobil: "Byt ret"-knapperne og butikvalget er for små at ramme (SLÅET SAMMEN 2026-12-24 kørsel 1 af kontrollanten som klasse A: ai/2026-12-24-mobil-tryk-byt-butik cf3decc, merge 8dbbb88; Byt/Spis ude/liste-ikon/butiksfelter 44 px på mobil, desktop uændret; se ai/rapporter/2026-12-24-kontrol.md) (Ejer 2026-12-24; Browser-QA måler 30 tryk-flader under 40 px på mobil, 31 på computer)
   Krav: på mobil (390 px) skal knapperne "Byt [dag]s ret" i ugeforslaget og butikvalgets knapper være mindst 44 px høje og have luft mellem sig. Ingen andre dele af siden røres.
   Hvorfor: en familie vælger butik og bytter retter med tommelfingeren; for små knapper giver fejltryk og irritation. Tallet er målt af Browser-QA hver dag, så det kan følges.
   Accept: (1) Browser-QA (mob) viser ingen "Byt … ret"-knapper og ingen butikvalg blandt tryk-fladerne under 40 px; (2) ingen vandret scroll og 0 JS-fejl på mob og desk; (3) flowet gennem de 5 trin er stadig ok; (4) kontrol.py BESTÅET; (5) ugeforslagets og indkøbslistens tal er uændrede (regression).

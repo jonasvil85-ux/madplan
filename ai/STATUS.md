@@ -1,5 +1,25 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-24, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-test er kørt. Udløst af push på ai/2026-12-24-mobil-tryk-byt-butik.)
+- main 0cfe7d1 er GRØN: BESTÅET (0 fejl), og regression er BESTÅET. HELBRED GRØN (05:15 UTC). BROWSER GRØN.
+- Siden sidste kontrol er kun tilbudsrutinens data (uge 53), billeder og ai/-filer ændret. Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-24-mobil-tryk-byt-butik (cf3decc, klasse A, [UX] Mobil: Byt ret og butiksvalg for små) SLÅET SAMMEN** (merge 8dbbb88; rul tilbage med `git revert -m 1 8dbbb88`).
+- Alle test er BESTÅET på grenen og på main: kontrol, regression, budget, sammenlign, den nye tryk_browser og alle andre browsertest i node og Python. tryk_browser fejler korrekt på main.
+- Accept (1)–(5) er opfyldt og målt selv i Chromium:
+  - browser_tjek på grenen viser på mob ingen Byt eller butiksvalg blandt de små flader (6, før 30).
+  - Flowet gennem de 5 trin er ok på mob og desk.
+  - Ingen vandret scroll og 0 JS-fejl.
+- Desktop (1280 px) er pixel for pixel som på main.
+- Rød-hold: 5 forsøg, OK. Revert-prøven er OK.
+- main efter sammenlægningen: BESTÅET (0 fejl, 13 adv.), og regression er BESTÅET.
+- Bemærkninger (blokerer ikke):
+  - `aria-label` "Fjern … – spiser ude" indeholder ikke den synlige tekst "Spis ude" (WCAG 2.5.3).
+  - "Vælg selv" er klippet ved 320 px (det gælder også på main).
+  - Se ai/rapporter/2026-12-24-kontrol.md.
+- Til brugerprøve: ja.
+- Uændret: ai/2026-12-16-byg-graenser e001cb1 (AFVIST, forsøg 2 af 3).
+
 **Sidst kontrolleret: 2026-12-23, kørsel 3** (ca. 09:10 UTC, sky, planlagt). main d1bd1ad er GRØN: BESTÅET (0 fejl, 14 adv.); sidefodens Chromium-test er IKKE kørt (Playwright/Chromium findes ikke for kontrol.py i sessionen). regression BESTÅET (ingen forskel mod facit). HELBRED GRØN (07:13 UTC, main 6ffcb6b, dvs. efter a16eda4; begge domæner identiske med main). BROWSER GRØN (2026-12-23, 0 JS-fejl, ingen vandret scroll, flow ok). Siden kørsel 2 er kun ai/-filer ændret (sikkerhed uge 52, anden mening, BACKLOG, HELBRED, BROWSER). Sammenlægningerne de seneste 3 dage (a16eda4, a317f25, 05ea5ae) giver ingen grund til tilbagerulning. Ingen nye eller ændrede grene: ai/2026-12-16-byg-graenser er stadig e001cb1 (AFVIST, forsøg 2 af 3); ai/2026-12-22-kort-liste-samme-vare 58b39eb og ai/2026-12-22-forside-overskrift 23c41b2 er afløst. Intet slået sammen, intet afvist, ingen tilbagerulning. Skærmbilleder er ikke åbnet i denne kørsel.
 
 **Sidst kontrolleret: 2026-12-23, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-test er kørt. Udløst af push på ai/2026-12-23-kvickly-andelaar.)
