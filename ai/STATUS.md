@@ -1,5 +1,7 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-24, kørsel 3** (ca. 09:10 UTC, sky, planlagt). main 0ab837b er GRØN: BESTÅET (0 fejl, 14 adv.). Sidefodens Chromium-test er IKKE kørt, fordi Playwright/Chromium ikke findes for kontrol.py i sessionen. regression er BESTÅET (ingen forskel mod facit). HELBRED er GRØN (07:15 UTC, main e5bf54e, begge domæner identiske med main). BROWSER er GRØN (2026-12-24, 0 JS-fejl, ingen vandret scroll, flow ok). Sammenlægningerne de seneste 3 dage (fd57990, 8dbbb88, a16eda4, a317f25) giver ingen grund til tilbagerulning. Ingen nye eller ændrede grene siden kørsel 2. Alle uafsluttede ai/-grene er allerede afgjort (afløst, dublet eller afvist), bl.a. ai/2026-12-16-byg-graenser e001cb1, som er afløst af den sammenlagte 12-24-gren. Intet er slået sammen, intet afvist og intet rullet tilbage. Skærmbilleder er ikke åbnet i denne kørsel.
+
 **Sidst kontrolleret: 2026-12-24, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-test er kørt. Udløst af push på ai/2026-12-24-byg-graenser.)
 - main før kørslen var GRØN. HELBRED GRØN (06:55 UTC). BROWSER GRØN.
 - Intet er udgivet uden kontrol. Ingen tilbagerulning.
