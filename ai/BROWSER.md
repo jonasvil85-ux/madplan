@@ -9,7 +9,7 @@ Skrevet af GitHub-handlingen "Browser-QA" (`scripts/tests/browser_tjek.py`) med 
 ### mob (390 px)
 - Indlæsning (load-hændelsen): under 1 s · største indhold vist: under 1 s
 - Vandret scroll: nej · JavaScript-fejl: 0 · ødelagte billeder: 0 · billeder uden alt: 0
-- Små tryk-flader (under 40 px): 30 – fx 365discount✓; Bilka✓; Byt Fredags ret; Byt Lørdags ret; Byt Mandags ret; Byt Onsdags ret; Byt Søndags ret; Byt Tirsdags ret
+- Små tryk-flader (under 40 px): 6 – fx Dine valg: 2 voksne + 2 børn; INPUT; Log ind; Om priserne; Opret gratis bruger; Slet valg
 - Flow: brug forslaget: ok, trin 2: ok, trin 3: ok, trin 4: ok, trin 5: ok
 - Trin set: butik, retter, liste, tilfoej, seddel
 
