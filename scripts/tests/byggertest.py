@@ -32,7 +32,7 @@ def ret(navn, maengde, tid, ing='kyllingebryst', basis=0):
             'tid_minutter': 30, 'spis_tidligt': False, 'fremgangsmaade': ['Tilbered.'],
             'ingredienser': [[ing, maengde, 'g', 0, tid if isinstance(tid, list) else [tid]]]}
 
-def kor(mappe, maengde, tilbudsmaengde, uden_tjek=False, ing='kyllingebryst', titel='Kyllingebryst', uden_par=False, antal=40, pris=20, uden_min=False, uden_max=False, tid='R1', uden_kilde=None, uden_kilde_tjek=False, forkert_avis=None, uden_snap=None):
+def kor(mappe, maengde, tilbudsmaengde, uden_tjek=False, ing='kyllingebryst', titel='Kyllingebryst', uden_par=False, antal=40, pris=20, uden_min=False, uden_max=False, tid='R1', uden_kilde=None, uden_kilde_tjek=False, forkert_avis=None, uden_snap=None, muter=None):
     """Bygger en frisk sandkasse og kører byggeren; returnerer (exit, output, retter.json findes)."""
     if os.path.exists(mappe):
         shutil.rmtree(mappe)
@@ -74,7 +74,10 @@ def kor(mappe, maengde, tilbudsmaengde, uden_tjek=False, ing='kyllingebryst', ti
         if b == uden_kilde:
             continue
         n = antal if b == 'rema' else 40
-        json.dump({'avis': 'FORKERT' if b == forkert_avis else 'TESTAVIS', 'retter': [ret(f'Testret æøå {i}', maengde, tid if b == 'rema' else pre + '1', ing) for i in range(n)]},
+        liste = [ret(f'Testret æøå {i}', maengde, tid if b == 'rema' else pre + '1', ing) for i in range(n)]
+        if muter and b == 'rema':
+            muter(liste)
+        json.dump({'avis': 'FORKERT' if b == forkert_avis else 'TESTAVIS', 'retter': liste},
                   open(os.path.join(mappe, 'scripts', 'retter', b + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     json.dump(snap, open(os.path.join(mappe, 'scripts', 'tilbud_snapshot.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     p = subprocess.run([sys.executable, '-I', kopi], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=120, cwd=mappe)
@@ -156,6 +159,30 @@ try:
     tjek('butik uden for øjebliksbilledet giver exit 1', kode == 1, f'exit {kode}: {ud[-200:]}')
     tjek('uden for øjebliksbilledet: FEJL butik=rema regel=min40 antal=0', 'FEJL butik=rema regel=min40 antal=0' in ud and 'øjebliksbilledet' in ud, ud[-300:])
     tjek('uden for øjebliksbilledet skriver ingen retter.json', not skrevet)
+    # 14. Ens fejlformat: ALLE fejltyper er på formen "FEJL butik=<butik> regel=<regel> …", én pr. linje (kantsager: æøå, flere fejl, mellemrum i rettens navn)
+    LINJE = re.compile(r"^FEJL butik=[a-z0-9_]+ regel=[a-z0-9_]+( .*)?$")
+    def uden_ingredienstilbud(l): l[0]['ingredienser'][0][4] = []
+    def dublet(l): l[1]['navn'] = l[0]['navn']
+    def ukendt_niveau(l): l[0]['niveau'] = 'luksus'
+    def uden_koekken(l): l[0]['koekken'] = 'marsmad'
+    def soed(l): l[0]['navn'] = 'Æblekage med fløde æøå'
+    def ukendt_som(l): l[0] = {'som': 'Findes ikke æøå'}
+    def to_fejl(l): dublet(l); ukendt_niveau(l)
+    sager = [('ingen_tilbudsvarer', dict(muter=uden_ingredienstilbud)), ('dublet', dict(muter=dublet)),
+             ('ukendt_niveau', dict(muter=ukendt_niveau)), ('mangler_koekken', dict(muter=uden_koekken)),
+             ('soed_ret', dict(muter=soed)), ('ukendt_opskrift', dict(muter=ukendt_som)),
+             ('daekning', dict(tilbudsmaengde='50')), ('forbudt_par', dict(ing='ris', titel='Nordthy Mini ris- eller majskiks')),
+             ('maxpris', dict(pris=451)), ('ugyldigt_id', dict(tid='R99')), ('min40', dict(antal=39))]
+    for regel, kw in sager:
+        kw = dict(kw); tm = kw.pop('tilbudsmaengde', '500')
+        kode, ud, skrevet = kor(m, 500, tm, **kw)
+        linjer = [l for l in ud.splitlines() if 'regel=' in l or l.startswith('FEJL')]
+        tjek(f'fejlformat {regel}: exit 1 og ingen retter.json', kode == 1 and not skrevet, f'exit {kode}: {ud[-200:]}')
+        tjek(f'fejlformat {regel}: en linje har regel={regel}', any(f'regel={regel}' in l for l in linjer), ud[-300:])
+        daarlige = [l for l in linjer if not LINJE.match(l)]
+        tjek(f'fejlformat {regel}: alle fejllinjer er FEJL butik=… regel=…', not daarlige and bool(linjer), '; '.join(daarlige)[:300])
+    kode, ud, skrevet = kor(m, 500, '500', muter=to_fejl)
+    tjek('fejlformat: to fejl giver to linjer', ud.count('regel=dublet') == 1 and ud.count('regel=ukendt_niveau') == 1, ud[-300:])
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
