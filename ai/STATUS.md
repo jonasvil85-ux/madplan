@@ -1,5 +1,18 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-25, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-test er kørt. Udløst af push på ai/2026-12-25-spis-ude-navn.)
+- main 433d824 er GRØN: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET. HELBRED GRØN (05:13 UTC). BROWSER GRØN.
+- Siden sidste kontrol er kun tilbudsrutinens data (uge 52/53) og ai/-filer ændret. Intet er udgivet uden kontrol. Ingen tilbagerulning.
+- Udgivet: index.html, retter.json og sw.js på madplan-blue.vercel.app er identiske med main (sha1).
+
+**ai/2026-12-25-spis-ude-navn (2485827, klasse A, [UX] Spis ude: tilgængeligt navn) AFVIST, forsøg 1 af 3 (indholdsfejl).**
+- Alle test er BESTÅET på grenen: kontrol, regression (py og js), budget, sammenlign, monotoni, pool_pris, tilbudsgrupper, tryk_browser og sammenlign_browser.
+- Accept (1)–(5) er opfyldt og målt selv i Chromium.
+- Fejlen: index.html linje 909 (`.sim-valg .knap { flex: 1 1 0; min-width: 0; nowrap }`) klipper hovedknappen "Brug forslaget →" ved 360–378 px (bl.a. 375 px). Pilen er skåret af: scrollWidth er 126 og clientWidth 116–125.
+- På main klippes knappen ikke ved nogen bredde fra 355 til 399 px. Rapportens påstand "samme bredde som før" passer ikke.
+- Klipningen er flyttet fra "Vælg selv" til hovedknappen. Ret stak-grænsen, så ingen `.sim-valg`-tekst klippes ved 320–400 px, og tilføj en browsertest, der fejler, når det sker.
+- Se ai/rapporter/2026-12-25-kontrol.md.
+
 **Sidst kontrolleret: 2026-12-24, kørsel 3** (ca. 09:10 UTC, sky, planlagt). main 0ab837b er GRØN: BESTÅET (0 fejl, 14 adv.). Sidefodens Chromium-test er IKKE kørt, fordi Playwright/Chromium ikke findes for kontrol.py i sessionen. regression er BESTÅET (ingen forskel mod facit). HELBRED er GRØN (07:15 UTC, main e5bf54e, begge domæner identiske med main). BROWSER er GRØN (2026-12-24, 0 JS-fejl, ingen vandret scroll, flow ok). Sammenlægningerne de seneste 3 dage (fd57990, 8dbbb88, a16eda4, a317f25) giver ingen grund til tilbagerulning. Ingen nye eller ændrede grene siden kørsel 2. Alle uafsluttede ai/-grene er allerede afgjort (afløst, dublet eller afvist), bl.a. ai/2026-12-16-byg-graenser e001cb1, som er afløst af den sammenlagte 12-24-gren. Intet er slået sammen, intet afvist og intet rullet tilbage. Skærmbilleder er ikke åbnet i denne kørsel.
 
 **Sidst kontrolleret: 2026-12-24, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-test er kørt. Udløst af push på ai/2026-12-24-byg-graenser.)
@@ -509,6 +522,7 @@ Bemærk: søgetesten (soeg_browser.js) kræver node-Playwright; uden den giver k
 (ingen – 090801b og 4211735 efterprøvet og rullet tilbage 2026-11-17)
 
 ## Afvist – udvikleren retter
+- ai/2026-12-25-spis-ude-navn (2485827, forsøg 1 af 3, klasse A, [UX] Spis ude: tilgængeligt navn): AFVIST 2026-12-25 kørsel 1 – indholdsfejl. "Brug forslaget →" klippes ved 360–378 px, fordi `.sim-valg .knap` har `flex: 1 1 0; min-width: 0` (index.html:909). Det sker ikke på main. Accept (1)–(5) er ellers opfyldt.
 - ai/2026-12-15-opskriftsside-overgang (2aec6de, klasse H, [UX] Opskriftsside: overgang til ugens tilbud): AFVIST 2026-12-15 kørsel 2 – procedural, tæller ikke (før/efter-tabellen mangler i rapporten). Indholdet er godkendt; tilføj kun tabellen.
 - ai/2026-12-10-ux (585c5d1, forsøg 2 af 3, klasse A, [UX] Gode tilbud: småting): AFVIST 2026-12-10 kørsel 2 – indholdsfejl (Ejer (2)). Mutationen M4 (`renderListe` viser `linjer` i stedet for `udfoldet`) fanges ikke af tilbudsgrupper.js eller gruppe_browser.js. Med M4 hopper en afkrydset række fra nr. 5 til nr. 7 ved fold ud. Koden er korrekt; kun testene skal rettes. Én rettelse tilbage.
 - ai/2026-12-09-ux (a823035, forsøg 1 af 3, klasse A, [UX] Gode tilbud: småting) – AFLØST af ai/2026-12-10-ux (forsøg 2, afvist). Oprindeligt: AFVIST 2026-12-09 kørsel 2 – indholdsfejl. I en udfoldet gruppe flytter en række ved afkrydsning (nr. 7 → nr. 5), og nabo-rækken glider ind under fingeren. Det sker ikke på main. Ret: rækkefølgen må ikke ændre sig ved afkrydsning i en udfoldet gruppe, og det skal testes gennem renderListe.
