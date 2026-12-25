@@ -1,5 +1,7 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-25, kørsel 3** (ca. 09:10 UTC, sky, planlagt). main 2e7955c er GRØN: BESTÅET (0 fejl, 17 adv.). Sidefodens Chromium-test er IKKE kørt (ingen Playwright for kontrol.py i sessionen). regression er BESTÅET (ingen forskel mod facit). HELBRED GRØN (07:05 UTC, begge domæner identiske med main). BROWSER GRØN (2026-12-25, 0 JS-fejl, ingen vandret scroll, flow ok). Sammenlægningerne de seneste 3 dage (fd57990, 8dbbb88, a16eda4) giver ingen grund til tilbagerulning. Ingen nye commits på ai/-grene siden kørsel 2: ai/2026-12-25-ens-fejlformat 4c5c405 er stadig AFVIST (procedural, mangler H-punkt 2), ai/2026-12-25-spis-ude-navn 2485827 er stadig AFVIST (forsøg 1 af 3). Ingen nye forsøg talt. Intet slået sammen, intet rullet tilbage. Skærmbilleder er ikke åbnet i denne kørsel.
+
 **Sidst kontrolleret: 2026-12-25, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. Udløst af push på ai/2026-12-25-ens-fejlformat. node-Playwright er ikke lagt ind, så browsertestene, der kun findes i node, er ikke kørt. Grenen rører ikke siden.)
 - main f8e8625 er GRØN: BESTÅET (0 fejl, 20 adv.), og regression er BESTÅET. HELBRED GRØN (06:53 UTC). BROWSER GRØN.
 - Udgivet: index.html, retter.json og sw.js er identiske med main (sha1). Intet er udgivet uden kontrol. Ingen tilbagerulning.
