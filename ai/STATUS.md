@@ -1,5 +1,19 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-25, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node. Udløst af push på ai/2026-12-25-ens-fejlformat. node-Playwright er ikke lagt ind, så browsertestene, der kun findes i node, er ikke kørt. Grenen rører ikke siden.)
+- main f8e8625 er GRØN: BESTÅET (0 fejl, 20 adv.), og regression er BESTÅET. HELBRED GRØN (06:53 UTC). BROWSER GRØN.
+- Udgivet: index.html, retter.json og sw.js er identiske med main (sha1). Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-25-ens-fejlformat (4c5c405, klasse H, [TEST] Ens fejlformat i byggeren) AFVIST – procedural, tæller ikke som forsøg.**
+- Alle test er BESTÅET på grenen: kontrol, regression (py og js), byggertest, budget, sammenlign og sammenlign_browser.
+- Accept (1)–(4) er opfyldt. Genbygningen giver data med samme indhold.
+- Rød-hold: 7 forsøg. 6 er OK, og det 7. er en ældre KeyError, der også findes på main. Revert-prøven er OK.
+- Manglen: H-punkt 2. Rapporten har ikke ugepris og antal linjer på indkøbslisten før og efter for de 9 butikker.
+- Ret kun rapporten. Koden behøver ikke ændres.
+- Bemærkning til Ejeren: RUTINE.md linje 112 nævner linjen `FEJL:`, som grenen fjerner. Det er grundlov, så foreslå Jonas en ny ordlyd.
+- Se ai/rapporter/2026-12-25-kontrol.md, kørsel 2.
+- Uændret: ai/2026-12-25-spis-ude-navn 2485827 (AFVIST, forsøg 1 af 3).
+
 **Sidst kontrolleret: 2026-12-25, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node. node-Playwright lå midlertidigt i /tmp, så alle Chromium-test er kørt. Udløst af push på ai/2026-12-25-spis-ude-navn.)
 - main 433d824 er GRØN: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET. HELBRED GRØN (05:13 UTC). BROWSER GRØN.
 - Siden sidste kontrol er kun tilbudsrutinens data (uge 52/53) og ai/-filer ændret. Intet er udgivet uden kontrol. Ingen tilbagerulning.

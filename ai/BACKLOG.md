@@ -32,7 +32,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Accept: (1) hvert aria-label på en knap med synlig tekst indeholder den tekst; (2) "Vælg selv" er fuldt læsbar ved 320 px; (3) ingen vandret scroll, 0 JS-fejl; (4) kontrol.py BESTÅET; (5) 390 px-målingen af tryk-flader er uændret eller bedre.
   Ikke-mål: ugeforslagets beregning, andre knapper.
 
-- [ ] [TEST] [A] Ens fejlformat i byggeren: `FEJL butik=… regel=…` for alle fejltyper (Ejer 2026-12-25, fra Kontrollantens bemærkning om byg-grænser)
+- [ ] [TEST] [A] Ens fejlformat i byggeren: `FEJL butik=… regel=…` for alle fejltyper (Ejer 2026-12-25, fra Kontrollantens bemærkning om byg-grænser) (AFVIST 2026-12-25 kørsel 2 af kontrollanten, procedural, tæller ikke: ai/2026-12-25-ens-fejlformat 4c5c405 – klasse H; koden og accept (1)–(4) er i orden, men rapporten mangler ugepris og antal linjer på indkøbslisten før og efter for 9 butikker; se ai/rapporter/2026-12-25-kontrol.md, kørsel 2)
   Krav: de ældre fejltyper i byggescripts skrives i samme format som de nye grænsefejl, så fejl kan læses maskinelt.
   Hvorfor: tilbudsrutinen kan så rette fejlen selv, før main bliver rød.
   Accept: (1) alle byggefejl har butik og regel; (2) retter.json og opskrifter.json er byte-identiske efter genbygning; (3) en test udløser mindst tre fejltyper; (4) kontrol.py BESTÅET.
