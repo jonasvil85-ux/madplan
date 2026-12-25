@@ -188,14 +188,14 @@ def udfold(r, bibliotek, fejl, butik):
     if 'som' not in r:
         return r
     if r['som'] not in bibliotek:
-        fejl.append(f"{butik}: 'som' peger på ukendt opskrift '{r['som']}'")
+        fejl.append(f"FEJL butik={butik} regel=ukendt_opskrift ret='{r['som']}'")
         return None
     ret = copy.deepcopy(bibliotek[r['som']])
     tilpas = r.get('tilbud', {})
     navne = {ing[0] for ing in ret['ingredienser']}
     for navn in tilpas:
         if navn not in navne:
-            fejl.append(f"{butik}: '{r['som']}' har ingen ingrediens '{navn}'")
+            fejl.append(f"FEJL butik={butik} regel=ukendt_ingrediens ret='{r['som']}' ingrediens='{navn}'")
     for ing in ret['ingredienser']:
         v = tilpas.get(ing[0], [])
         if isinstance(v, dict):
@@ -279,11 +279,11 @@ def main():
             if r is None:
                 continue
             if r.get('koekken') not in KOEKKENER:
-                fejl.append(f"{r['navn']}: mangler køkken ({KOEKKENER})")
+                fejl.append(f"FEJL butik={butik} regel=mangler_koekken ret='{r['navn']}' (gyldige: {KOEKKENER})")
             if r['niveau'] not in NIVEAUER:
-                fejl.append(f"{r['navn']}: ukendt niveau {r['niveau']}")
+                fejl.append(f"FEJL butik={butik} regel=ukendt_niveau ret='{r['navn']}' niveau={r['niveau']}")
             if r['navn'] in navne:
-                fejl.append(f"{butik}: '{r['navn']}' findes to gange")
+                fejl.append(f"FEJL butik={butik} regel=dublet ret='{r['navn']}' (findes to gange)")
             navne.add(r['navn'])
             ingredienser, behov = [], {}
             for ing in r['ingredienser']:
@@ -296,19 +296,19 @@ def main():
                 for t in d['tilbud']:  # forbudte par (ris -> riskiks) gælder alle tilbud, også alternativerne
                     fp = forbudt_par(d['navn'], alle[t]['navn'])
                     if fp:
-                        fejl.append(f"{butik}: '{r['navn']}' kobler '{d['navn']}' til {t} ({alle[t]['navn'][:50]}) – forbudt par ('{fp[0]}' må ikke kobles til '{fp[1]}')")
+                        fejl.append(f"FEJL butik={butik} regel=forbudt_par ret='{r['navn']}' ingrediens='{d['navn']}' id={t} – kobler til ({alle[t]['navn'][:50]}) – forbudt par ('{fp[0]}' må ikke kobles til '{fp[1]}')")
                 for t in d['tilbud']:  # kræv-par: ingrediensen må kun kobles til et tilbud, der nævner varen som helt ord
                     mk = mangler_krav(d['navn'], alle[t]['navn'])
                     if mk:
-                        fejl.append(f"{butik}: '{r['navn']}' kobler '{d['navn']}' til {t} ({alle[t]['navn'][:50]}) – tilbuddet nævner ikke '{mk[1]}'")
+                        fejl.append(f"FEJL butik={butik} regel=kraev_par ret='{r['navn']}' ingrediens='{d['navn']}' id={t} – kobler til ({alle[t]['navn'][:50]}) – tilbuddet nævner ikke '{mk[1]}'")
                 for t in d['tilbud'][:1]:  # det første tilbud er det, retten prissættes efter
                     dk = daekning(alle[t], d['maengde'], d['enhed'])
                     if dk is not None and dk < MIN_DAEKNING:
-                        fejl.append(f"{butik}: '{r['navn']}' kobler '{d['navn']}' ({d['maengde']} {d['enhed']}) til {t} ({alle[t]['navn'][:40]}, {alle[t].get('maengde')} {alle[t].get('enhed')}), som kun dækker {round(dk * 100)} % (under {round(MIN_DAEKNING * 100)} %)")
+                        fejl.append(f"FEJL butik={butik} regel=daekning ret='{r['navn']}' ingrediens='{d['navn']}' id={t} – ({d['maengde']} {d['enhed']}) kobles til ({alle[t]['navn'][:40]}, {alle[t].get('maengde')} {alle[t].get('enhed')}), som kun dækker {round(dk * 100)} % (under {round(MIN_DAEKNING * 100)} %)")
                 for t in d['tilbud']:
                     alt = [a.strip() for a in re.split(r'\s*,\s*| eller ', alle[t]['navn']) if a.strip()] or [alle[t]['navn']]
                     if all(FORARBEJDET.search(a) for a in alt):  # først når ALLE varer i tilbuddet er færdigvarer (et tilbud kan have flere varer; retten bruger én af dem)
-                        fejl.append(f"{butik}: '{r['navn']}' bruger færdigvare {t} ({alle[t]['navn'][:40]})")
+                        fejl.append(f"FEJL butik={butik} regel=faerdigvare ret='{r['navn']}' id={t} ({alle[t]['navn'][:40]})")
                     if all(SJAELDEN.search(a) for a in alt):
                         sjaeldne.add(r['navn'])
                 if d['tilbud']:
@@ -325,11 +325,11 @@ def main():
                 advarsler.append(f"{butik}: Studentermad '{r['navn']}' koster ca. {round((pris + oevrigt) / 4)} kr/pers. (loft {STUDENT_LOFT_PR_PERSON}) – gør den billigere eller flyt til Familiemad")
             andel = sum(1 for i in ikke_basis if i['tilbud']) / max(1, len(ikke_basis))
             if not behov:
-                fejl.append(f"{butik}: '{r['navn']}' har ingen tilbudsvarer")
+                fejl.append(f"FEJL butik={butik} regel=ingen_tilbudsvarer ret='{r['navn']}'")
             if pris + oevrigt > MAX_RET_PRIS:
                 fejl.append(f"FEJL butik={butik} regel=maxpris ret='{r['navn']}' pris={round(pris + oevrigt, 2)} kr (højst {MAX_RET_PRIS} kr)")
             if SOED_RET.search(r['navn']):
-                fejl.append(f"{butik}: '{r['navn']}' er en sød ret/dessert – kun rigtig aftensmad (fjern den)")
+                fejl.append(f"FEJL butik={butik} regel=soed_ret ret='{r['navn']}' (en sød ret/dessert – kun rigtig aftensmad, fjern den)")
             billede = f"billeder/{slug(r['navn'])}.jpg"
             if os.path.exists(os.path.join(ROD, billede)):
                 r = {**r, 'billede': billede}
@@ -371,7 +371,7 @@ def main():
         for t in kilder[butik].get('top', []):
             o = alle.get(t['id'])
             if not o or not t['id'].startswith(b['prefix']):
-                fejl.append(f"{butik}: top bruger ugyldigt tilbuds-id {t['id']}")
+                fejl.append(f"FEJL butik={butik} regel=ugyldigt_top_id id={t['id']}")
                 continue
             top.append({'navn': o['navn'], 'pris': o['pris'], 'maengde': o['maengde'], 'enhed': o['enhed'],
                          'billede': o['billede'], 'enhedspris': t.get('enhedspris', enhedspris(o)), 'hvorfor': t['hvorfor']})
@@ -398,7 +398,7 @@ def main():
     if advarsler:
         print('\nADVARSLER:\n- ' + '\n- '.join(advarsler))
     if fejl:
-        print('\nFEJL:\n- ' + '\n- '.join(fejl))
+        print('\n' + '\n'.join(fejl))  # én fejl pr. linje, alle som: FEJL butik=<butik> regel=<regel> …
         sys.exit(1)
 
     with open(os.path.join(ROD, 'retter.json'), 'w', encoding='utf-8') as f:
