@@ -1,22 +1,22 @@
-# Dagsrapport 2026-12-24
-**Siden i dag:** sund. Vagtpost GRØN (07:15 UTC, begge domæner, 638 retter, identisk med main), Browser-QA GRØN (2026-12-24), `kontrol.py` på main er BESTÅET (0 fejl, 14 advarsler).
+# Dagsrapport 2026-12-25
+**Siden i dag:** sund. Vagtpost GRØN (07:05 UTC, begge domæner, 656 retter, identisk med main), Browser-QA GRØN (2026-12-25), `kontrol.py` på main er BESTÅET (0 fejl, 17 advarsler).
 ## Ændret på siden (slået sammen)
-- Mobil: "Byt ret", "Spis ude", liste-ikon og butiksfelter er nu 44 px tryk-flader, så de er lettere at ramme med tommelfingeren. Kontrollant, klasse A (merge 8dbbb88); kontrol, regression og browsertests BESTÅET; målt i Chromium: ingen Byt/butiksvalg blandt små flader på mobil, desktop uændret.
-- Byggeren stopper nu dårlige data (for få retter, ugyldigt id, urimelig pris) før retter.json skrives (merge fd57990, klasse H, ingen synlig ændring for brugeren). Kontrollant: før/efter for 9 butikker identisk, regression BESTÅET, tilbagerulning prøvet.
-- Tilbudsrutinen: nye aviser uge 53 for Netto, Meny, Rema, Spar, Min Købmand; Lidl suppleret (d0f23e5). Billeder til nye retter lavet automatisk (2e844b4).
+- Intet slået sammen de seneste 24 timer. Kun tilbudsrutinens data (nye aviser Bilka, Kvickly, 365discount, uge 52/53; 0f73eef) og ai/-filer er ændret.
 ## Afvist eller rullet tilbage
-- Intet nyt. ai/2026-12-16-byg-graenser (e001cb1) er afløst af den sammenlagte gren. Ingen tilbagerulning.
+- ai/2026-12-25-spis-ude-navn (2485827, klasse A): afvist, forsøg 1 af 3. "Brug forslaget →" klippes ved 360–378 px, hvilket ikke sker på main.
+- ai/2026-12-25-ens-fejlformat (4c5c405, klasse H): afvist (procedural, tæller ikke som forsøg). Koden er i orden, men rapporten mangler ugepris og antal linjer før/efter for de 9 butikker.
+- Ingen tilbagerulning. Kilde: ai/rapporter/2026-12-25-kontrol.md.
 ## Data
-- Retter i alt 638 (i går 649): Netto 73 (i går 50), Meny 82 (74), Bilka 74, Rema 55 (68), Kvickly 79, Lidl 84 (88), 365discount 72, Spar 73 (75), Min Købmand 46 (69). Ændringerne følger de nye uge 53-aviser; jeg har ikke undersøgt hvilke retter, der kom og røg.
-- Retter uden billede: 0 (alle har et billedfelt; at filerne findes er ikke tjekket af mig, men kontrollen melder ingen manglende billeder).
+- Retter i alt 656 (i går 638): Netto 73, Meny 82, Bilka 84 (74), Rema 55, Kvickly 80 (79), Lidl 84, 365discount 79 (72), Spar 73, Min Købmand 46. Ændringerne følger de nye aviser; jeg har ikke undersøgt hvilke retter, der kom og røg.
+- Retter uden udfyldt billedfelt: 0. At billedfilerne findes er ikke tjekket af mig.
 - Feedback fra brugerne: ingen nye beskeder (seneste i ai/FEEDBACK.md er 2026-11-25); intet HASTER.
 ## Sundhed
-- Kontrol (kørt af mig på main 207e992): BESTÅET (0 fejl, 14 adv.). Udgivet side: nået, matcher main (Vagtpost kl. 07:15 mod e5bf54e; senere commits er kun ai/-filer). Browser-QA GRØN: ingen vandret scroll, 0 JS-fejl, 0 ødelagte billeder, 6 små tryk-flader på mobil (før 30), flowet ok.
-- Advarsler af betydning: kun 2-8 vegetarretter pr. butik (mål 12; Rema og Min Købmand har 2); 786 ubrugte billeder; Meny- og Rema-retter over 450 kr holdt ude af "Vælg selv"; monotoni: 3 af 27 felter bliver dyrere (størst Lidl 2+0 +45,30 kr).
-- Ikke tjekket: sidefodens browsertest (Playwright mangler her), udseende og skærmbilleder, trafik. Browser-tal er læst fra BROWSER.md, ikke målt af mig.
+- Kontrol (kørt af mig på main 05da0a3): BESTÅET (0 fejl, 17 adv.). Udgivet side: nået, matcher main (Vagtpost kl. 07:05 mod 601b9fc; senere commits er kun ai/-filer). Browser-QA GRØN: ingen vandret scroll, 0 JS-fejl, 0 ødelagte billeder, 6 små tryk-flader på mobil, flowet ok.
+- Advarsler af betydning: kun 2–10 vegetarretter pr. butik (mål 12; Min Købmand har 2); 802 ubrugte billeder; Meny-, Bilka- og Rema-retter over 450 kr holdt ude af "Vælg selv"; monotoni: 3 af 27 felter bliver dyrere (størst Lidl 2+0 +45,30 kr).
+- Ikke tjekket: sidefodens browsertest (Playwright mangler her), udseende og skærmbilleder, trafik. Browser- og helbredstal er læst fra filerne, ikke målt af mig.
 ## I morgen
-- Øverste åbne krav i backloggen: [BACKEND][H] Ugeforslaget må ikke blive en kartoffeluge (Backend-udvikleren).
+- Øverste åbne krav: [UX][A] "Spis ude" tilgængeligt navn og "Vælg selv" ved 320 px (forsøg 2 af 3, Frontend-udvikleren). Derefter [TEST] ens fejlformat (Backend-udvikleren) og [BACKEND][H] kartoffeluge-kravet.
 ## Til prøve hos Jonas
-- Mobil: knapperne "Byt [dag]s ret", "Spis ude" og butiksvalget er blevet større. Spørgsmål: kan du nu let ramme dem med tommelfingeren? Er det tydeligt, hvad "Spis ude" gør?
+- Intet nyt udgivet siden i går. (Gentagelse fra i går, hvis ikke prøvet: på mobil er "Byt [dag]s ret", "Spis ude" og butiksvalget blevet større. Er de lette at ramme med tommelfingeren?)
 ## Til Jonas
-- Intet. (Ejeren gentager et forslag til grundloven: tilbudsrutinen bør selv køre kontrol.py og rette retter, før den committer ugens aviser. Kun Jonas kan gennemføre det, men det haster ikke; main er ikke rød i dag.)
+- Intet haster. Ejeren gentager forslag til grundloven: tilbudsrutinen bør selv køre kontrol.py og rette retter, før den committer ugens aviser. Kun Jonas kan gennemføre det.
