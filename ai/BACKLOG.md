@@ -26,6 +26,18 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Ikke-mål: ugeforslagets beregning, andre butikker.
   Præcisering 2026-12-21 (forsøg 2): kontrollantens fund skal rettes samlet: (6) når en ingrediens kobles fra et tilbud, skal typekoblingen `ty: and` også væk (eller typen skal ikke matche "andelår"), så `typFor()`/`byggListe()` ikke finder and-tilbuddet alligevel; gælder spar-38, minkoebmand-67, bilka-31, meny-49; (7) biblioteksopskriften "Andelår i ovn" må ikke være koblet til and/andebryst i nogen butik; (8) rapporten har før/efter-tabellen for alle 9 butikker (H); facit kan hentes i ai/rapporter/2026-12-20-kontrol.md. Den ældre Spar-post længere nede er dækket af dette krav og kan lukkes sammen med det.
 
+- [ ] [UX] [A] Mobil: "Spis ude"-knappens skjulte navn skal indeholde den synlige tekst (Ejer 2026-12-25, fra Kontrollantens bemærkning 2026-12-24)
+  Krav: knapper, der viser teksten "Spis ude", har et tilgængeligt navn, der indeholder samme ord (skærmlæser og stemmestyring). "Vælg selv" må ikke være klippet ved 320 px.
+  Hvorfor: det skjulte navn "Fjern … – spiser ude" matcher ikke den synlige tekst; stemmestyring og skærmlæser kan ikke bruge knappen.
+  Accept: (1) hvert aria-label på en knap med synlig tekst indeholder den tekst; (2) "Vælg selv" er fuldt læsbar ved 320 px; (3) ingen vandret scroll, 0 JS-fejl; (4) kontrol.py BESTÅET; (5) 390 px-målingen af tryk-flader er uændret eller bedre.
+  Ikke-mål: ugeforslagets beregning, andre knapper.
+
+- [ ] [TEST] [A] Ens fejlformat i byggeren: `FEJL butik=… regel=…` for alle fejltyper (Ejer 2026-12-25, fra Kontrollantens bemærkning om byg-grænser)
+  Krav: de ældre fejltyper i byggescripts skrives i samme format som de nye grænsefejl, så fejl kan læses maskinelt.
+  Hvorfor: tilbudsrutinen kan så rette fejlen selv, før main bliver rød.
+  Accept: (1) alle byggefejl har butik og regel; (2) retter.json og opskrifter.json er byte-identiske efter genbygning; (3) en test udløser mindst tre fejltyper; (4) kontrol.py BESTÅET.
+  Ikke-mål: nye grænser, ændre data.
+
 - [ ] [BACKEND] [H] Ugeforslaget må ikke blive en kartoffeluge (Ejer 2026-12-20, uge 51-gennemgang)
   Krav: i dag indeholder 22 af 50 (Netto) til 57 af 88 (Lidl) retter kartofler; i de store butikker er det ca. 2 ud af 3. Ugeforslaget (2 voksne + 2 børn) skal højst have kartofler som hovedkulhydrat i 2 af 5-7 aftener og have mindst én fisk-, én kødfri og én ris/pasta-ret, hvor butikkens data tillader det.
   Hvorfor: regler.md kræver spændende, forskellige retter og ingen uge med fire brune kartoffelretter.
