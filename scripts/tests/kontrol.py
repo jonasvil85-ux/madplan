@@ -375,6 +375,18 @@ for _f in ('index.html', 'manifest.webmanifest'):
 if _tal - {'9'}: fejl.append('forside/manifest nævner et andet butikstal end 9: ' + ', '.join(sorted(_tal - {'9'})))
 else: ok.append('butikstallet er 9 i forside og manifest')
 
+# ---------- 12. Tilgængeligt navn: aria-label på en knap med synlig tekst skal begynde med den tekst (WCAG 2.5.3) ----------
+_knapper = re.findall(r'<button\b([^>]*)>(.*?)</button>', _idx, re.S)
+_dårlige = []
+for _attr, _inde in _knapper:
+    _m = re.search(r'aria-label="([^"]*)"', _attr)
+    _syn = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', re.sub(r'\$\{\s*ikon\([^)]*\)\s*\}', '', _inde))).strip().lower()
+    if not _m or not re.search(r'[a-zæøå]', _syn) or '${' in _syn or '&' in _syn: continue  # ren symbolknap (×, −, +) har ingen synlig tekst at matche
+    if not _m.group(1).lower().startswith(_syn): _dårlige.append(_syn + ' -> ' + _m.group(1))
+if _dårlige: fejl.append('index.html: aria-label begynder ikke med den synlige knaptekst: ' + '; '.join(_dårlige[:5]))
+elif not any('spis ude' in a.lower() for a, _ in _knapper): fejl.append('index.html: knappen "Spis ude" blev ikke fundet (kontrol 12)')
+else: ok.append('knapper med synlig tekst har tilgængeligt navn, der begynder med teksten')
+
 print('OK:      ' + '; '.join(ok))
 for a in advarsler[:40]: print('ADVARSEL:', a)
 if len(advarsler) > 40: print(f'… og {len(advarsler) - 40} flere advarsler')

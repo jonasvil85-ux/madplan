@@ -906,7 +906,13 @@ header.top .maerke .logo-navn span { color: var(--sek); }
   .niveauer.katraekke { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -20px 12px; padding: 0 20px 4px; }
   .niveau.kat { flex: 0 0 150px; scroll-snap-align: start; min-height: 104px; }
   .sim-valg { flex-direction: row; flex-wrap: nowrap; width: 100%; }
-  .sim-valg .knap { flex: 1; padding: 13px 8px; font-size: 14.5px; white-space: nowrap; }
+  .sim-valg .knap { flex: 1 1 0; min-width: 0; padding: 13px 8px; font-size: 14.5px; white-space: nowrap; }
+}
+/* Smalleste telefoner (320-359 px): knapperne under madplanen ligger over hinanden, og Spis ude får plads uden ikon, så ingen tekst klippes */
+@media (max-width: 359px) {
+  .sim-valg { flex-wrap: wrap; gap: 8px; }
+  .sim-valg .knap { flex: 1 1 100%; }
+  .simulering .kalender .dag-knapper .byt-knap .ikon-svg { display: none; }
 }
 
 /* Samme sidebredde på alle trin: rullebjælken fylder altid plads, så logoet ikke hopper, når et trin er kort nok til at slippe for den */
@@ -2098,7 +2104,7 @@ function simuleringHtml() {
       return `<div class="dag-kort fravalgt">
       <div class="dag-top"><b>${DAGE[dato.getDay()]}</b><small>${dato.getDate()}/${dato.getMonth() + 1}</small></div>
       <div class="dag-fra"><b>Fravalgt</b><span>Spiser ude eller er ikke hjemme</span>
-        <button type="button" class="byt-knap udvidet" data-sim-gendan="${i}" aria-label="Tilføj ${DAGE[dato.getDay()]}s ret igen">${ikon('plus')}<span>Tilføj igen</span></button></div>
+        <button type="button" class="byt-knap udvidet" data-sim-gendan="${i}" aria-label="Tilføj igen ${DAGE[dato.getDay()]}">${ikon('plus')}<span>Tilføj igen</span></button></div>
     </div>`;
     }
     const kp = kortPriser(r);
@@ -2106,8 +2112,8 @@ function simuleringHtml() {
       <div class="dag-top"><b>${DAGE[dato.getDay()]}</b><small>${dato.getDate()}/${dato.getMonth() + 1}</small></div>
       <div class="dag-bil-sim ${r.billede ? '' : 'ingen'}">${r.billede ? `<img src="${esc(r.billede)}" alt="" loading="${i < 4 ? 'eager' : 'lazy'}" width="360" height="270">` : ikon('utensils')}${ingKnap(r.id, i)}</div>
       <div class="dag-ret">${esc(r.navn)}${mult > 1 ? '<span class="dobbelt" title="Retten laves i dobbelt portion, så resten af pakkerne bruges. Frys den ene halvdel til en anden dag.">Lav dobbelt – frys halvdelen</span>' : ''}</div>
-      <span class="dag-knapper"><button type="button" class="byt-knap" data-sim-byt="${i}" title="Byt ret" aria-label="Byt ${DAGE[dato.getDay()]}s ret">${ikon('refresh')}<span>Byt</span></button>
-        <button type="button" class="byt-knap" data-sim-fjern="${i}" title="Fjern dagen (spiser ude)" aria-label="Fjern ${DAGE[dato.getDay()]} – spiser ude">${ikon('minus')}<span>Spis ude</span></button></span>
+      <span class="dag-knapper"><button type="button" class="byt-knap" data-sim-byt="${i}" title="Byt ret" aria-label="Byt ${DAGE[dato.getDay()]}: ${esc(r.navn)}">${ikon('refresh')}<span>Byt</span></button>
+        <button type="button" class="byt-knap" data-sim-fjern="${i}" title="Fjern dagen (spiser ude)" aria-label="Spis ude ${DAGE[dato.getDay()]}: ${esc(r.navn)}">${ikon('minus')}<span>Spis ude</span></button></span>
       <div class="dag-meta" title="Ca. pris pr. person">${r.tid_minutter} min · ${kr(Math.round(kp.indkoeb / kp.pers))}/pers.</div>
     </div>`;
   }).join('');
