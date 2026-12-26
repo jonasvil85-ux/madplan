@@ -5,7 +5,7 @@
 - Ens fejlformat i byggeren: alle byggefejl skrives som `FEJL butik=… regel=…`. Ingen ændring for brugerne. Klasse H, kontrollanten slog sammen (4ca2ffc + 3995b93); før/efter for 9 butikker er identisk, rød-hold 4 forsøg OK.
 - Kilde: ai/rapporter/2026-12-26-kontrol.md.
 ## Afvist eller rullet tilbage
-- Intet afvist eller rullet tilbage i dag. De to gårsdagens afviste grene (2025-12-25-…) er afløst af ovenstående.
+- Intet afvist eller rullet tilbage i dag. Gårsdagens to afviste grene (ai/2026-12-25-…) er afløst af ovenstående.
 ## Data
 - Ingen nye data fra tilbudsrutinen de seneste 24 timer (jeg fandt ingen datacommit). Retter i alt 656 (uændret): Netto 73, Meny 82, Bilka 84, Rema 55, Kvickly 80, Lidl 84, 365discount 79, Spar 73, Min Købmand 46.
 - Retter uden udfyldt billedfelt: 0 (at billedfilerne findes er ikke tjekket af mig; Browser-QA fandt 0 ødelagte billeder).
