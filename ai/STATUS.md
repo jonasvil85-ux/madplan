@@ -1,5 +1,11 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-26, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright midlertidigt i /tmp. Udløst af push på ai/2026-12-26-spis-ude-navn.)
+- main 5ffa99e er GRØN: BESTÅET (0 fejl, 16 adv.), regression py/js BESTÅET, og alle node- og Python-browsertest er bestået (monotoni: kendt advarsel). HELBRED GRØN (07:13 UTC). BROWSER GRØN (2026-12-26).
+- Udgivet: index.html, retter.json og sw.js er identiske med main (sha1). Intet er udgivet uden kontrol. Ingen tilbagerulning.
+- ai/2026-12-26-spis-ude-navn ab91d60 har ingen nye commits; indholdet er allerede på main (3c6df40). Ingen andre nye grene. Intet slået sammen, intet afvist.
+- Ikke tjekket: rigtig telefon og skærmlæser. Se ai/rapporter/2026-12-26-kontrol.md, kørsel 2.
+
 **Sidst kontrolleret: 2026-12-26, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node 20. node-Playwright lå midlertidigt i /tmp, så alle Chromium-test er kørt. Udløst af push på ai/2026-12-26-ens-fejlformat.)
 - main bdbfd60 før kørslen var GRØN: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET. HELBRED GRØN (01:16 UTC). BROWSER GRØN (2026-12-26).
 - Udgivet: index.html, retter.json og sw.js er identiske med main bdbfd60 (sha1). Intet er udgivet uden kontrol. Ingen tilbagerulning.
