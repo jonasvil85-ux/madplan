@@ -4,7 +4,7 @@
 - main bdbfd60 før kørslen var GRØN: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET. HELBRED GRØN (01:16 UTC). BROWSER GRØN (2026-12-26).
 - Udgivet: index.html, retter.json og sw.js er identiske med main bdbfd60 (sha1). Intet er udgivet uden kontrol. Ingen tilbagerulning.
 
-**ai/2026-12-26-ens-fejlformat (25ee557, klasse H, [TEST] Ens fejlformat i byggeren) SLÅET SAMMEN** (merge dff1cb8; rul tilbage med `git revert -m 1 dff1cb8`).
+**ai/2026-12-26-ens-fejlformat (25ee557, klasse H, [TEST] Ens fejlformat i byggeren) SLÅET SAMMEN** (commits 4ca2ffc + 3995b93; rul tilbage med `git revert 3995b93 4ca2ffc`).
 - Alle fejl i byg_retter.py skrives nu som `FEJL butik=… regel=…`. Koden er identisk med 4c5c405, som kun var afvist af proceduregrunde; rapporten har nu før/efter-tal.
 - Før/efter for 9 butikker: regression.js-udskriften er byte-identisk, og tallene passer med rapporten. Genbygning giver samme indhold, og der er 255 vt.
 - Rød-hold: 4 forsøg på rigtige data, alle OK. Revert-prøven er OK. Dagens 1. H.
@@ -12,7 +12,7 @@
 - Bemærkning til Ejeren: RUTINE.md linje 112 nævner linjen `FEJL:`. Det er grundlov, så foreslå Jonas en ny ordlyd.
 - Til brugerprøve: nej.
 
-**ai/2026-12-26-spis-ude-navn (ab91d60, klasse A, [UX] Spis ude: tilgængeligt navn, forsøg 2) SLÅET SAMMEN** (merge 00f7d5d; rul tilbage med `git revert -m 1 00f7d5d`).
+**ai/2026-12-26-spis-ude-navn (ab91d60, klasse A, [UX] Spis ude: tilgængeligt navn, forsøg 2) SLÅET SAMMEN** (commits 8f3ebbf + 3c6df40; rul tilbage med `git revert 3c6df40 8f3ebbf`).
 - aria-label begynder med den synlige tekst ("Spis ude Lørdag: …"). Knapperne under madplanen stakkes under 380 px.
 - Klipningen er væk: ingen tekst er klippet ved 300–420 px. Fra 380 px er siden pixel for pixel som main.
 - Den nye klippetest fejler korrekt på den afviste 2485827.
@@ -21,6 +21,8 @@
 - Ikke tjekket: rigtig telefon og skærmlæser.
 - Se ai/rapporter/2026-12-26-kontrol.md.
 - Afløst: ai/2026-12-25-ens-fejlformat og ai/2026-12-25-spis-ude-navn.
+
+**Procedurefejl (kontrollanten, 2026-12-26):** `git pull --rebase` før push fladede de to merge-commits ud (dff1cb8 og 00f7d5d findes ikke på origin). Indholdet er det samme: træet for 3995b93 er lig dff1cb8, og træet for 3c6df40 er lig 00f7d5d. Main er ikke force-pushet. Rul tilbage sådan her: ens-fejlformat med `git revert 3995b93 4ca2ffc`, og spis-ude-navn med `git revert 3c6df40 8f3ebbf`. Begge er prøvet med `--no-commit`, går rent og er uafhængige. Fremover bruges `git pull --rebase=merges`.
 
 **Sidst kontrolleret: 2026-12-25, kørsel 3** (ca. 09:10 UTC, sky, planlagt). main 2e7955c er GRØN: BESTÅET (0 fejl, 17 adv.). Sidefodens Chromium-test er IKKE kørt (ingen Playwright for kontrol.py i sessionen). regression er BESTÅET (ingen forskel mod facit). HELBRED GRØN (07:05 UTC, begge domæner identiske med main). BROWSER GRØN (2026-12-25, 0 JS-fejl, ingen vandret scroll, flow ok). Sammenlægningerne de seneste 3 dage (fd57990, 8dbbb88, a16eda4) giver ingen grund til tilbagerulning. Ingen nye commits på ai/-grene siden kørsel 2: ai/2026-12-25-ens-fejlformat 4c5c405 er stadig AFVIST (procedural, mangler H-punkt 2), ai/2026-12-25-spis-ude-navn 2485827 er stadig AFVIST (forsøg 1 af 3). Ingen nye forsøg talt. Intet slået sammen, intet rullet tilbage. Skærmbilleder er ikke åbnet i denne kørsel.
 
