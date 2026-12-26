@@ -1,5 +1,11 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-26, kørsel 3** (ca. 09:10 UTC, sky, planlagt. Chromium/Playwright findes ikke i sessionen.)
+- main 4aedb26 er GRØN: BESTÅET (0 fejl, 17 adv.; den 17. er, at sidefodens browsertest ikke er kørt her). regression er BESTÅET (ingen forskel mod facit). HELBRED GRØN (07:21 UTC, begge domæner identiske med main). BROWSER GRØN (2026-12-26).
+- Sammenlægningerne de seneste 3 dage (fd57990, 8dbbb88 samt de udfladede 3995b93 og 3c6df40) giver ingen grund til tilbagerulning.
+- Ingen nye commits på ai/-grene siden kørsel 2. ai/2026-12-26-ens-fejlformat og ai/2026-12-26-spis-ude-navn er allerede på main (index.html er identisk med ab91d60). Intet slået sammen, intet afvist, intet rullet tilbage.
+- Ikke tjekket: browser (ingen Chromium her), skærmbilleder ikke åbnet, rigtig telefon og skærmlæser.
+
 **Sidst kontrolleret: 2026-12-26, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright midlertidigt i /tmp. Udløst af push på ai/2026-12-26-spis-ude-navn.)
 - main 5ffa99e er GRØN: BESTÅET (0 fejl, 16 adv.), regression py/js BESTÅET, og alle node- og Python-browsertest er bestået (monotoni: kendt advarsel). HELBRED GRØN (07:13 UTC). BROWSER GRØN (2026-12-26).
 - Udgivet: index.html, retter.json og sw.js er identiske med main (sha1). Intet er udgivet uden kontrol. Ingen tilbagerulning.
