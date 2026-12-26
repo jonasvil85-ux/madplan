@@ -906,12 +906,15 @@ header.top .maerke .logo-navn span { color: var(--sek); }
   .niveauer.katraekke { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -20px 12px; padding: 0 20px 4px; }
   .niveau.kat { flex: 0 0 150px; scroll-snap-align: start; min-height: 104px; }
   .sim-valg { flex-direction: row; flex-wrap: nowrap; width: 100%; }
-  .sim-valg .knap { flex: 1 1 0; min-width: 0; padding: 13px 8px; font-size: 14.5px; white-space: nowrap; }
+  .sim-valg .knap { flex: 1; padding: 13px 8px; font-size: 14.5px; white-space: nowrap; }
 }
-/* Smalleste telefoner (320-359 px): knapperne under madplanen ligger over hinanden, og Spis ude får plads uden ikon, så ingen tekst klippes */
-@media (max-width: 359px) {
+/* Smalle telefoner (under 380 px): knapperne under madplanen ligger over hinanden, så ingen tekst klippes (to knapper à 134 px + mellemrum kræver ca. 380 px) */
+@media (max-width: 379px) {
   .sim-valg { flex-wrap: wrap; gap: 8px; }
   .sim-valg .knap { flex: 1 1 100%; }
+}
+/* Smalleste telefoner (320-359 px): Spis ude får plads uden ikon */
+@media (max-width: 359px) {
   .simulering .kalender .dag-knapper .byt-knap .ikon-svg { display: none; }
 }
 
