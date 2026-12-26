@@ -54,8 +54,25 @@ const MAAL = () => {
     await p.click('[data-sim-byt="0"]'); await p.waitForTimeout(300);
     await p.close();
   }
+  // Knapperne under madplanen ("Brug forslaget →", "Vælg selv") må aldrig klippes, 320-400 px
+  for (const w of [320, 340, 359, 360, 375, 378, 379, 380, 390, 400]) {
+    const p = await b.newPage({ viewport: { width: w, height: 800 }, hasTouch: true, isMobile: true });
+    p.on('pageerror', e => jsFejl.push(String(e).slice(0, 200)));
+    await p.route('**/*', r => r.request().url().startsWith(U) ? r.continue() : r.abort());
+    await p.addInitScript(() => { try { localStorage.setItem('madplan-intro', '1'); } catch (e) {} });
+    await p.goto(U); await p.waitForSelector('#simulering .dag-kort', { timeout: 60000 }); await p.waitForTimeout(400);
+    const r = await p.evaluate(() => {
+      const k = [...document.querySelectorAll('.sim-valg .knap')];
+      return { n: k.length, klip: k.filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.trim()), ud: k.filter(e => { const b = e.getBoundingClientRect(); return b.left < -0.5 || b.right > innerWidth + 0.5; }).map(e => e.textContent.trim()), scroll: document.documentElement.scrollWidth > innerWidth };
+    });
+    if (r.n < 2) fejl.push(w + ' px: .sim-valg-knapperne blev ikke fundet');
+    if (r.klip.length) fejl.push(w + ' px: tekst klippet i ' + r.klip.join(', '));
+    if (r.ud.length) fejl.push(w + ' px: knap uden for skærmen: ' + r.ud.join(', '));
+    if (r.scroll) fejl.push(w + ' px: vandret scroll');
+    await p.close();
+  }
   await b.close(); srv.close();
   jsFejl.forEach(x => fejl.push('JS-fejl: ' + x));
   if (fejl.length) { console.log(fejl.slice(0, 20).join('\n')); process.exit(1); }
-  console.log('tryk-flader OK (390 og 360 px)');
+  console.log('tryk-flader OK (390 og 360 px; sim-valg 320-400 px)');
 })().catch(e => { console.error(e); srv.close(); process.exit(1); });
