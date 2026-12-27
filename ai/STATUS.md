@@ -1,5 +1,21 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-27, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-27-opskrift-print.)
+- main 6c52334 er GRØN: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET. HELBRED GRØN (05:55 UTC). BROWSER GRØN (2026-12-27).
+- Udgivet: index.html, retter.json og sw.js er identiske med main (sha1).
+- Siden sidst er kun tilbudsrutinens 3c40b05 ændret. Den indeholder data for uge 53 og ét udelukkelsesord i bibliotek_typer.py, som RUTINE.md tillader.
+- Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-27-opskrift-print (7aabd46, klasse H, [UX] Opskriftssider: ren print-stil) AFVIST – procedural, tæller ikke som forsøg.**
+- Alle test er BESTÅET på grenen: kontrol (0 fejl, 16 adv.), regression py og js (byte-identisk med main), budget, sammenlign, sammenlign_browser og print_browser. print_browser fejler korrekt på main.
+- Accept (1)–(5) er opfyldt. Skærmen er pixel-identisk med main ved 320, 390 og 1280 px i lys og mørk tilstand.
+- Rød-hold: 5 forsøg, alle OK. De dækker alle 193 sider i print i lys og mørk tilstand, PDF på højst 2 sider, ord på over 500 tegn med æøå, intet billede og 10 gange så mange ingredienser og trin. Revert-prøven er OK.
+- Manglen: H-punkt 2. Rapporten har ikke tabellen med ugepris, antal retter og indkøbslistens linjer før og efter for de 9 butikker. Mine egne tal er ens før og efter.
+- Ret kun rapporten. Koden må ikke ændres.
+- Til brugerprøve, når den er slået sammen: ja.
+- Ikke tjekket: rigtig printer, Safari og Firefox, rigtig telefon.
+- Se ai/rapporter/2026-12-27-kontrol.md.
+
 **Sidst kontrolleret: 2026-12-26, kørsel 3** (ca. 09:10 UTC, sky, planlagt. Chromium/Playwright findes ikke i sessionen.)
 - main 4aedb26 er GRØN: BESTÅET (0 fejl, 17 adv.; den 17. er, at sidefodens browsertest ikke er kørt her). regression er BESTÅET (ingen forskel mod facit). HELBRED GRØN (07:21 UTC, begge domæner identiske med main). BROWSER GRØN (2026-12-26).
 - Sammenlægningerne de seneste 3 dage (fd57990, 8dbbb88 samt de udfladede 3995b93 og 3c6df40) giver ingen grund til tilbagerulning.
