@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tilbud import BUTIKKER, SNAPSHOT  # noqa: E402
 from billeder import slug  # noqa: E402
 from graenser import MIN_RETTER_PR_BUTIK, MAX_RET_PRIS  # noqa: E402
+from bibliotek_typer import BIORD_ORD, er_biord  # noqa: E402
 
 ROD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FELTER = ['navn', 'maengde', 'enhed', 'basisvare', 'tilbud']
@@ -170,6 +171,15 @@ def mangler_krav(ingrediens, titel):
     return None
 
 
+def biord_par(ingrediens, titel):
+    """Returnerer ordet, hvis ingrediensen indeholder et biord-ord (bacon), som tilbudstitlen kun nævner som tilbehør ("tournedos med bacon"), ellers None."""
+    ing = ingrediens.lower()
+    for ord_ in BIORD_ORD:
+        if ord_ in ing and er_biord(ord_, titel):
+            return ord_
+    return None
+
+
 def laes_kilder():
     kilder = {}
     for sti in sorted(glob.glob(os.path.join(ROD, 'scripts', 'retter', '*.json'))):
@@ -301,6 +311,10 @@ def main():
                     mk = mangler_krav(d['navn'], alle[t]['navn'])
                     if mk:
                         fejl.append(f"FEJL butik={butik} regel=kraev_par ret='{r['navn']}' ingrediens='{d['navn']}' id={t} – kobler til ({alle[t]['navn'][:50]}) – tilbuddet nævner ikke '{mk[1]}'")
+                for t in d['tilbud']:  # biord: ingrediensen må ikke kobles til et tilbud, der kun nævner varen efter "med"/"og" ("tournedos med bacon")
+                    bp = biord_par(d['navn'], alle[t]['navn'])
+                    if bp:
+                        fejl.append(f"FEJL butik={butik} regel=biord ret='{r['navn']}' ingrediens='{d['navn']}' id={t} – kobler til ({alle[t]['navn'][:50]}) – '{bp}' er kun biord i tilbuddet")
                 for t in d['tilbud'][:1]:  # det første tilbud er det, retten prissættes efter
                     dk = daekning(alle[t], d['maengde'], d['enhed'])
                     if dk is not None and dk < MIN_DAEKNING:
