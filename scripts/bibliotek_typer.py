@@ -73,7 +73,7 @@ TYPER = {
     'tomatpure':     (r'tomatpuré', r''),
     'kokosmaelk':    (r'kokosmælk', r''),
     'kikaerter':     (r'kikærter', r''),
-    'kidneyboenner': (r'kidneybønner|(?<![a-zæøå])bønner(?![a-zæøå])', r'grønne|stang|kaffe|lavazza|helbønner|hele bønner|kapsler'),
+    'kidneyboenner': (r'kidneybønner|(?<![a-zæøå])bønner(?![a-zæøå])', r'grønne|stang|baconsvøb|kaffe|lavazza|helbønner|hele bønner|kapsler'),
     'pasta': (r'(?<![a-zæøå])pasta(?![a-zæøå])|spaghetti|penne|fettuccine|makaroni|tagliatelle|fusilli', r'fyldt|brema|sauce|salat|tand|pastel|suppe|rana|tortell|ravioli'),
     'ris': (r'(?<![a-zæøå])ris(?![a-zæøå])|jasminris|basmati', r'kogepose|ben.s|papir|ritz|lasagne|risret|carbonara|grød|risalamande|karry'),
     'nudler':        (r'nudler|udon|ramen', r'kopnudler|instant|buldak|snacknudler|snack'),
