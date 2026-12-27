@@ -117,6 +117,35 @@ if os.path.exists(sti):
                         ok = t not in oj['tilbud'] or 'andelår' in oj['tilbud'][t]['navn'].lower()
                         tjek(f"opskrift '{o['navn']}': '{i['navn']}' er koblet til {t} ({oj['tilbud'][t]['navn'][:40]}), som ikke er andelår", ok)
 
+# 8. Biord: "bacon" må ikke kobles til et tilbud, hvor bacon kun står efter med/m./og/+ ("PremiuM tournedos med bacon", Kvickly K50, 2026-12)
+K50 = 'PremiuM tournedos med bacon'
+tjek('bacon mod "tournedos med bacon" afvises', b.biord_par('bacon', K50) == 'bacon')
+tjek('bacon i tern mod K50 afvises', b.biord_par('bacon i tern', K50) == 'bacon')
+tjek('Steff Houlberg bacon / Tulip bacon mod K50 afvises', b.biord_par('Steff Houlberg bacon', K50) is not None and b.biord_par('Tulip bacon', K50) is not None)
+tjek('"m." og "+" som forbindelsesord afvises', b.biord_par('bacon', 'Oksemedaljon m. bacon') is not None and b.biord_par('bacon', 'Filet + bacon') is not None)
+tjek('STORE BOGSTAVER afvises', b.biord_par('BACON', 'TOURNEDOS MED BACON') is not None)
+tjek('ægte bacontilbud accepteres', all(b.biord_par('bacon', t) is None for t in ('Tulip bacon', 'TULIP BACON', 'Gestus Røget Bacon', 'DULANO Bacon i strimler', 'HØJER Røget bacon, hamburgerryg eller skinke', 'Røget hamburgerryg eller bacon', 'Steff Houlberg Pølser eller bacon i skiver', 'Tulip bacon eller Den Grønne Slagter kalkunbacon*', 'Bacon med æg')))
+tjek('andre ingredienser rammes ikke (tournedos mod tournedos-tilbud)', b.biord_par('tournedos', K50) is None and b.biord_par('oksemørbrad', K50) is None)
+tjek('tom ingrediens, tom titel og æøå giver ingen crash', b.biord_par('', K50) is None and b.biord_par('bacon', '') is None and b.biord_par('bacon', 'Æbleflæsk med løg og bacon') is not None)
+tjek('"bacon" som del af andet ord (baconost) er ikke biord', b.biord_par('bacon', 'Tournedos med baconost') is None)
+
+if os.path.exists(sti):
+    ialt = ekskl = 0
+    for bk, bd in rj['butikker'].items():
+        for t, tb in bd['tilbud'].items():
+            ialt += 1
+            if b.er_biord('bacon', tb['navn']):
+                ekskl += 1
+                tjek(f"{bk}: tilbud {t} ({tb['navn'][:40]}) er biord for bacon, men har stadig typen bacon", 'bacon' not in (tb.get('vt') or {}))
+                print(f"  (biord-udelukket: {bk} {t} {tb['navn']})")
+        for r in bd['retter']:
+            for i in r['ingredienser']:
+                for t in i['tilbud']:
+                    tjek(f"{bk}: '{r['navn']}' kobler '{i['navn']}' til {t} ({bd['tilbud'][t]['navn'][:40]}), hvor varen kun er biord", t not in bd['tilbud'] or b.biord_par(i['navn'], bd['tilbud'][t]['navn']) is None)
+    # positiv test: mindst ét ægte bacontilbud i hver af de butikker, der har et, er stadig typet som bacon
+    ægte = [(bk, t) for bk, bd in rj['butikker'].items() for t, tb in bd['tilbud'].items() if re.search(r'bacon', tb['navn'].lower()) and not b.er_biord('bacon', tb['navn'])]
+    tjek('mindst 8 ægte bacontilbud i alle butikker er stadig typet som bacon', sum(1 for bk, t in ægte if 'bacon' in (rj['butikker'][bk]['tilbud'][t].get('vt') or {})) >= 8)
+
 if fejl:
     print('DÆKNING: FEJLET – ' + '; '.join(fejl)); sys.exit(1)
-print('DÆKNING: BESTÅET (20 %-reglen, ' + str(antal[0]) + ' tjek)')
+print('DÆKNING: BESTÅET (20 %-reglen, biord, ' + str(antal[0]) + ' tjek)')

@@ -10,7 +10,7 @@ import json, os, re, sys
 
 HER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HER)
-from bibliotek_typer import TYPER  # noqa: E402
+from bibliotek_typer import TYPER, BIORD_ORD, er_biord  # noqa: E402
 from udvid_retter import varer_i, BESKRIVELSE_EKSKL, BR, IKKE_MAD, uden_krav  # noqa: E402
 
 ROD = os.path.dirname(HER)
@@ -33,7 +33,8 @@ def tilbuds_vt(t):
     for typ in TYPER:
         if uden_krav(typ, t) or (typ in BESKRIVELSE_EKSKL and re.search(BESKRIVELSE_EKSKL[typ], beskr)):
             continue
-        idx = [i for i, f in enumerate(dele) if not (BR.FORARBEJDET.search(f) or IKKE_MAD.search(f)) and passer(typ, f)]
+        idx = [i for i, f in enumerate(dele) if not (BR.FORARBEJDET.search(f) or IKKE_MAD.search(f)) and passer(typ, f)
+               and not (typ in BIORD_ORD and er_biord(typ, f))]  # "tournedos med bacon" er ikke et bacontilbud
         if idx:
             ud[typ] = idx
     return ud

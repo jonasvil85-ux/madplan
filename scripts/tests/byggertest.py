@@ -172,6 +172,7 @@ try:
              ('ukendt_niveau', dict(muter=ukendt_niveau)), ('mangler_koekken', dict(muter=uden_koekken)),
              ('soed_ret', dict(muter=soed)), ('ukendt_opskrift', dict(muter=ukendt_som)),
              ('daekning', dict(tilbudsmaengde='50')), ('forbudt_par', dict(ing='ris', titel='Nordthy Mini ris- eller majskiks')),
+             ('biord', dict(ing='bacon i tern', titel='PremiuM tournedos med bacon')),
              ('maxpris', dict(pris=451)), ('ugyldigt_id', dict(tid='R99')), ('min40', dict(antal=39))]
     for regel, kw in sager:
         kw = dict(kw); tm = kw.pop('tilbudsmaengde', '500')
