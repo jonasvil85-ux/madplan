@@ -94,6 +94,25 @@ ol.trin li { padding:6px 0; }
 .net span { display:block; padding:10px 12px; font-size:14.5px; color:var(--t1); font-weight:500; }
 footer { max-width:860px; margin:0 auto; padding:24px 16px 40px; font-size:14px; color:var(--t3); display:flex; flex-wrap:wrap; gap:6px 18px; }
 footer a { padding:8px 0; }
+.kun-print { display:none; }
+@media print {
+  :root, :root:root { --bg:#fff; --surface:#fff; --surface2:#fff; --border:#bbb; --t1:#000; --t2:#000; --t3:#333; }
+  @page { size:A4; margin:15mm; }
+  body { background:#fff; color:#000; font-size:11.5pt; line-height:1.45; }
+  .top, .spor, .knap, footer, .ikke-print { display:none !important; }
+  main { max-width:none; padding:0; }
+  a { color:#000; text-decoration:none; }
+  h1 { font-size:22pt; margin:0 0 4mm; }
+  h2 { font-size:14pt; margin:6mm 0 2mm; }
+  h1, h2 { break-after:avoid; }
+  .hero { width:70mm; height:auto; aspect-ratio:4/3; border-radius:0; float:right; margin:0 0 4mm 6mm; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .meta li { border:.5pt solid #888; background:none; }
+  .meta, ul.ing li, ol.trin li, .kort { break-inside:avoid; }
+  .kort { border:0; background:none; padding:0; }
+  ul.ing li { padding:2mm 0; border-bottom:.3pt solid #bbb; overflow-wrap:anywhere; }
+  ol.trin li { padding:1.5mm 0; overflow-wrap:anywhere; }
+  .kun-print { display:block; font-size:10pt; color:#555; margin-top:8mm; }
+}
 """
 
 
@@ -183,11 +202,14 @@ def main():
 <h2>Sådan gør du</h2>
 <ol class="trin">{''.join(f'<li>{esc(t)}</li>' for t in o['fremgangsmaade'])}</ol>
 {naer}
+<p class="kun-print">Fra Måltidsjagten – madplan og indkøbsseddel af ugens tilbud</p>
+<div class="ikke-print">
 <h2>Lav den af ugens tilbud</h2>
 <p>Tilbuddene skifter hver uge. Vælg din butik, så laver Måltidsjagten en madplan og en indkøbsliste, hvor ugens tilbud er brugt – og viser, hvad ugen koster.</p>
 <p><a class="knap" href="/">Se ugens tilbud og din madplan</a></p>
 <h2>Flere opskrifter i samme stil</h2>
-<ul class="net">{''.join(f'<li><a href="/opskrift/{slugs[x["navn"]]}/">' + (f'<img src="/{esc(x["billede"])}" alt="" loading="lazy" width="720" height="540">' if x.get('billede') else '') + f'<span>{esc(x["navn"])}</span></a></li>' for x in valgte)}</ul>"""
+<ul class="net">{''.join(f'<li><a href="/opskrift/{slugs[x["navn"]]}/">' + (f'<img src="/{esc(x["billede"])}" alt="" loading="lazy" width="720" height="540">' if x.get('billede') else '') + f'<span>{esc(x["navn"])}</span></a></li>' for x in valgte)}</ul>
+</div>"""
         ud = os.path.join(ROD, 'opskrift', s)
         os.makedirs(ud, exist_ok=True)
         open(os.path.join(ud, 'index.html'), 'w', encoding='utf-8', newline='\n').write(side(lav_titel(o['navn']), beskr, kanon, indhold, [ld_recipe, bread], img))

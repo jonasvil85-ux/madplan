@@ -49,6 +49,25 @@ ol.trin li { padding:6px 0; }
 .net span { display:block; padding:10px 12px; font-size:14.5px; color:var(--t1); font-weight:500; }
 footer { max-width:860px; margin:0 auto; padding:24px 16px 40px; font-size:14px; color:var(--t3); display:flex; flex-wrap:wrap; gap:6px 18px; }
 footer a { padding:8px 0; }
+.kun-print { display:none; }
+@media print {
+  :root, :root:root { --bg:#fff; --surface:#fff; --surface2:#fff; --border:#bbb; --t1:#000; --t2:#000; --t3:#333; }
+  @page { size:A4; margin:15mm; }
+  body { background:#fff; color:#000; font-size:11.5pt; line-height:1.45; }
+  .top, .spor, .knap, footer, .ikke-print { display:none !important; }
+  main { max-width:none; padding:0; }
+  a { color:#000; text-decoration:none; }
+  h1 { font-size:22pt; margin:0 0 4mm; }
+  h2 { font-size:14pt; margin:6mm 0 2mm; }
+  h1, h2 { break-after:avoid; }
+  .hero { width:70mm; height:auto; aspect-ratio:4/3; border-radius:0; float:right; margin:0 0 4mm 6mm; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .meta li { border:.5pt solid #888; background:none; }
+  .meta, ul.ing li, ol.trin li, .kort { break-inside:avoid; }
+  .kort { border:0; background:none; padding:0; }
+  ul.ing li { padding:2mm 0; border-bottom:.3pt solid #bbb; overflow-wrap:anywhere; }
+  ol.trin li { padding:1.5mm 0; overflow-wrap:anywhere; }
+  .kun-print { display:block; font-size:10pt; color:#555; margin-top:8mm; }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","name":"Fiskeburgere med sprød torsk, rødkålsslaw og kartoffelbåde","description":"Sprødpaneret torsk i burgerbolle med syrlig rødkålsslaw og remoulade – med ovnbagte kartoffelbåde til.","inLanguage":"da","author":{"@type":"Organization","name":"Måltidsjagten","url":"https://www.xn--mltidsjagten-tcb.dk/"},"recipeYield":"4 portioner","totalTime":"PT45M","recipeCategory":"Aftensmad","recipeCuisine":"Amerikansk","recipeIngredient":["600 g torskefilet","4 burgerboller","800 g kartofler","300 g rødkål","2 gulerødder","100 g creme fraiche","80 g rasp","1 æg","4 spsk remoulade","3 spsk hvedemel","1 citron","1 spsk olie","salt og peber"],"recipeInstructions":[{"@type":"HowToStep","text":"Tænd ovnen på 220 grader. Skær kartoflerne i både, vend dem med 2 spsk olie og salt, og bag dem i 35 minutter, til de er gyldne. Vend dem undervejs."},{"@type":"HowToStep","text":"Snit rødkålen fint, og riv gulerødderne. Vend dem med creme fraiche, saften fra en halv citron og salt til en slaw."},{"@type":"HowToStep","text":"Skær fisken i 4 stykker, og krydr med salt og peber. Vend dem i mel, så i sammenpisket æg og til sidst i rasp."},{"@type":"HowToStep","text":"Steg fisken i 3 spsk olie på en pande ved middel varme, 3-4 minutter på hver side, til raspen er gylden og fisken er hvid og fast hele vejen igennem."},{"@type":"HowToStep","text":"Lun bollerne i ovnen. Saml burgerne med remoulade, fisk og en god håndfuld slaw. Server med kartoffelbåde, resten af slawen og citronbåde."}],"image":["https://www.xn--mltidsjagten-tcb.dk/billeder/fiskeburgere-med-sproed-torsk-roedkaalsslaw-og-kartoffelbaade.jpg"],"nutrition":{"@type":"NutritionInformation","calories":"759 kcal","proteinContent":"45.0 g","fatContent":"20.2 g","carbohydrateContent":"100.2 g","servingSize":"1 portion (gennemsnit af 4)"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Måltidsjagten","item":"https://www.xn--mltidsjagten-tcb.dk/"},{"@type":"ListItem","position":2,"name":"Opskrifter","item":"https://www.xn--mltidsjagten-tcb.dk/opskrifter/"},{"@type":"ListItem","position":3,"name":"Fiskeburgere med sprød torsk, rødkålsslaw og kartoffelbåde","item":"https://www.xn--mltidsjagten-tcb.dk/opskrift/fiskeburgere-med-sproed-torsk-roedkaalsslaw-og-kartoffelbaade/"}]}</script>
 </head>
@@ -65,11 +84,14 @@ footer a { padding:8px 0; }
 <h2>Sådan gør du</h2>
 <ol class="trin"><li>Tænd ovnen på 220 grader. Skær kartoflerne i både, vend dem med 2 spsk olie og salt, og bag dem i 35 minutter, til de er gyldne. Vend dem undervejs.</li><li>Snit rødkålen fint, og riv gulerødderne. Vend dem med creme fraiche, saften fra en halv citron og salt til en slaw.</li><li>Skær fisken i 4 stykker, og krydr med salt og peber. Vend dem i mel, så i sammenpisket æg og til sidst i rasp.</li><li>Steg fisken i 3 spsk olie på en pande ved middel varme, 3-4 minutter på hver side, til raspen er gylden og fisken er hvid og fast hele vejen igennem.</li><li>Lun bollerne i ovnen. Saml burgerne med remoulade, fisk og en god håndfuld slaw. Server med kartoffelbåde, resten af slawen og citronbåde.</li></ol>
 <h2>Næring</h2><p class="lille">Cirka 759 kcal, 45 g protein, 20,2 g fedt og 100,2 g kulhydrat pr. portion (gennemsnit af de fire portioner, beregnet ud fra ingredienserne).</p>
+<p class="kun-print">Fra Måltidsjagten – madplan og indkøbsseddel af ugens tilbud</p>
+<div class="ikke-print">
 <h2>Lav den af ugens tilbud</h2>
 <p>Tilbuddene skifter hver uge. Vælg din butik, så laver Måltidsjagten en madplan og en indkøbsliste, hvor ugens tilbud er brugt – og viser, hvad ugen koster.</p>
 <p><a class="knap" href="/">Se ugens tilbud og din madplan</a></p>
 <h2>Flere opskrifter i samme stil</h2>
 <ul class="net"><li><a href="/opskrift/fyldte-kartofler-med-hakket-oksekoed-og-ost/"><img src="/billeder/fyldte-kartofler-med-hakket-oksekoed-og-ost.jpg" alt="" loading="lazy" width="720" height="540"><span>Fyldte kartofler med hakket oksekød og ost</span></a></li><li><a href="/opskrift/fyldte-soede-kartofler-med-boenner-og-avocado/"><img src="/billeder/fyldte-soede-kartofler-med-boenner-og-avocado.jpg" alt="" loading="lazy" width="720" height="540"><span>Fyldte søde kartofler med bønner og avocado</span></a></li><li><a href="/opskrift/hotdogs-med-stegte-poelser-og-hjemmelavet-remoulade-dressing/"><img src="/billeder/hotdogs-med-stegte-poelser-og-hjemmelavet-remoulade-dressing.jpg" alt="" loading="lazy" width="720" height="540"><span>Hotdogs med stegte pølser og hjemmelavet remoulade-dressing</span></a></li><li><a href="/opskrift/kalkunburgere-med-coleslaw/"><img src="/billeder/kalkunburgere-med-coleslaw.jpg" alt="" loading="lazy" width="720" height="540"><span>Kalkunburgere med coleslaw</span></a></li></ul>
+</div>
 </main>
 <footer><a href="/">Ugens madplan</a><a href="/opskrifter/">Alle opskrifter</a><a href="/privatlivspolitik.html">Privatlivspolitik</a></footer>
 </body>

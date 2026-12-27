@@ -49,6 +49,25 @@ ol.trin li { padding:6px 0; }
 .net span { display:block; padding:10px 12px; font-size:14.5px; color:var(--t1); font-weight:500; }
 footer { max-width:860px; margin:0 auto; padding:24px 16px 40px; font-size:14px; color:var(--t3); display:flex; flex-wrap:wrap; gap:6px 18px; }
 footer a { padding:8px 0; }
+.kun-print { display:none; }
+@media print {
+  :root, :root:root { --bg:#fff; --surface:#fff; --surface2:#fff; --border:#bbb; --t1:#000; --t2:#000; --t3:#333; }
+  @page { size:A4; margin:15mm; }
+  body { background:#fff; color:#000; font-size:11.5pt; line-height:1.45; }
+  .top, .spor, .knap, footer, .ikke-print { display:none !important; }
+  main { max-width:none; padding:0; }
+  a { color:#000; text-decoration:none; }
+  h1 { font-size:22pt; margin:0 0 4mm; }
+  h2 { font-size:14pt; margin:6mm 0 2mm; }
+  h1, h2 { break-after:avoid; }
+  .hero { width:70mm; height:auto; aspect-ratio:4/3; border-radius:0; float:right; margin:0 0 4mm 6mm; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .meta li { border:.5pt solid #888; background:none; }
+  .meta, ul.ing li, ol.trin li, .kort { break-inside:avoid; }
+  .kort { border:0; background:none; padding:0; }
+  ul.ing li { padding:2mm 0; border-bottom:.3pt solid #bbb; overflow-wrap:anywhere; }
+  ol.trin li { padding:1.5mm 0; overflow-wrap:anywhere; }
+  .kun-print { display:block; font-size:10pt; color:#555; margin-top:8mm; }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","name":"Søde kartoffel-tacos med sorte bønner, avocado og limecreme","description":"Kødfri tacos, der mætter: krydrede ovnbagte søde kartofler, bønner, majs, sprød rødkål og avocado.","inLanguage":"da","author":{"@type":"Organization","name":"Måltidsjagten","url":"https://www.xn--mltidsjagten-tcb.dk/"},"recipeYield":"4 portioner","totalTime":"PT40M","recipeCategory":"Aftensmad","recipeCuisine":"Vegetar","recipeIngredient":["800 g søde kartofler","8 tortillas","2 dåser sorte bønner","1 dåse majs","2 avocado","200 g rødkål","200 g creme fraiche","1 citron","2 tsk paprika","1 tsk spidskommen","1 spsk olie","salt og peber"],"recipeInstructions":[{"@type":"HowToStep","text":"Tænd ovnen på 220 grader. Skræl de søde kartofler, og skær dem i små tern. Vend dem med 2 spsk olie, paprika, spidskommen og salt, og bag dem i 25 minutter, til de er møre og gyldne i kanten."},{"@type":"HowToStep","text":"Skyl bønnerne, og varm dem i en lille gryde sammen med majsene og et nip salt."},{"@type":"HowToStep","text":"Rør creme fraiche med saften og lidt revet skal fra en halv citron. Snit rødkålen helt fint, og skær avocadoerne i skiver."},{"@type":"HowToStep","text":"Lun tortillaerne på en tør pande."},{"@type":"HowToStep","text":"Fyld dem med søde kartofler, bønner og majs, rødkål og avocado, og top med cremen og et pres citron."}],"image":["https://www.xn--mltidsjagten-tcb.dk/billeder/soede-kartoffel-tacos-med-sorte-boenner-avocado-og-limecreme.jpg"],"nutrition":{"@type":"NutritionInformation","calories":"883 kcal","proteinContent":"24.4 g","fatContent":"32.0 g","carbohydrateContent":"133.1 g","servingSize":"1 portion (gennemsnit af 4)"},"suitableForDiet":"https://schema.org/VegetarianDiet"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Måltidsjagten","item":"https://www.xn--mltidsjagten-tcb.dk/"},{"@type":"ListItem","position":2,"name":"Opskrifter","item":"https://www.xn--mltidsjagten-tcb.dk/opskrifter/"},{"@type":"ListItem","position":3,"name":"Søde kartoffel-tacos med sorte bønner, avocado og limecreme","item":"https://www.xn--mltidsjagten-tcb.dk/opskrift/soede-kartoffel-tacos-med-sorte-boenner-avocado-og-limecreme/"}]}</script>
 </head>
@@ -65,11 +84,14 @@ footer a { padding:8px 0; }
 <h2>Sådan gør du</h2>
 <ol class="trin"><li>Tænd ovnen på 220 grader. Skræl de søde kartofler, og skær dem i små tern. Vend dem med 2 spsk olie, paprika, spidskommen og salt, og bag dem i 25 minutter, til de er møre og gyldne i kanten.</li><li>Skyl bønnerne, og varm dem i en lille gryde sammen med majsene og et nip salt.</li><li>Rør creme fraiche med saften og lidt revet skal fra en halv citron. Snit rødkålen helt fint, og skær avocadoerne i skiver.</li><li>Lun tortillaerne på en tør pande.</li><li>Fyld dem med søde kartofler, bønner og majs, rødkål og avocado, og top med cremen og et pres citron.</li></ol>
 <h2>Næring</h2><p class="lille">Cirka 883 kcal, 24,4 g protein, 32 g fedt og 133,1 g kulhydrat pr. portion (gennemsnit af de fire portioner, beregnet ud fra ingredienserne).</p>
+<p class="kun-print">Fra Måltidsjagten – madplan og indkøbsseddel af ugens tilbud</p>
+<div class="ikke-print">
 <h2>Lav den af ugens tilbud</h2>
 <p>Tilbuddene skifter hver uge. Vælg din butik, så laver Måltidsjagten en madplan og en indkøbsliste, hvor ugens tilbud er brugt – og viser, hvad ugen koster.</p>
 <p><a class="knap" href="/">Se ugens tilbud og din madplan</a></p>
 <h2>Flere opskrifter i samme stil</h2>
 <ul class="net"><li><a href="/opskrift/soedkartoffelsuppe-med-kokosmaelk/"><img src="/billeder/soedkartoffelsuppe-med-kokosmaelk.jpg" alt="" loading="lazy" width="720" height="540"><span>Sødkartoffelsuppe med kokosmælk</span></a></li><li><a href="/opskrift/tomatsuppe-med-mozzarella-og-broed/"><img src="/billeder/tomatsuppe-med-mozzarella-og-broed.jpg" alt="" loading="lazy" width="720" height="540"><span>Tomatsuppe med mozzarella og brød</span></a></li><li><a href="/opskrift/bagt-aeggekage-med-spinat-peberfrugt-og-ost/"><img src="/billeder/bagt-aeggekage-med-spinat-peberfrugt-og-ost.jpg" alt="" loading="lazy" width="720" height="540"><span>Bagt æggekage med spinat, peberfrugt og ost</span></a></li><li><a href="/opskrift/blomkaalssuppe-med-broed-og-ost/"><img src="/billeder/blomkaalssuppe-med-broed-og-ost.jpg" alt="" loading="lazy" width="720" height="540"><span>Blomkålssuppe med brød og ost</span></a></li></ul>
+</div>
 </main>
 <footer><a href="/">Ugens madplan</a><a href="/opskrifter/">Alle opskrifter</a><a href="/privatlivspolitik.html">Privatlivspolitik</a></footer>
 </body>

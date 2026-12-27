@@ -49,6 +49,25 @@ ol.trin li { padding:6px 0; }
 .net span { display:block; padding:10px 12px; font-size:14.5px; color:var(--t1); font-weight:500; }
 footer { max-width:860px; margin:0 auto; padding:24px 16px 40px; font-size:14px; color:var(--t3); display:flex; flex-wrap:wrap; gap:6px 18px; }
 footer a { padding:8px 0; }
+.kun-print { display:none; }
+@media print {
+  :root, :root:root { --bg:#fff; --surface:#fff; --surface2:#fff; --border:#bbb; --t1:#000; --t2:#000; --t3:#333; }
+  @page { size:A4; margin:15mm; }
+  body { background:#fff; color:#000; font-size:11.5pt; line-height:1.45; }
+  .top, .spor, .knap, footer, .ikke-print { display:none !important; }
+  main { max-width:none; padding:0; }
+  a { color:#000; text-decoration:none; }
+  h1 { font-size:22pt; margin:0 0 4mm; }
+  h2 { font-size:14pt; margin:6mm 0 2mm; }
+  h1, h2 { break-after:avoid; }
+  .hero { width:70mm; height:auto; aspect-ratio:4/3; border-radius:0; float:right; margin:0 0 4mm 6mm; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .meta li { border:.5pt solid #888; background:none; }
+  .meta, ul.ing li, ol.trin li, .kort { break-inside:avoid; }
+  .kort { border:0; background:none; padding:0; }
+  ul.ing li { padding:2mm 0; border-bottom:.3pt solid #bbb; overflow-wrap:anywhere; }
+  ol.trin li { padding:1.5mm 0; overflow-wrap:anywhere; }
+  .kun-print { display:block; font-size:10pt; color:#555; margin-top:8mm; }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","name":"Fyldte søde kartofler med bønner og avocado","description":"Bagte søde kartofler fyldt med varme bønner, avocado og skyr.","inLanguage":"da","author":{"@type":"Organization","name":"Måltidsjagten","url":"https://www.xn--mltidsjagten-tcb.dk/"},"recipeYield":"4 portioner","totalTime":"PT50M","recipeCategory":"Aftensmad","recipeCuisine":"Amerikansk","recipeIngredient":["1000 g søde kartofler","1 dåse kidneybønner","2 avocado","150 g skyr","1 tsk spidskommen","salt og peber","1 tsk paprika"],"recipeInstructions":[{"@type":"HowToStep","text":"Prik de søde kartofler med en gaffel, og bag dem hele ved 200 grader i 40-45 minutter, til de er bløde."},{"@type":"HowToStep","text":"Skyl bønnerne, og varm dem med spidskommen, 1 tsk paprika, salt og peber."},{"@type":"HowToStep","text":"Skær avocadoen i tern, og vend den med salt og peber."},{"@type":"HowToStep","text":"Skær kartoflerne op, og fyld dem med bønner, avocado og skyr."}],"image":["https://www.xn--mltidsjagten-tcb.dk/billeder/fyldte-soede-kartofler-med-boenner-og-avocado.jpg"],"nutrition":{"@type":"NutritionInformation","calories":"432 kcal","proteinContent":"14.0 g","fatContent":"11.9 g","carbohydrateContent":"70.9 g","servingSize":"1 portion (gennemsnit af 4)"},"suitableForDiet":"https://schema.org/VegetarianDiet"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Måltidsjagten","item":"https://www.xn--mltidsjagten-tcb.dk/"},{"@type":"ListItem","position":2,"name":"Opskrifter","item":"https://www.xn--mltidsjagten-tcb.dk/opskrifter/"},{"@type":"ListItem","position":3,"name":"Fyldte søde kartofler med bønner og avocado","item":"https://www.xn--mltidsjagten-tcb.dk/opskrift/fyldte-soede-kartofler-med-boenner-og-avocado/"}]}</script>
 </head>
@@ -65,11 +84,14 @@ footer a { padding:8px 0; }
 <h2>Sådan gør du</h2>
 <ol class="trin"><li>Prik de søde kartofler med en gaffel, og bag dem hele ved 200 grader i 40-45 minutter, til de er bløde.</li><li>Skyl bønnerne, og varm dem med spidskommen, 1 tsk paprika, salt og peber.</li><li>Skær avocadoen i tern, og vend den med salt og peber.</li><li>Skær kartoflerne op, og fyld dem med bønner, avocado og skyr.</li></ol>
 <h2>Næring</h2><p class="lille">Cirka 432 kcal, 14 g protein, 11,9 g fedt og 70,9 g kulhydrat pr. portion (gennemsnit af de fire portioner, beregnet ud fra ingredienserne).</p>
+<p class="kun-print">Fra Måltidsjagten – madplan og indkøbsseddel af ugens tilbud</p>
+<div class="ikke-print">
 <h2>Lav den af ugens tilbud</h2>
 <p>Tilbuddene skifter hver uge. Vælg din butik, så laver Måltidsjagten en madplan og en indkøbsliste, hvor ugens tilbud er brugt – og viser, hvad ugen koster.</p>
 <p><a class="knap" href="/">Se ugens tilbud og din madplan</a></p>
 <h2>Flere opskrifter i samme stil</h2>
 <ul class="net"><li><a href="/opskrift/hotdogs-med-stegte-poelser-og-hjemmelavet-remoulade-dressing/"><img src="/billeder/hotdogs-med-stegte-poelser-og-hjemmelavet-remoulade-dressing.jpg" alt="" loading="lazy" width="720" height="540"><span>Hotdogs med stegte pølser og hjemmelavet remoulade-dressing</span></a></li><li><a href="/opskrift/kalkunburgere-med-coleslaw/"><img src="/billeder/kalkunburgere-med-coleslaw.jpg" alt="" loading="lazy" width="720" height="540"><span>Kalkunburgere med coleslaw</span></a></li><li><a href="/opskrift/kyllingeburgere-med-coleslaw/"><img src="/billeder/kyllingeburgere-med-coleslaw.jpg" alt="" loading="lazy" width="720" height="540"><span>Kyllingeburgere med coleslaw</span></a></li><li><a href="/opskrift/kyllingesalat-med-hytteost-og-avocado/"><img src="/billeder/kyllingesalat-med-hytteost-og-avocado.jpg" alt="" loading="lazy" width="720" height="540"><span>Kyllingesalat med hytteost og avocado</span></a></li></ul>
+</div>
 </main>
 <footer><a href="/">Ugens madplan</a><a href="/opskrifter/">Alle opskrifter</a><a href="/privatlivspolitik.html">Privatlivspolitik</a></footer>
 </body>

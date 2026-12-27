@@ -49,6 +49,25 @@ ol.trin li { padding:6px 0; }
 .net span { display:block; padding:10px 12px; font-size:14.5px; color:var(--t1); font-weight:500; }
 footer { max-width:860px; margin:0 auto; padding:24px 16px 40px; font-size:14px; color:var(--t3); display:flex; flex-wrap:wrap; gap:6px 18px; }
 footer a { padding:8px 0; }
+.kun-print { display:none; }
+@media print {
+  :root, :root:root { --bg:#fff; --surface:#fff; --surface2:#fff; --border:#bbb; --t1:#000; --t2:#000; --t3:#333; }
+  @page { size:A4; margin:15mm; }
+  body { background:#fff; color:#000; font-size:11.5pt; line-height:1.45; }
+  .top, .spor, .knap, footer, .ikke-print { display:none !important; }
+  main { max-width:none; padding:0; }
+  a { color:#000; text-decoration:none; }
+  h1 { font-size:22pt; margin:0 0 4mm; }
+  h2 { font-size:14pt; margin:6mm 0 2mm; }
+  h1, h2 { break-after:avoid; }
+  .hero { width:70mm; height:auto; aspect-ratio:4/3; border-radius:0; float:right; margin:0 0 4mm 6mm; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .meta li { border:.5pt solid #888; background:none; }
+  .meta, ul.ing li, ol.trin li, .kort { break-inside:avoid; }
+  .kort { border:0; background:none; padding:0; }
+  ul.ing li { padding:2mm 0; border-bottom:.3pt solid #bbb; overflow-wrap:anywhere; }
+  ol.trin li { padding:1.5mm 0; overflow-wrap:anywhere; }
+  .kun-print { display:block; font-size:10pt; color:#555; margin-top:8mm; }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","name":"Chili con carne med ris","description":"Krydret gryde med hakket oksekød, kidneybønner og tomat – serveret med ris og creme fraiche.","inLanguage":"da","author":{"@type":"Organization","name":"Måltidsjagten","url":"https://www.xn--mltidsjagten-tcb.dk/"},"recipeYield":"4 portioner","totalTime":"PT45M","recipeCategory":"Aftensmad","recipeCuisine":"Amerikansk","recipeIngredient":["500 g hakket oksekød","2 dåser kidneybønner","2 dåser hakkede tomater","300 g ris","200 g creme fraiche","2 løg","2 fed hvidløg","2 spsk tomatpuré","2 tsk chilikrydderi og spidskommen","1 spsk olie","salt og peber"],"recipeInstructions":[{"@type":"HowToStep","text":"Brun kødet med hakket løg og hvidløg i olie."},{"@type":"HowToStep","text":"Tilsæt krydderier og tomatpuré, og steg et minut."},{"@type":"HowToStep","text":"Hæld tomater og afdryppede bønner i, og lad det simre i 25 minutter. Kog risene imens."},{"@type":"HowToStep","text":"Smag til, og server med ris og creme fraiche."}],"image":["https://www.xn--mltidsjagten-tcb.dk/billeder/chili-con-carne-med-ris.jpg"],"nutrition":{"@type":"NutritionInformation","calories":"866 kcal","proteinContent":"45.5 g","fatContent":"28.0 g","carbohydrateContent":"109.8 g","servingSize":"1 portion (gennemsnit af 4)"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Måltidsjagten","item":"https://www.xn--mltidsjagten-tcb.dk/"},{"@type":"ListItem","position":2,"name":"Opskrifter","item":"https://www.xn--mltidsjagten-tcb.dk/opskrifter/"},{"@type":"ListItem","position":3,"name":"Chili con carne med ris","item":"https://www.xn--mltidsjagten-tcb.dk/opskrift/chili-con-carne-med-ris/"}]}</script>
 </head>
@@ -65,11 +84,14 @@ footer a { padding:8px 0; }
 <h2>Sådan gør du</h2>
 <ol class="trin"><li>Brun kødet med hakket løg og hvidløg i olie.</li><li>Tilsæt krydderier og tomatpuré, og steg et minut.</li><li>Hæld tomater og afdryppede bønner i, og lad det simre i 25 minutter. Kog risene imens.</li><li>Smag til, og server med ris og creme fraiche.</li></ol>
 <h2>Næring</h2><p class="lille">Cirka 866 kcal, 45,5 g protein, 28 g fedt og 109,8 g kulhydrat pr. portion (gennemsnit af de fire portioner, beregnet ud fra ingredienserne).</p>
+<p class="kun-print">Fra Måltidsjagten – madplan og indkøbsseddel af ugens tilbud</p>
+<div class="ikke-print">
 <h2>Lav den af ugens tilbud</h2>
 <p>Tilbuddene skifter hver uge. Vælg din butik, så laver Måltidsjagten en madplan og en indkøbsliste, hvor ugens tilbud er brugt – og viser, hvad ugen koster.</p>
 <p><a class="knap" href="/">Se ugens tilbud og din madplan</a></p>
 <h2>Flere opskrifter i samme stil</h2>
 <ul class="net"><li><a href="/opskrift/fajitas-med-kylling-og-peberfrugt/"><img src="/billeder/fajitas-med-kylling-og-peberfrugt.jpg" alt="" loading="lazy" width="720" height="540"><span>Fajitas med kylling og peberfrugt</span></a></li><li><a href="/opskrift/fiskeburgere-med-sproed-torsk-roedkaalsslaw-og-kartoffelbaade/"><img src="/billeder/fiskeburgere-med-sproed-torsk-roedkaalsslaw-og-kartoffelbaade.jpg" alt="" loading="lazy" width="720" height="540"><span>Fiskeburgere med sprød torsk, rødkålsslaw og kartoffelbåde</span></a></li><li><a href="/opskrift/fyldte-kartofler-med-hakket-oksekoed-og-ost/"><img src="/billeder/fyldte-kartofler-med-hakket-oksekoed-og-ost.jpg" alt="" loading="lazy" width="720" height="540"><span>Fyldte kartofler med hakket oksekød og ost</span></a></li><li><a href="/opskrift/fyldte-soede-kartofler-med-boenner-og-avocado/"><img src="/billeder/fyldte-soede-kartofler-med-boenner-og-avocado.jpg" alt="" loading="lazy" width="720" height="540"><span>Fyldte søde kartofler med bønner og avocado</span></a></li></ul>
+</div>
 </main>
 <footer><a href="/">Ugens madplan</a><a href="/opskrifter/">Alle opskrifter</a><a href="/privatlivspolitik.html">Privatlivspolitik</a></footer>
 </body>
