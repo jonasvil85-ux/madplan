@@ -38,6 +38,19 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Accept: (1) alle byggefejl har butik og regel; (2) retter.json og opskrifter.json er byte-identiske efter genbygning; (3) en test udløser mindst tre fejltyper; (4) kontrol.py BESTÅET.
   Ikke-mål: nye grænser, ændre data.
 
+- [ ] [DATA] [H] Kvickly: "bacon" må ikke kobles til tournedos til 299 kr (Ejer 2026-12-27, søndagsgennemgang; fundet af kontrollanten 2026-12-26 og bekræftet af mig i retter.json)
+  Krav: tilbud K50 ("PremiuM tournedos med bacon", 299 kr for 0,5 kg, kg-pris 598) er koblet som bacon-tilbud (`ty: bacon`) på 16 Kvickly-retter (fx kvickly-3 og kvickly-33 "Pasta carbonara", -1, -7, -9, -11, -16, -19, -22, -28, -32, -34, -38, -40, -43, -49). En ret, der skal bruge 200–250 g bacon, får dermed en tournedos-pris (op mod 120–150 kr i stedet for ca. 10–25 kr) på listen. Bacon-ingredienser må kun matche et tilbud, hvor bacon er selve varen (ikke "tournedos med bacon", "oksemedaljon med bacon" og lignende kødstykker). Normalpris, når der ikke er et rigtigt bacontilbud.
+  Hvorfor: forkert vare og pris på indkøbslisten og i ugeprisen koster tillid; det er den fejltype, som regler.md placerer øverst.
+  Accept: (1) ingen Kvickly-ingrediens med `ty: bacon` peger på K50 eller et tilbud, hvis navn er et andet kødstykke "med bacon"; (2) samme tjek for de andre 8 butikker i kontrollen (reglen skrives som test, der læser alle tilbudsnavne, ikke kun Kvickly); (3) kontrol.py BESTÅET og regression py/js BESTÅET; (4) før/efter-tabel for alle 9 butikker (ugepris 2+2 / 2+0 og antal linjer på indkøbslisten) i rapporten; kun Kvickly må ændre sig, og ugeprisen må ikke stige uforklaret; (5) byggerækkefølge `byg_retter.py` -> `byg_opskrifter.py` fulgt; tilbagerulning prøvet.
+  Ikke-mål: ugeforslagets beregning; "oksemedaljon med bacon" i andre butikker (nævnt til opfølgning, ikke her); nye retter.
+  Note: 11 af de 16 Kvickly-ingredienser hedder "bacon" eller "bacon i tern/skiver"; "Steff Houlberg bacon" (kvickly-19) og "Tulip bacon" (kvickly-28) er også koblet til K50 og skal rettes.
+
+- [ ] [DATA] [A] To retter, der ligner frokost, bør tjekkes mod "kun rigtig aftensmad" (Ejer 2026-12-27, stikprøve uge 52)
+  Krav: Min Købmands "Tunsalat med æg og kikærter" (4 dåser tun, baguette, agurk, cherrytomater, ingen varm ret) og Spars "Kartoffelsalat med røget laks og æg" er salater/koldt tilbehør, der i dag foreslås som hovedmåltid til 4. Data-udvikleren vurderer dem og de øvrige retter med "salat" i navnet efter reglen i regler.md (mættende hovedmåltid, ikke frokost): enten gøres de til et mættende aftensmåltid (fx varm kartoffel/ris/pasta og protein i opskriften) eller de tages ud af ugeforslaget.
+  Hvorfor: regler.md: "Kun rigtig aftensmad", og Min Købmand har i forvejen kun 46 retter, så hver ret tæller i forslaget.
+  Accept: (1) rapporten lister alle retter med "salat" i navnet pr. butik og vurderer dem; (2) de to nævnte er rettet eller udelukket; (3) mindst 40 retter pr. butik bevares (kontrol.py); (4) kontrol.py BESTÅET.
+  Ikke-mål: ugeforslagets algoritme, billeder, andre kategorier.
+
 - [ ] [BACKEND] [H] Ugeforslaget må ikke blive en kartoffeluge (Ejer 2026-12-20, uge 51-gennemgang)
   Krav: i dag indeholder 22 af 50 (Netto) til 57 af 88 (Lidl) retter kartofler; i de store butikker er det ca. 2 ud af 3. Ugeforslaget (2 voksne + 2 børn) skal højst have kartofler som hovedkulhydrat i 2 af 5-7 aftener og have mindst én fisk-, én kødfri og én ris/pasta-ret, hvor butikkens data tillader det.
   Hvorfor: regler.md kræver spændende, forskellige retter og ingen uge med fire brune kartoffelretter.
