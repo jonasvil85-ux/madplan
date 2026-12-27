@@ -1,5 +1,12 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-27, kørsel 3** (ca. 09:10 UTC, sky, planlagt. Playwright for kontrol.py findes ikke i sessionen.)
+- main e964914 er GRØN: BESTÅET (0 fejl, 17 adv.; den 17. er, at sidefodens browsertest ikke er kørt her). regression er BESTÅET (ingen forskel mod facit). HELBRED GRØN (07:19 UTC, begge domæner identiske med main fbb29f2; siden er kun ai/BROWSER.md og ai/HELBRED.md ændret). BROWSER GRØN (2026-12-27). Skærmbilledet mob_1_forside.png er åbnet og ser normalt ud.
+- Sammenlægningen de seneste 3 dage (8c4d4cb bacon-biord) giver ingen grund til tilbagerulning.
+- ai/2026-12-27-opskrift-print 7aabd46 har ingen nye commits. Den er stadig AFVIST (procedural), og der tælles intet nyt forsøg. Ingen andre nye grene.
+- Intet slået sammen, intet afvist, intet rullet tilbage.
+- Ikke tjekket: sidefodens browsertest (ingen Playwright for kontrol.py her), rigtig telefon.
+
 **Sidst kontrolleret: 2026-12-27, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-27-bacon-biord.)
 - main 65b66c2 før kørslen var GRØN: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET. HELBRED GRØN (06:55 UTC). BROWSER GRØN (2026-12-27).
 - Intet er udgivet uden kontrol. Ingen tilbagerulning.
