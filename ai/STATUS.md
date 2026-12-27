@@ -1,5 +1,22 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-27, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-27-bacon-biord.)
+- main 65b66c2 før kørslen var GRØN: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET. HELBRED GRØN (06:55 UTC). BROWSER GRØN (2026-12-27).
+- Intet er udgivet uden kontrol. Ingen tilbagerulning.
+- ai/2026-12-27-opskrift-print 7aabd46 har ingen nye commits. Den er stadig AFVIST (procedural), og der tælles intet nyt forsøg.
+
+**ai/2026-12-27-bacon-biord (25419f4, klasse H, [DATA] Kvickly: bacon må ikke kobles til tournedos K50) SLÅET SAMMEN** (merge 8c4d4cb; rul tilbage med `git revert -m 1 8c4d4cb`).
+- De 16 Kvickly-ingredienser med bacon peger ikke længere på K50. Den nye biord-regel stopper byggeren, hvis koblingen kommer tilbage.
+- Carbonara koster nu 42 kr i stedet for 329 kr.
+- Før/efter for 9 butikker er genskabt selv og passer med rapporten. Kun Kvickly 2+0 ændrer sig: 308,5 → 328,5.
+- De +20 kr er undersøgt. Den gamle uge koster stadig 308,5 kr på de nye data. Ugeforslagets grådige valg lander på en anden uge, fordi baconretterne nu er billige. Det er den kendte monotoni-svaghed. Ingen prisregel er ændret.
+- Rød-hold: 5 forsøg, alle OK. Revert-prøven er OK. Dagens 1. H.
+- main efter sammenlægningen: BESTÅET (0 fejl, 16 adv.). regression py og js samt dækning, bygger og sammenlign_browser er bestået.
+- Til Ejeren: "baconsvøb", "m/bacon" og "i bacon" fanges ikke af reglen. De findes ikke typet i dagens data. Kvicklys +20 kr er endnu et eksempel på monotoni-problemet.
+- Til brugerprøve: nej.
+- Ikke tjekket: den udgivne side efter sammenlægningen og en rigtig telefon.
+- Se ai/rapporter/2026-12-27-kontrol.md, kørsel 2.
+
 **Sidst kontrolleret: 2026-12-27, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-27-opskrift-print.)
 - main 6c52334 er GRØN: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET. HELBRED GRØN (05:55 UTC). BROWSER GRØN (2026-12-27).
 - Udgivet: index.html, retter.json og sw.js er identiske med main (sha1).
