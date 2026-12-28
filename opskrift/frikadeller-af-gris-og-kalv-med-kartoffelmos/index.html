@@ -49,6 +49,25 @@ ol.trin li { padding:6px 0; }
 .net span { display:block; padding:10px 12px; font-size:14.5px; color:var(--t1); font-weight:500; }
 footer { max-width:860px; margin:0 auto; padding:24px 16px 40px; font-size:14px; color:var(--t3); display:flex; flex-wrap:wrap; gap:6px 18px; }
 footer a { padding:8px 0; }
+.kun-print { display:none; }
+@media print {
+  :root, :root:root { --bg:#fff; --surface:#fff; --surface2:#fff; --border:#bbb; --t1:#000; --t2:#000; --t3:#333; }
+  @page { size:A4; margin:15mm; }
+  body { background:#fff; color:#000; font-size:11.5pt; line-height:1.45; }
+  .top, .spor, .knap, footer, .ikke-print { display:none !important; }
+  main { max-width:none; padding:0; }
+  a { color:#000; text-decoration:none; }
+  h1 { font-size:22pt; margin:0 0 4mm; }
+  h2 { font-size:14pt; margin:6mm 0 2mm; }
+  h1, h2 { break-after:avoid; }
+  .hero { width:70mm; height:auto; aspect-ratio:4/3; border-radius:0; float:right; margin:0 0 4mm 6mm; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .meta li { border:.5pt solid #888; background:none; }
+  .meta, ul.ing li, ol.trin li, .kort { break-inside:avoid; }
+  .kort { border:0; background:none; padding:0; }
+  ul.ing li { padding:2mm 0; border-bottom:.3pt solid #bbb; overflow-wrap:anywhere; }
+  ol.trin li { padding:1.5mm 0; overflow-wrap:anywhere; }
+  .kun-print { display:block; font-size:10pt; color:#555; margin-top:8mm; }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","name":"Frikadeller af gris og kalv med kartoffelmos","description":"Møre frikadeller med cremet kartoffelmos og brun sovs.","inLanguage":"da","author":{"@type":"Organization","name":"Måltidsjagten","url":"https://www.xn--mltidsjagten-tcb.dk/"},"recipeYield":"4 portioner","totalTime":"PT45M","recipeCategory":"Aftensmad","recipeCuisine":"Dansk","recipeIngredient":["500 g hakket grise- og kalvekød","1000 g kartofler","1 løg","1 æg","200 ml mælk","3 spsk hvedemel","1 bouillon","30 g smør","salt og peber"],"recipeInstructions":[{"@type":"HowToStep","text":"Rør farsen med revet løg, æg, 2 spsk mel, 1 dl mælk, salt og peber. Lad den hvile 15 minutter i køleskabet."},{"@type":"HowToStep","text":"Kog kartoflerne møre i letsaltet vand (ca. 20 minutter)."},{"@type":"HowToStep","text":"Form frikadeller med en våd ske, og steg dem i smør ved middel varme 4-5 minutter pr. side, til de er brune og gennemstegte (kernetemperatur 75 °C). Tag dem op, og hold dem varme."},{"@type":"HowToStep","text":"Mos kartoflerne med smør, resten af mælken og salt."},{"@type":"HowToStep","text":"Sovs: Rør 1 spsk mel i pandefonden, og hæld 4 dl vand med bouillonterningen i under omrøring. Lad den koge 5 minutter, og smag til med salt og peber."},{"@type":"HowToStep","text":"Server frikadeller med mos og sovs."}],"image":["https://www.xn--mltidsjagten-tcb.dk/billeder/frikadeller-af-gris-og-kalv-med-kartoffelmos.jpg"],"nutrition":{"@type":"NutritionInformation","calories":"576 kcal","proteinContent":"32.7 g","fatContent":"25.7 g","carbohydrateContent":"53.4 g","servingSize":"1 portion (gennemsnit af 4)"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Måltidsjagten","item":"https://www.xn--mltidsjagten-tcb.dk/"},{"@type":"ListItem","position":2,"name":"Opskrifter","item":"https://www.xn--mltidsjagten-tcb.dk/opskrifter/"},{"@type":"ListItem","position":3,"name":"Frikadeller af gris og kalv med kartoffelmos","item":"https://www.xn--mltidsjagten-tcb.dk/opskrift/frikadeller-af-gris-og-kalv-med-kartoffelmos/"}]}</script>
 </head>
@@ -65,11 +84,14 @@ footer a { padding:8px 0; }
 <h2>Sådan gør du</h2>
 <ol class="trin"><li>Rør farsen med revet løg, æg, 2 spsk mel, 1 dl mælk, salt og peber. Lad den hvile 15 minutter i køleskabet.</li><li>Kog kartoflerne møre i letsaltet vand (ca. 20 minutter).</li><li>Form frikadeller med en våd ske, og steg dem i smør ved middel varme 4-5 minutter pr. side, til de er brune og gennemstegte (kernetemperatur 75 °C). Tag dem op, og hold dem varme.</li><li>Mos kartoflerne med smør, resten af mælken og salt.</li><li>Sovs: Rør 1 spsk mel i pandefonden, og hæld 4 dl vand med bouillonterningen i under omrøring. Lad den koge 5 minutter, og smag til med salt og peber.</li><li>Server frikadeller med mos og sovs.</li></ol>
 <h2>Næring</h2><p class="lille">Cirka 576 kcal, 32,7 g protein, 25,7 g fedt og 53,4 g kulhydrat pr. portion (gennemsnit af de fire portioner, beregnet ud fra ingredienserne).</p>
+<p class="kun-print">Fra Måltidsjagten – madplan og indkøbsseddel af ugens tilbud</p>
+<div class="ikke-print">
 <h2>Lav den af ugens tilbud</h2>
 <p>Tilbuddene skifter hver uge. Vælg din butik, så laver Måltidsjagten en madplan og en indkøbsliste, hvor ugens tilbud er brugt – og viser, hvad ugen koster.</p>
 <p><a class="knap" href="/">Se ugens tilbud og din madplan</a></p>
 <h2>Flere opskrifter i samme stil</h2>
 <ul class="net"><li><a href="/opskrift/frikadeller-med-kartofler-og-hvidkaalssalat/"><img src="/billeder/frikadeller-med-kartofler-og-hvidkaalssalat.jpg" alt="" loading="lazy" width="720" height="540"><span>Frikadeller med kartofler og hvidkålssalat</span></a></li><li><a href="/opskrift/gryde-med-poelser-og-hvide-boenner/"><img src="/billeder/gryde-med-poelser-og-hvide-boenner.jpg" alt="" loading="lazy" width="720" height="540"><span>Gryde med pølser og hvide bønner</span></a></li><li><a href="/opskrift/gule-aerter-med-flaesk-og-poelse/"><img src="/billeder/gule-aerter-med-flaesk-og-poelse.jpg" alt="" loading="lazy" width="720" height="540"><span>Gule ærter med flæsk og pølse</span></a></li><li><a href="/opskrift/hakkeboef-med-bloede-loeg-og-kartofler/"><img src="/billeder/hakkeboef-med-bloede-loeg-og-kartofler.jpg" alt="" loading="lazy" width="720" height="540"><span>Hakkebøf med bløde løg og kartofler</span></a></li></ul>
+</div>
 </main>
 <footer><a href="/">Ugens madplan</a><a href="/opskrifter/">Alle opskrifter</a><a href="/privatlivspolitik.html">Privatlivspolitik</a></footer>
 </body>

@@ -49,6 +49,25 @@ ol.trin li { padding:6px 0; }
 .net span { display:block; padding:10px 12px; font-size:14.5px; color:var(--t1); font-weight:500; }
 footer { max-width:860px; margin:0 auto; padding:24px 16px 40px; font-size:14px; color:var(--t3); display:flex; flex-wrap:wrap; gap:6px 18px; }
 footer a { padding:8px 0; }
+.kun-print { display:none; }
+@media print {
+  :root, :root:root { --bg:#fff; --surface:#fff; --surface2:#fff; --border:#bbb; --t1:#000; --t2:#000; --t3:#333; }
+  @page { size:A4; margin:15mm; }
+  body { background:#fff; color:#000; font-size:11.5pt; line-height:1.45; }
+  .top, .spor, .knap, footer, .ikke-print { display:none !important; }
+  main { max-width:none; padding:0; }
+  a { color:#000; text-decoration:none; }
+  h1 { font-size:22pt; margin:0 0 4mm; }
+  h2 { font-size:14pt; margin:6mm 0 2mm; }
+  h1, h2 { break-after:avoid; }
+  .hero { width:70mm; height:auto; aspect-ratio:4/3; border-radius:0; float:right; margin:0 0 4mm 6mm; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .meta li { border:.5pt solid #888; background:none; }
+  .meta, ul.ing li, ol.trin li, .kort { break-inside:avoid; }
+  .kort { border:0; background:none; padding:0; }
+  ul.ing li { padding:2mm 0; border-bottom:.3pt solid #bbb; overflow-wrap:anywhere; }
+  ol.trin li { padding:1.5mm 0; overflow-wrap:anywhere; }
+  .kun-print { display:block; font-size:10pt; color:#555; margin-top:8mm; }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","name":"Skyrmarineret kylling med agurkesalat","description":"Mør kylling, marineret i skyr og hvidløg, med frisk agurkesalat og pitabrød.","inLanguage":"da","author":{"@type":"Organization","name":"Måltidsjagten","url":"https://www.xn--mltidsjagten-tcb.dk/"},"recipeYield":"4 portioner","totalTime":"PT35M","recipeCategory":"Aftensmad","recipeCuisine":"Middelhav","recipeIngredient":["700 g kyllingebryst","250 g skyr","1 agurk","4 pitabrød","250 g cherrytomater","1 citron","2 fed hvidløg","salt og peber","1 spsk olie"],"recipeInstructions":[{"@type":"HowToStep","text":"Rør halvdelen af skyren med hvidløg, citronsaft, salt og peber. Vend kyllingen i marinaden, og lad den stå 20 minutter."},{"@type":"HowToStep","text":"Steg eller grill kyllingen i olie ved middelhøj varme, ca. 6-7 minutter på hver side, til den er gennemstegt (kernetemperatur 75 °C), og lad den hvile 3 minutter, inden den skæres i skiver."},{"@type":"HowToStep","text":"Hak agurk og tomater, og rør dem med resten af skyren og lidt salt til en salat."},{"@type":"HowToStep","text":"Varm pitabrødene, og server med kylling og salat."}],"image":["https://www.xn--mltidsjagten-tcb.dk/billeder/skyrmarineret-kylling-med-agurkesalat.jpg"],"nutrition":{"@type":"NutritionInformation","calories":"471 kcal","proteinContent":"52.5 g","fatContent":"9.2 g","carbohydrateContent":"42.7 g","servingSize":"1 portion (gennemsnit af 4)"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Måltidsjagten","item":"https://www.xn--mltidsjagten-tcb.dk/"},{"@type":"ListItem","position":2,"name":"Opskrifter","item":"https://www.xn--mltidsjagten-tcb.dk/opskrifter/"},{"@type":"ListItem","position":3,"name":"Skyrmarineret kylling med agurkesalat","item":"https://www.xn--mltidsjagten-tcb.dk/opskrift/skyrmarineret-kylling-med-agurkesalat/"}]}</script>
 </head>
@@ -65,11 +84,14 @@ footer a { padding:8px 0; }
 <h2>Sådan gør du</h2>
 <ol class="trin"><li>Rør halvdelen af skyren med hvidløg, citronsaft, salt og peber. Vend kyllingen i marinaden, og lad den stå 20 minutter.</li><li>Steg eller grill kyllingen i olie ved middelhøj varme, ca. 6-7 minutter på hver side, til den er gennemstegt (kernetemperatur 75 °C), og lad den hvile 3 minutter, inden den skæres i skiver.</li><li>Hak agurk og tomater, og rør dem med resten af skyren og lidt salt til en salat.</li><li>Varm pitabrødene, og server med kylling og salat.</li></ol>
 <h2>Næring</h2><p class="lille">Cirka 471 kcal, 52,5 g protein, 9,2 g fedt og 42,7 g kulhydrat pr. portion (gennemsnit af de fire portioner, beregnet ud fra ingredienserne).</p>
+<p class="kun-print">Fra Måltidsjagten – madplan og indkøbsseddel af ugens tilbud</p>
+<div class="ikke-print">
 <h2>Lav den af ugens tilbud</h2>
 <p>Tilbuddene skifter hver uge. Vælg din butik, så laver Måltidsjagten en madplan og en indkøbsliste, hvor ugens tilbud er brugt – og viser, hvad ugen koster.</p>
 <p><a class="knap" href="/">Se ugens tilbud og din madplan</a></p>
 <h2>Flere opskrifter i samme stil</h2>
 <ul class="net"><li><a href="/opskrift/spanske-koedboller-i-tomatsauce/"><img src="/billeder/spanske-koedboller-i-tomatsauce.jpg" alt="" loading="lazy" width="720" height="540"><span>Spanske kødboller i tomatsauce</span></a></li><li><a href="/opskrift/stegte-pitabroed-fyldt-med-krydret-hakket-koed/"><img src="/billeder/stegte-pitabroed-fyldt-med-krydret-hakket-koed.jpg" alt="" loading="lazy" width="720" height="540"><span>Stegte pitabrød fyldt med krydret hakket kød</span></a></li><li><a href="/opskrift/torsk-i-tomatsauce-med-kikaerter-og-spinat/"><img src="/billeder/torsk-i-tomatsauce-med-kikaerter-og-spinat.jpg" alt="" loading="lazy" width="720" height="540"><span>Torsk i tomatsauce med kikærter og spinat</span></a></li><li><a href="/opskrift/tunsalat-med-aeg-og-kikaerter/"><img src="/billeder/tunsalat-med-aeg-og-kikaerter.jpg" alt="" loading="lazy" width="720" height="540"><span>Tunsalat med æg og kikærter</span></a></li></ul>
+</div>
 </main>
 <footer><a href="/">Ugens madplan</a><a href="/opskrifter/">Alle opskrifter</a><a href="/privatlivspolitik.html">Privatlivspolitik</a></footer>
 </body>

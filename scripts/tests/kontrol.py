@@ -153,8 +153,11 @@ if opskr:
             if not 70 <= len(mb.group(1)) <= 160: seo_fejl.append(f'{m}: beskrivelse {len(mb.group(1))} tegn (70-160)')
             if titler.setdefault(mt.group(1), m) != m: seo_fejl.append(f'{m}: samme titel som {titler[mt.group(1)]}')
             if beskrs.setdefault(mb.group(1), m) != m: seo_fejl.append(f'{m}: samme beskrivelse som {beskrs[mb.group(1)]}')
+        # Print-stil: alle opskriftssider har @media print og "ikke-print"-omslaget (se scripts/tests/print_browser.py)
+        uden_print = [m for m in sorted(os.listdir(os.path.join(ROD, 'opskrift'))) if os.path.exists(os.path.join(ROD, 'opskrift', m, 'index.html')) and not ('@media print' in laes(f'opskrift/{m}/index.html') and 'class="ikke-print"' in laes(f'opskrift/{m}/index.html') and 'class="kun-print"' in laes(f'opskrift/{m}/index.html'))]
+        if uden_print: fejl.append(f'{len(uden_print)} opskriftssider mangler print-stilen (kør scripts/byg_sider.py): ' + '; '.join(uden_print[:3]))
         if seo_fejl: fejl.append(f'{len(seo_fejl)} opskriftssider med dårlig titel/beskrivelse (kør scripts/byg_sider.py): ' + '; '.join(seo_fejl[:3]))
-        if not (mangler_side or mangler_sitemap or ugyldig or gammel_tekst or forkert or foraeldrelose or uden_links or seo_fejl): ok.append(f'{len(opskr["opskrifter"])} opskriftssider i orden')
+        if not (mangler_side or mangler_sitemap or ugyldig or gammel_tekst or forkert or foraeldrelose or uden_links or seo_fejl or uden_print): ok.append(f'{len(opskr["opskrifter"])} opskriftssider i orden')
     except FileNotFoundError:
         fejl.append('sitemap.xml mangler')
 
@@ -282,6 +285,12 @@ if os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'sidefod_browser.py')):
     if p.returncode == 3: advarsler.append('Playwright/Chromium findes ikke her – browsertesten af sidefoden er IKKE kørt')
     elif p.returncode: fejl.append('Browsertest af sidefoden fejlede:' + chr(10) + chr(10).join(p.stdout.strip().splitlines()[-12:]))
     else: ok.append('sidefod i Chromium bestået')
+
+if os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'print_browser.py')):
+    p = subprocess.run([sys.executable, '-I', os.path.join(ROD, 'scripts', 'tests', 'print_browser.py'), ROD], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600)
+    if p.returncode == 3: advarsler.append('Playwright/Chromium findes ikke her – browsertesten af print-stilen på opskriftssiderne er IKKE kørt')
+    elif p.returncode: fejl.append('Browsertest af print-stilen fejlede:' + chr(10) + chr(10).join(p.stdout.strip().splitlines()[-12:]))
+    else: ok.append('print-stil på opskriftssider i Chromium bestået')
 
 # Søgning i "Vælg selv" i Chromium: den fulde test (soeg_browser.js, node-Playwright) og kerne-testen (soeg_browser.py, Python-Playwright, som GitHub-miljøet har).
 soeg_koert, soeg_kandidater = False, []

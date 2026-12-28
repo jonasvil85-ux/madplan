@@ -49,6 +49,25 @@ ol.trin li { padding:6px 0; }
 .net span { display:block; padding:10px 12px; font-size:14.5px; color:var(--t1); font-weight:500; }
 footer { max-width:860px; margin:0 auto; padding:24px 16px 40px; font-size:14px; color:var(--t3); display:flex; flex-wrap:wrap; gap:6px 18px; }
 footer a { padding:8px 0; }
+.kun-print { display:none; }
+@media print {
+  :root, :root:root { --bg:#fff; --surface:#fff; --surface2:#fff; --border:#bbb; --t1:#000; --t2:#000; --t3:#333; }
+  @page { size:A4; margin:15mm; }
+  body { background:#fff; color:#000; font-size:11.5pt; line-height:1.45; }
+  .top, .spor, .knap, footer, .ikke-print { display:none !important; }
+  main { max-width:none; padding:0; }
+  a { color:#000; text-decoration:none; }
+  h1 { font-size:22pt; margin:0 0 4mm; }
+  h2 { font-size:14pt; margin:6mm 0 2mm; }
+  h1, h2 { break-after:avoid; }
+  .hero { width:70mm; height:auto; aspect-ratio:4/3; border-radius:0; float:right; margin:0 0 4mm 6mm; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .meta li { border:.5pt solid #888; background:none; }
+  .meta, ul.ing li, ol.trin li, .kort { break-inside:avoid; }
+  .kort { border:0; background:none; padding:0; }
+  ul.ing li { padding:2mm 0; border-bottom:.3pt solid #bbb; overflow-wrap:anywhere; }
+  ol.trin li { padding:1.5mm 0; overflow-wrap:anywhere; }
+  .kun-print { display:block; font-size:10pt; color:#555; margin-top:8mm; }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","name":"Kalkunfrikadeller med kartofler og broccoli","description":"Små, magre frikadeller af hakket kalkun med kartofler og broccoli.","inLanguage":"da","author":{"@type":"Organization","name":"Måltidsjagten","url":"https://www.xn--mltidsjagten-tcb.dk/"},"recipeYield":"4 portioner","totalTime":"PT40M","recipeCategory":"Aftensmad","recipeCuisine":"Dansk","recipeIngredient":["600 g hakket kalkun","1 æg","4 spsk havregryn","800 g kartofler","500 g broccoli","1 løg","salt og peber","2 spsk olie"],"recipeInstructions":[{"@type":"HowToStep","text":"Rør kalkun, æg, havregryn, revet løg, 1 dl vand, salt og peber sammen, og lad farsen hvile 10 minutter."},{"@type":"HowToStep","text":"Kog kartoflerne i letsaltet vand i ca. 20 minutter, og kog broccolien med de sidste 4 minutter."},{"@type":"HowToStep","text":"Form frikadeller med en våd ske, og steg dem i 2 spsk olie ved middel varme 5-6 minutter på hver side, til de er gennemstegte."},{"@type":"HowToStep","text":"Server frikadellerne med kartofler og broccoli."}],"image":["https://www.xn--mltidsjagten-tcb.dk/billeder/kalkunfrikadeller-med-kartofler-og-broccoli.jpg"],"nutrition":{"@type":"NutritionInformation","calories":"496 kcal","proteinContent":"44.5 g","fatContent":"13.2 g","carbohydrateContent":"51.4 g","servingSize":"1 portion (gennemsnit af 4)"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Måltidsjagten","item":"https://www.xn--mltidsjagten-tcb.dk/"},{"@type":"ListItem","position":2,"name":"Opskrifter","item":"https://www.xn--mltidsjagten-tcb.dk/opskrifter/"},{"@type":"ListItem","position":3,"name":"Kalkunfrikadeller med kartofler og broccoli","item":"https://www.xn--mltidsjagten-tcb.dk/opskrift/kalkunfrikadeller-med-kartofler-og-broccoli/"}]}</script>
 </head>
@@ -65,11 +84,14 @@ footer a { padding:8px 0; }
 <h2>Sådan gør du</h2>
 <ol class="trin"><li>Rør kalkun, æg, havregryn, revet løg, 1 dl vand, salt og peber sammen, og lad farsen hvile 10 minutter.</li><li>Kog kartoflerne i letsaltet vand i ca. 20 minutter, og kog broccolien med de sidste 4 minutter.</li><li>Form frikadeller med en våd ske, og steg dem i 2 spsk olie ved middel varme 5-6 minutter på hver side, til de er gennemstegte.</li><li>Server frikadellerne med kartofler og broccoli.</li></ol>
 <h2>Næring</h2><p class="lille">Cirka 496 kcal, 44,5 g protein, 13,2 g fedt og 51,4 g kulhydrat pr. portion (gennemsnit af de fire portioner, beregnet ud fra ingredienserne).</p>
+<p class="kun-print">Fra Måltidsjagten – madplan og indkøbsseddel af ugens tilbud</p>
+<div class="ikke-print">
 <h2>Lav den af ugens tilbud</h2>
 <p>Tilbuddene skifter hver uge. Vælg din butik, så laver Måltidsjagten en madplan og en indkøbsliste, hvor ugens tilbud er brugt – og viser, hvad ugen koster.</p>
 <p><a class="knap" href="/">Se ugens tilbud og din madplan</a></p>
 <h2>Flere opskrifter i samme stil</h2>
 <ul class="net"><li><a href="/opskrift/kalkunstroganoff-med-ris/"><img src="/billeder/kalkunstroganoff-med-ris.jpg" alt="" loading="lazy" width="720" height="540"><span>Kalkunstroganoff med ris</span></a></li><li><a href="/opskrift/kalvegryde-med-svampe-og-kartofler/"><img src="/billeder/kalvegryde-med-svampe-og-kartofler.jpg" alt="" loading="lazy" width="720" height="540"><span>Kalvegryde med svampe og kartofler</span></a></li><li><a href="/opskrift/kalvekoteletter-med-smoerstegte-kartofler-og-salat/"><img src="/billeder/kalvekoteletter-med-smoerstegte-kartofler-og-salat.jpg" alt="" loading="lazy" width="720" height="540"><span>Kalvekoteletter med smørstegte kartofler og salat</span></a></li><li><a href="/opskrift/karbonader-med-loegsovs-og-kartofler/"><img src="/billeder/karbonader-med-loegsovs-og-kartofler.jpg" alt="" loading="lazy" width="720" height="540"><span>Karbonader med løgsovs og kartofler</span></a></li></ul>
+</div>
 </main>
 <footer><a href="/">Ugens madplan</a><a href="/opskrifter/">Alle opskrifter</a><a href="/privatlivspolitik.html">Privatlivspolitik</a></footer>
 </body>

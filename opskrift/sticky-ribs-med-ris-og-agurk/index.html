@@ -49,6 +49,25 @@ ol.trin li { padding:6px 0; }
 .net span { display:block; padding:10px 12px; font-size:14.5px; color:var(--t1); font-weight:500; }
 footer { max-width:860px; margin:0 auto; padding:24px 16px 40px; font-size:14px; color:var(--t3); display:flex; flex-wrap:wrap; gap:6px 18px; }
 footer a { padding:8px 0; }
+.kun-print { display:none; }
+@media print {
+  :root, :root:root { --bg:#fff; --surface:#fff; --surface2:#fff; --border:#bbb; --t1:#000; --t2:#000; --t3:#333; }
+  @page { size:A4; margin:15mm; }
+  body { background:#fff; color:#000; font-size:11.5pt; line-height:1.45; }
+  .top, .spor, .knap, footer, .ikke-print { display:none !important; }
+  main { max-width:none; padding:0; }
+  a { color:#000; text-decoration:none; }
+  h1 { font-size:22pt; margin:0 0 4mm; }
+  h2 { font-size:14pt; margin:6mm 0 2mm; }
+  h1, h2 { break-after:avoid; }
+  .hero { width:70mm; height:auto; aspect-ratio:4/3; border-radius:0; float:right; margin:0 0 4mm 6mm; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .meta li { border:.5pt solid #888; background:none; }
+  .meta, ul.ing li, ol.trin li, .kort { break-inside:avoid; }
+  .kort { border:0; background:none; padding:0; }
+  ul.ing li { padding:2mm 0; border-bottom:.3pt solid #bbb; overflow-wrap:anywhere; }
+  ol.trin li { padding:1.5mm 0; overflow-wrap:anywhere; }
+  .kun-print { display:block; font-size:10pt; color:#555; margin-top:8mm; }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","name":"Sticky ribs med ris og agurk","description":"Møre ribs i sød-salt glasur med ris og frisk agurk.","inLanguage":"da","author":{"@type":"Organization","name":"Måltidsjagten","url":"https://www.xn--mltidsjagten-tcb.dk/"},"recipeYield":"4 portioner","totalTime":"PT110M","recipeCategory":"Aftensmad","recipeCuisine":"Asiatisk","recipeIngredient":["1100 g spareribs","300 g ris","1 agurk","4 spsk soja","3 spsk honning","3 fed hvidløg","1 spsk ingefær","1 tsk salt","0,5 tsk peber","1 spsk eddike","1 tsk sukker"],"recipeInstructions":[{"@type":"HowToStep","text":"Tænd ovnen på 160 °C. Træk den tynde hinde af ribbenenes underside, og krydr med salt og peber. Bag ribbene tildækket med folie i 1½ time."},{"@type":"HowToStep","text":"Rør soja, honning, hvidløg og ingefær sammen til en glasur."},{"@type":"HowToStep","text":"Tag folien af, pensl ribbene med glasuren, og skru op til 200 °C. Bag 15 minutter, og pensl en gang mere undervejs, til de er klistrede og blanke."},{"@type":"HowToStep","text":"Kog risene. Skær agurken i tynde skiver, og vend med 1 spsk eddike, 1 tsk sukker og en knivspids salt."},{"@type":"HowToStep","text":"Server ribs med ris og agurkesalat."}],"image":["https://www.xn--mltidsjagten-tcb.dk/billeder/sticky-ribs-med-ris-og-agurk.jpg"],"nutrition":{"@type":"NutritionInformation","calories":"878 kcal","proteinContent":"59.6 g","fatContent":"35.3 g","carbohydrateContent":"78.7 g","servingSize":"1 portion (gennemsnit af 4)"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Måltidsjagten","item":"https://www.xn--mltidsjagten-tcb.dk/"},{"@type":"ListItem","position":2,"name":"Opskrifter","item":"https://www.xn--mltidsjagten-tcb.dk/opskrifter/"},{"@type":"ListItem","position":3,"name":"Sticky ribs med ris og agurk","item":"https://www.xn--mltidsjagten-tcb.dk/opskrift/sticky-ribs-med-ris-og-agurk/"}]}</script>
 </head>
@@ -65,11 +84,14 @@ footer a { padding:8px 0; }
 <h2>Sådan gør du</h2>
 <ol class="trin"><li>Tænd ovnen på 160 °C. Træk den tynde hinde af ribbenenes underside, og krydr med salt og peber. Bag ribbene tildækket med folie i 1½ time.</li><li>Rør soja, honning, hvidløg og ingefær sammen til en glasur.</li><li>Tag folien af, pensl ribbene med glasuren, og skru op til 200 °C. Bag 15 minutter, og pensl en gang mere undervejs, til de er klistrede og blanke.</li><li>Kog risene. Skær agurken i tynde skiver, og vend med 1 spsk eddike, 1 tsk sukker og en knivspids salt.</li><li>Server ribs med ris og agurkesalat.</li></ol>
 <h2>Næring</h2><p class="lille">Cirka 878 kcal, 59,6 g protein, 35,3 g fedt og 78,7 g kulhydrat pr. portion (gennemsnit af de fire portioner, beregnet ud fra ingredienserne).</p>
+<p class="kun-print">Fra Måltidsjagten – madplan og indkøbsseddel af ugens tilbud</p>
+<div class="ikke-print">
 <h2>Lav den af ugens tilbud</h2>
 <p>Tilbuddene skifter hver uge. Vælg din butik, så laver Måltidsjagten en madplan og en indkøbsliste, hvor ugens tilbud er brugt – og viser, hvad ugen koster.</p>
 <p><a class="knap" href="/">Se ugens tilbud og din madplan</a></p>
 <h2>Flere opskrifter i samme stil</h2>
 <ul class="net"><li><a href="/opskrift/svinekoed-i-soja-med-ris-og-broccoli/"><img src="/billeder/svinekoed-i-soja-med-ris-og-broccoli.jpg" alt="" loading="lazy" width="720" height="540"><span>Svinekød i soja med ris og broccoli</span></a></li><li><a href="/opskrift/soed-sur-kylling-med-groentsager-og-ris/"><img src="/billeder/soed-sur-kylling-med-groentsager-og-ris.jpg" alt="" loading="lazy" width="720" height="540"><span>Sød-sur kylling med grøntsager og ris</span></a></li><li><a href="/opskrift/soedkartoffelcurry-med-kokosmaelk-og-kikaerter/"><img src="/billeder/soedkartoffelcurry-med-kokosmaelk-og-kikaerter.jpg" alt="" loading="lazy" width="720" height="540"><span>Sødkartoffelcurry med kokosmælk og kikærter</span></a></li><li><a href="/opskrift/wok-med-andebryst-broccoli-og-nudler/"><img src="/billeder/wok-med-andebryst-broccoli-og-nudler.jpg" alt="" loading="lazy" width="720" height="540"><span>Wok med andebryst, broccoli og nudler</span></a></li></ul>
+</div>
 </main>
 <footer><a href="/">Ugens madplan</a><a href="/opskrifter/">Alle opskrifter</a><a href="/privatlivspolitik.html">Privatlivspolitik</a></footer>
 </body>

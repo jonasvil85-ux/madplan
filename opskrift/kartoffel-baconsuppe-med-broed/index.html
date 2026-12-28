@@ -49,6 +49,25 @@ ol.trin li { padding:6px 0; }
 .net span { display:block; padding:10px 12px; font-size:14.5px; color:var(--t1); font-weight:500; }
 footer { max-width:860px; margin:0 auto; padding:24px 16px 40px; font-size:14px; color:var(--t3); display:flex; flex-wrap:wrap; gap:6px 18px; }
 footer a { padding:8px 0; }
+.kun-print { display:none; }
+@media print {
+  :root, :root:root { --bg:#fff; --surface:#fff; --surface2:#fff; --border:#bbb; --t1:#000; --t2:#000; --t3:#333; }
+  @page { size:A4; margin:15mm; }
+  body { background:#fff; color:#000; font-size:11.5pt; line-height:1.45; }
+  .top, .spor, .knap, footer, .ikke-print { display:none !important; }
+  main { max-width:none; padding:0; }
+  a { color:#000; text-decoration:none; }
+  h1 { font-size:22pt; margin:0 0 4mm; }
+  h2 { font-size:14pt; margin:6mm 0 2mm; }
+  h1, h2 { break-after:avoid; }
+  .hero { width:70mm; height:auto; aspect-ratio:4/3; border-radius:0; float:right; margin:0 0 4mm 6mm; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .meta li { border:.5pt solid #888; background:none; }
+  .meta, ul.ing li, ol.trin li, .kort { break-inside:avoid; }
+  .kort { border:0; background:none; padding:0; }
+  ul.ing li { padding:2mm 0; border-bottom:.3pt solid #bbb; overflow-wrap:anywhere; }
+  ol.trin li { padding:1.5mm 0; overflow-wrap:anywhere; }
+  .kun-print { display:block; font-size:10pt; color:#555; margin-top:8mm; }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","name":"Kartoffel-baconsuppe med brød","description":"Cremet kartoffelsuppe toppet med sprød bacon.","inLanguage":"da","author":{"@type":"Organization","name":"Måltidsjagten","url":"https://www.xn--mltidsjagten-tcb.dk/"},"recipeYield":"4 portioner","totalTime":"PT40M","recipeCategory":"Aftensmad","recipeCuisine":"Dansk","recipeIngredient":["200 g bacon i tern","800 g kartofler","1 løg","1 porrer","1 baguette","2 bouillon","300 ml mælk","salt og peber","1 tsk sort peber"],"recipeInstructions":[{"@type":"HowToStep","text":"Skær løg og porre i tynde skiver, og skær kartoflerne i små tern."},{"@type":"HowToStep","text":"Steg bacon sprødt i en stor gryde, og tag det op. Svits løg og porre i baconfedtet i 4-5 minutter, til de er bløde."},{"@type":"HowToStep","text":"Tilsæt kartofler, bouillon og 6 dl vand. Kog i 20 minutter, til kartoflerne er møre."},{"@type":"HowToStep","text":"Blend suppen med mælken, og smag til med salt og peber."},{"@type":"HowToStep","text":"Server med den sprøde bacon og baguette."}],"image":["https://www.xn--mltidsjagten-tcb.dk/billeder/kartoffel-baconsuppe-med-broed.jpg"],"nutrition":{"@type":"NutritionInformation","calories":"603 kcal","proteinContent":"20.9 g","fatContent":"24.2 g","carbohydrateContent":"76.3 g","servingSize":"1 portion (gennemsnit af 4)"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Måltidsjagten","item":"https://www.xn--mltidsjagten-tcb.dk/"},{"@type":"ListItem","position":2,"name":"Opskrifter","item":"https://www.xn--mltidsjagten-tcb.dk/opskrifter/"},{"@type":"ListItem","position":3,"name":"Kartoffel-baconsuppe med brød","item":"https://www.xn--mltidsjagten-tcb.dk/opskrift/kartoffel-baconsuppe-med-broed/"}]}</script>
 </head>
@@ -65,11 +84,14 @@ footer a { padding:8px 0; }
 <h2>Sådan gør du</h2>
 <ol class="trin"><li>Skær løg og porre i tynde skiver, og skær kartoflerne i små tern.</li><li>Steg bacon sprødt i en stor gryde, og tag det op. Svits løg og porre i baconfedtet i 4-5 minutter, til de er bløde.</li><li>Tilsæt kartofler, bouillon og 6 dl vand. Kog i 20 minutter, til kartoflerne er møre.</li><li>Blend suppen med mælken, og smag til med salt og peber.</li><li>Server med den sprøde bacon og baguette.</li></ol>
 <h2>Næring</h2><p class="lille">Cirka 603 kcal, 20,9 g protein, 24,2 g fedt og 76,3 g kulhydrat pr. portion (gennemsnit af de fire portioner, beregnet ud fra ingredienserne).</p>
+<p class="kun-print">Fra Måltidsjagten – madplan og indkøbsseddel af ugens tilbud</p>
+<div class="ikke-print">
 <h2>Lav den af ugens tilbud</h2>
 <p>Tilbuddene skifter hver uge. Vælg din butik, så laver Måltidsjagten en madplan og en indkøbsliste, hvor ugens tilbud er brugt – og viser, hvad ugen koster.</p>
 <p><a class="knap" href="/">Se ugens tilbud og din madplan</a></p>
 <h2>Flere opskrifter i samme stil</h2>
 <ul class="net"><li><a href="/opskrift/kartoffelsalat-med-roeget-laks-og-aeg/"><img src="/billeder/kartoffelsalat-med-roeget-laks-og-aeg.jpg" alt="" loading="lazy" width="720" height="540"><span>Kartoffelsalat med røget laks og æg</span></a></li><li><a href="/opskrift/krondyrgryde-med-rodfrugter/"><img src="/billeder/krondyrgryde-med-rodfrugter.jpg" alt="" loading="lazy" width="720" height="540"><span>Krondyrgryde med rodfrugter</span></a></li><li><a href="/opskrift/kylling-i-floedesauce-med-ris-og-aerter/"><img src="/billeder/kylling-i-floedesauce-med-ris-og-aerter.jpg" alt="" loading="lazy" width="720" height="540"><span>Kylling i flødesauce med ris og ærter</span></a></li><li><a href="/opskrift/kylling-i-karry-med-ris-og-aeble/"><img src="/billeder/kylling-i-karry-med-ris-og-aeble.jpg" alt="" loading="lazy" width="720" height="540"><span>Kylling i karry med ris og æble</span></a></li></ul>
+</div>
 </main>
 <footer><a href="/">Ugens madplan</a><a href="/opskrifter/">Alle opskrifter</a><a href="/privatlivspolitik.html">Privatlivspolitik</a></footer>
 </body>

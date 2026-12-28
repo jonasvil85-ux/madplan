@@ -49,6 +49,25 @@ ol.trin li { padding:6px 0; }
 .net span { display:block; padding:10px 12px; font-size:14.5px; color:var(--t1); font-weight:500; }
 footer { max-width:860px; margin:0 auto; padding:24px 16px 40px; font-size:14px; color:var(--t3); display:flex; flex-wrap:wrap; gap:6px 18px; }
 footer a { padding:8px 0; }
+.kun-print { display:none; }
+@media print {
+  :root, :root:root { --bg:#fff; --surface:#fff; --surface2:#fff; --border:#bbb; --t1:#000; --t2:#000; --t3:#333; }
+  @page { size:A4; margin:15mm; }
+  body { background:#fff; color:#000; font-size:11.5pt; line-height:1.45; }
+  .top, .spor, .knap, footer, .ikke-print { display:none !important; }
+  main { max-width:none; padding:0; }
+  a { color:#000; text-decoration:none; }
+  h1 { font-size:22pt; margin:0 0 4mm; }
+  h2 { font-size:14pt; margin:6mm 0 2mm; }
+  h1, h2 { break-after:avoid; }
+  .hero { width:70mm; height:auto; aspect-ratio:4/3; border-radius:0; float:right; margin:0 0 4mm 6mm; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .meta li { border:.5pt solid #888; background:none; }
+  .meta, ul.ing li, ol.trin li, .kort { break-inside:avoid; }
+  .kort { border:0; background:none; padding:0; }
+  ul.ing li { padding:2mm 0; border-bottom:.3pt solid #bbb; overflow-wrap:anywhere; }
+  ol.trin li { padding:1.5mm 0; overflow-wrap:anywhere; }
+  .kun-print { display:block; font-size:10pt; color:#555; margin-top:8mm; }
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Recipe","name":"Pasta med spinat og citron-flødeost","description":"Cremet pasta med frisk spinat og flødeost, løftet af citron.","inLanguage":"da","author":{"@type":"Organization","name":"Måltidsjagten","url":"https://www.xn--mltidsjagten-tcb.dk/"},"recipeYield":"4 portioner","totalTime":"PT20M","recipeCategory":"Aftensmad","recipeCuisine":"Vegetar","recipeIngredient":["250 g frisk spinat","400 g pasta","200 g flødeost","1 citron","40 g Grana Padano","2 fed hvidløg","1 spsk olie","salt og peber"],"recipeInstructions":[{"@type":"HowToStep","text":"Kog pastaen, og gem en kop af kogevandet."},{"@type":"HowToStep","text":"Svits hakket hvidløg i olie, tilsæt spinaten, og lad den falde sammen."},{"@type":"HowToStep","text":"Rør flødeost, citronskal og lidt kogevand i til en cremet sauce."},{"@type":"HowToStep","text":"Vend pastaen i, og top med revet Grana Padano og citronsaft."}],"image":["https://www.xn--mltidsjagten-tcb.dk/billeder/pasta-med-spinat-og-citron-floedeost.jpg"],"nutrition":{"@type":"NutritionInformation","calories":"636 kcal","proteinContent":"21.7 g","fatContent":"24.9 g","carbohydrateContent":"81.9 g","servingSize":"1 portion (gennemsnit af 4)"},"suitableForDiet":"https://schema.org/VegetarianDiet"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Måltidsjagten","item":"https://www.xn--mltidsjagten-tcb.dk/"},{"@type":"ListItem","position":2,"name":"Opskrifter","item":"https://www.xn--mltidsjagten-tcb.dk/opskrifter/"},{"@type":"ListItem","position":3,"name":"Pasta med spinat og citron-flødeost","item":"https://www.xn--mltidsjagten-tcb.dk/opskrift/pasta-med-spinat-og-citron-floedeost/"}]}</script>
 </head>
@@ -65,11 +84,14 @@ footer a { padding:8px 0; }
 <h2>Sådan gør du</h2>
 <ol class="trin"><li>Kog pastaen, og gem en kop af kogevandet.</li><li>Svits hakket hvidløg i olie, tilsæt spinaten, og lad den falde sammen.</li><li>Rør flødeost, citronskal og lidt kogevand i til en cremet sauce.</li><li>Vend pastaen i, og top med revet Grana Padano og citronsaft.</li></ol>
 <h2>Næring</h2><p class="lille">Cirka 636 kcal, 21,7 g protein, 24,9 g fedt og 81,9 g kulhydrat pr. portion (gennemsnit af de fire portioner, beregnet ud fra ingredienserne).</p>
+<p class="kun-print">Fra Måltidsjagten – madplan og indkøbsseddel af ugens tilbud</p>
+<div class="ikke-print">
 <h2>Lav den af ugens tilbud</h2>
 <p>Tilbuddene skifter hver uge. Vælg din butik, så laver Måltidsjagten en madplan og en indkøbsliste, hvor ugens tilbud er brugt – og viser, hvad ugen koster.</p>
 <p><a class="knap" href="/">Se ugens tilbud og din madplan</a></p>
 <h2>Flere opskrifter i samme stil</h2>
 <ul class="net"><li><a href="/opskrift/r-sti-med-spejlaeg-og-spinat/"><img src="/billeder/r-sti-med-spejlaeg-og-spinat.jpg" alt="" loading="lazy" width="720" height="540"><span>Rösti med spejlæg og spinat</span></a></li><li><a href="/opskrift/shakshuka-med-feta-og-broed/"><img src="/billeder/shakshuka-med-feta-og-broed.jpg" alt="" loading="lazy" width="720" height="540"><span>Shakshuka med feta og brød</span></a></li><li><a href="/opskrift/squashfritter-med-yoghurtdip/"><img src="/billeder/squashfritter-med-yoghurtdip.jpg" alt="" loading="lazy" width="720" height="540"><span>Squashfritter med yoghurtdip</span></a></li><li><a href="/opskrift/svampestroganoff-med-ris/"><img src="/billeder/svampestroganoff-med-ris.jpg" alt="" loading="lazy" width="720" height="540"><span>Svampestroganoff med ris</span></a></li></ul>
+</div>
 </main>
 <footer><a href="/">Ugens madplan</a><a href="/opskrifter/">Alle opskrifter</a><a href="/privatlivspolitik.html">Privatlivspolitik</a></footer>
 </body>
