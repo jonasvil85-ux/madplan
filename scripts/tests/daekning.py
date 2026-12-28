@@ -128,6 +128,12 @@ tjek('ægte bacontilbud accepteres', all(b.biord_par('bacon', t) is None for t i
 tjek('andre ingredienser rammes ikke (tournedos mod tournedos-tilbud)', b.biord_par('tournedos', K50) is None and b.biord_par('oksemørbrad', K50) is None)
 tjek('tom ingrediens, tom titel og æøå giver ingen crash', b.biord_par('', K50) is None and b.biord_par('bacon', '') is None and b.biord_par('bacon', 'Æbleflæsk med løg og bacon') is not None)
 tjek('"bacon" som del af andet ord (baconost) er ikke biord', b.biord_par('bacon', 'Tournedos med baconost') is None)
+# Biord-former fra backloggen 2026-12-28: "baconsvøb", "m/bacon", "i bacon" (syntetiske tilbudsnavne)
+tjek('"baconsvøb"/"baconsvøbt" afvises (også som forled og med STORE BOGSTAVER)', all(b.biord_par('bacon', t) == 'bacon' for t in ('Oksemørbrad baconsvøb', 'Filet baconsvøbt', 'Baconsvøbt filet', 'SVINEFILET BACONSVØB')))
+tjek('"m/bacon" og "m/ bacon" afvises', all(b.biord_par('bacon', t) == 'bacon' for t in ('Medaljon m/bacon', 'Svinemørbrad m/ bacon', 'Medaljon M/BACON')))
+tjek('"i bacon" afvises (også med mængde og æøå)', all(b.biord_par('bacon', t) == 'bacon' for t in ('Medaljon i bacon', 'Filet i bacon 300 g', 'Æbleflæsk i bacon')))
+tjek('ægte bacontilbud med "i"/"m/" bagefter accepteres', all(b.biord_par('bacon', t) is None for t in ('Bacon i tern', 'Bacon i skiver m/ost', 'DULANO Bacon i strimler', 'Baconost')))
+tjek('biord_par på alle tre former mod ingrediens "bacon i tern"', all(b.biord_par('bacon i tern', t) == 'bacon' for t in ('Filet baconsvøb', 'Filet m/bacon', 'Filet i bacon')))
 
 if os.path.exists(sti):
     ialt = ekskl = 0

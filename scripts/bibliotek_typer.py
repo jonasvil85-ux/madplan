@@ -106,16 +106,18 @@ TYPER = {
     'aeg':           (AE, r'påske|salat|kinder'),
 }
 
-# Biord: et ord, der i en tilbudstitel kun står som tilbehør efter "med", "m.", "og" eller "+" ("PremiuM tournedos med bacon"), er ikke tilbuddets vare.
+# Biord: et ord, der i en tilbudstitel kun står som tilbehør efter "med", "m."/"m/", "i", "og" eller "+" ("PremiuM tournedos med bacon", "Medaljon i bacon", "Filet m/bacon"),
+# eller som forled i "baconsvøb(t)", er ikke tilbuddets vare.
 # Ingrediensen må ikke kobles til sådan et tilbud (Kvickly K50, 2026-12). Kun ord på listen kontrolleres; andre opfører sig som før.
 BIORD_ORD = ('bacon',)
-_FORBIND = r'(?:med|m\.|og|\+)'
+_FORBIND = r'(?:(?<![a-zæøå])(?:med|og|i)(?![a-zæøå])|(?<![a-zæøå])m[./]|\+)'
 
 
 def er_biord(ord_, titel):
-    """True, hvis ord_ i titlen KUN står efter et forbindelsesord (med/m./og/+), aldrig som første vare ("Bacon i skiver", "Tulip bacon" er ikke biord)."""
+    """True, hvis ord_ i titlen KUN står efter et forbindelsesord (med/m./m//i/og/+), aldrig som første vare ("Bacon i skiver", "Tulip bacon" er ikke biord)."""
     tit = (titel or '').lower()
+    tit = re.sub(r'(?<![a-zæøå])' + re.escape(ord_.lower()) + r'(?=svøb)', 'med ' + ord_.lower() + ' ', tit)  # "baconsvøb" = svøbt i bacon
     o = r'(?<![a-zæøå])' + re.escape(ord_.lower()) + r'(?![a-zæøå])'
     if not re.search(o, tit):
         return False
-    return not any(re.search(o, del_) for del_ in re.split(r'(?<![a-zæøå])' + _FORBIND + r'(?![a-zæøå])\s*', tit)[:1])
+    return not any(re.search(o, del_) for del_ in re.split(_FORBIND + r'\s*', tit)[:1])
