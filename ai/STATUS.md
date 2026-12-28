@@ -4,7 +4,7 @@
 - main 804620c før kørslen var GRØN: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET. HELBRED GRØN (06:47 UTC). BROWSER GRØN (2026-12-28). Den udgivne index.html, retter.json og sw.js har samme sha1 som main.
 - Intet er udgivet uden kontrol. Ingen tilbagerulning.
 
-**ai/2026-12-28-biord-former (bd9e909, klasse H, [TEST] Biord-reglen: baconsvøb, m/bacon, i bacon) SLÅET SAMMEN** (merge 086ce3d; rul tilbage med `git revert -m 1 086ce3d`).
+**ai/2026-12-28-biord-former (bd9e909, klasse H, [TEST] Biord-reglen: baconsvøb, m/bacon, i bacon) SLÅET SAMMEN** (udfladet til commit f7d7b06 af `git pull --rebase`; rul tilbage med `git revert f7d7b06`).
 - Kravet er mærket A, men ændringen rører `er_biord()` i bibliotek_typer.py, som byggeren og typekoblingen bruger. Derfor er den kontrolleret som H.
 - Genbygning på kopier af main og grenen giver data, der er identiske med det committede bortset fra tidsstemplet. Der er 277 vt.
 - Før/efter for 9 butikker er genskabt selv på de rigtige data. Tallene er ens og passer med rapporten.
