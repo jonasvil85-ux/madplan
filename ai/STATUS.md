@@ -1,5 +1,20 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-28, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-27-opskrift-print.)
+- main f96157e før kørslen: siden i går er kun ai/-filer ændret. HELBRED GRØN (01:16 UTC). BROWSER GRØN (2026-12-27). Den udgivne index.html, retter.json og sw.js har samme sha1 som main.
+- Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-27-opskrift-print (c336f8a, klasse H, [UX] Opskriftssider: ren print-stil) SLÅET SAMMEN** (merge e4906fd; rul tilbage med `git revert -m 1 e4906fd`).
+- Den procedurale mangel er rettet: rapporten har nu før/efter-tabellen. Jeg har genskabt alle tal, og de passer med rapporten (ens før og efter). Koden er identisk med den 7aabd46, der blev godkendt på indhold i går.
+- Prøvesammenlægningen med nuværende main går uden konflikt, og `byg_sider.py` giver ingen ændringer.
+- Alle test er BESTÅET: kontrol, regression py og js (byte-identisk), budget, sammenlign, sammenlign_browser, print_browser og byggertest.
+- Skærmen er byte-identisk med main i 108 skærmbilleder.
+- Rød-hold: 5 forsøg, alle OK. Revert-prøven er OK. Dagens 1. H.
+- main efter sammenlægningen: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET.
+- Til brugerprøve: ja ("Hvis du printer en opskrift eller gemmer den som PDF, er den så nem at læse og bruge i køkkenet?").
+- Ikke tjekket: rigtig printer, Safari og Firefox, rigtig telefon og den udgivne side efter sammenlægningen.
+- Se ai/rapporter/2026-12-28-kontrol.md.
+
 **Sidst kontrolleret: 2026-12-27, kørsel 3** (ca. 09:10 UTC, sky, planlagt. Playwright for kontrol.py findes ikke i sessionen.)
 - main e964914 er GRØN: BESTÅET (0 fejl, 17 adv.; den 17. er, at sidefodens browsertest ikke er kørt her). regression er BESTÅET (ingen forskel mod facit). HELBRED GRØN (07:19 UTC, begge domæner identiske med main fbb29f2; siden er kun ai/BROWSER.md og ai/HELBRED.md ændret). BROWSER GRØN (2026-12-27). Skærmbilledet mob_1_forside.png er åbnet og ser normalt ud.
 - Sammenlægningen de seneste 3 dage (8c4d4cb bacon-biord) giver ingen grund til tilbagerulning.
