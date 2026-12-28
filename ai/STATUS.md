@@ -1,5 +1,21 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-28, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-28-biord-former.)
+- main 804620c før kørslen var GRØN: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET. HELBRED GRØN (06:47 UTC). BROWSER GRØN (2026-12-28). Den udgivne index.html, retter.json og sw.js har samme sha1 som main.
+- Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-28-biord-former (bd9e909, klasse H, [TEST] Biord-reglen: baconsvøb, m/bacon, i bacon) SLÅET SAMMEN** (merge 086ce3d; rul tilbage med `git revert -m 1 086ce3d`).
+- Kravet er mærket A, men ændringen rører `er_biord()` i bibliotek_typer.py, som byggeren og typekoblingen bruger. Derfor er den kontrolleret som H.
+- Genbygning på kopier af main og grenen giver data, der er identiske med det committede bortset fra tidsstemplet. Der er 277 vt.
+- Før/efter for 9 butikker er genskabt selv på de rigtige data. Tallene er ens og passer med rapporten.
+- Alle test er BESTÅET: kontrol, regression py og js (byte-identisk), budget, sammenlign, sammenlign_browser, daekning og byggertest.
+- Rød-hold: 6 forsøg. På 216 historiske bacon-titler skifter kun 3, og alle tre er tilsigtede. De øvrige forsøg er kantsager, gruppetilbud, ingrediens-siden og lange titler. Revert-prøven er OK. Dagens 2. H, og den er uafhængig af opskrift-print.
+- main efter sammenlægningen: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET.
+- Til Ejeren: "bacon-svøbt" med bindestreg fanges ikke. Byggerens biord_par ser på hele titlen, så gruppetilbud ("X i skiver eller bacon i tern") og ingredienser, der hedder "… i bacon", stopper bygget med FEJL. Det giver ingen forkerte priser.
+- Til brugerprøve: nej.
+- Ikke tjekket: den udgivne side efter sammenlægningen. Den ændrer dog ingen filer, som siden bruger.
+- Se ai/rapporter/2026-12-28-kontrol.md, kørsel 2.
+
 **Sidst kontrolleret: 2026-12-28, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-27-opskrift-print.)
 - main f96157e før kørslen: siden i går er kun ai/-filer ændret. HELBRED GRØN (01:16 UTC). BROWSER GRØN (2026-12-27). Den udgivne index.html, retter.json og sw.js har samme sha1 som main.
 - Intet er udgivet uden kontrol. Ingen tilbagerulning.
