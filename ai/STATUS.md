@@ -1,5 +1,18 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-29, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-29-gemt-kopi-banner.)
+- main 8e99f67 er GRØN: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET. budget, sammenlign og sammenlign_browser er også BESTÅET. HELBRED GRØN (2026-12-28 22:36 UTC). BROWSER GRØN (2026-12-28). Den udgivne sw.js, retter.json og index.html har samme sha1 som main.
+- Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-29-gemt-kopi-banner (fb0a5f3, klasse H, [UX] Banner "Du ser en gemt kopi") AFVIST – forsøg 1 af 3, indholdsfejl.**
+- Timeren på 5 s i `netFoerst` (sw.js) ryddes aldrig. Derfor sender arbejderen `gemt-kopi` 5 s efter hver hentning, der har en gemt kopi, også når nettet svarede med det samme.
+- Rød-hold: ved normal onlinebrug viser banneret "Du ser en gemt kopi" fra ca. 6 s efter genindlæsningen og bliver stående. Accept (1) er brudt.
+- Grenens test venter kun 2,5 s og fanger det derfor ikke.
+- Alle test er ellers BESTÅET (kontrol, regression py og js byte-identisk, budget, sammenlign, sammenlign_browser), og revert-prøven er OK.
+- Ret: ryd timeren, når hentningen er færdig, og lad testen vente mindst 7 s ved onlinebrug.
+- Se ai/rapporter/2026-12-29-kontrol.md.
+- Ikke tjekket: rigtig telefon, Safari og Firefox samt kontrast.
+
 **Sidst kontrolleret: 2026-12-28, kørsel 3** (ca. 09:10 UTC, sky, planlagt).
 - main 27f475d er GRØN: BESTÅET (0 fejl, 18 adv.). De to ekstra advarsler er, at sidefodens og print-stilens browsertest IKKE er kørt her (ingen Python-Playwright i sessionen). Regression er BESTÅET (ingen forskel mod facit).
 - HELBRED GRØN (07:10 UTC, begge domæner identiske med main 983c6c9). BROWSER GRØN (2026-12-28). Skærmbilledet mob_1_forside.png er åbnet og ser normalt ud.
@@ -652,6 +665,7 @@ Bemærk: søgetesten (soeg_browser.js) kræver node-Playwright; uden den giver k
 (ingen – 090801b og 4211735 efterprøvet og rullet tilbage 2026-11-17)
 
 ## Afvist – udvikleren retter
+- ai/2026-12-29-gemt-kopi-banner (fb0a5f3, forsøg 1 af 3, klasse H, [UX] Banner "Du ser en gemt kopi"): AFVIST 2026-12-29 kørsel 1 – indholdsfejl. Timeren i `netFoerst` (sw.js) ryddes ikke, så banneret vises ved normal onlinebrug ca. 5 s efter hver indlæsning. Accept (1) er brudt. Ret: `clearTimeout`, når hentningen er færdig, og lad gemt_kopi_browser.js vente mindst 7 s ved onlinebrug.
 - ai/2026-12-25-spis-ude-navn (2485827, forsøg 1 af 3, klasse A, [UX] Spis ude: tilgængeligt navn): AFVIST 2026-12-25 kørsel 1 – indholdsfejl. "Brug forslaget →" klippes ved 360–378 px, fordi `.sim-valg .knap` har `flex: 1 1 0; min-width: 0` (index.html:909). Det sker ikke på main. Accept (1)–(5) er ellers opfyldt.
 - ai/2026-12-15-opskriftsside-overgang (2aec6de, klasse H, [UX] Opskriftsside: overgang til ugens tilbud): AFVIST 2026-12-15 kørsel 2 – procedural, tæller ikke (før/efter-tabellen mangler i rapporten). Indholdet er godkendt; tilføj kun tabellen.
 - ai/2026-12-10-ux (585c5d1, forsøg 2 af 3, klasse A, [UX] Gode tilbud: småting): AFVIST 2026-12-10 kørsel 2 – indholdsfejl (Ejer (2)). Mutationen M4 (`renderListe` viser `linjer` i stedet for `udfoldet`) fanges ikke af tilbudsgrupper.js eller gruppe_browser.js. Med M4 hopper en afkrydset række fra nr. 5 til nr. 7 ved fold ud. Koden er korrekt; kun testene skal rettes. Én rettelse tilbage.
