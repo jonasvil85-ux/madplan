@@ -449,17 +449,17 @@
     },
     {
       "navn": "Tunsalat med æg og kikærter",
-      "beskrivelse": "Mættende salat med tun, kogte æg, kikærter og agurk.",
+      "beskrivelse": "Mættende salat med tun, kogte æg, kikærter og agurk, serveret med lune kogte kartofler.",
       "kategori": "fisk",
       "koekken": "middelhav",
-      "tid_minutter": 20,
+      "tid_minutter": 30,
       "spis_tidligt": false,
       "fremgangsmaade": [
-        "Hårdkog æggene i 9 minutter, og skær dem i både.",
+        "Kog kartoflerne møre i letsaltet vand (15-20 minutter), og hårdkog æggene i 9 minutter. Skær æg og kartofler i både.",
         "Skyl kikærterne, og skær agurk og tomater i stykker.",
         "Vend tun, kikærter, grønt og æg med olie, citronsaft, salt og peber.",
         "Skær baguetten i skiver, og rist dem i ovnen ved 200 grader i 5-6 minutter, til de er gyldne (eller i brødristeren).",
-        "Server salaten med den ristede baguette."
+        "Server salaten med de lune kartofler og den ristede baguette."
       ],
       "niveau": "student",
       "ingredienser": [
@@ -471,6 +471,13 @@
           [
             "X45"
           ]
+        ],
+        [
+          "kartofler",
+          600,
+          "g",
+          0,
+          []
         ],
         [
           "æg",

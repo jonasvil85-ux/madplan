@@ -36,6 +36,8 @@ retter, opskr = data['retter.json'], data['opskrifter.json']
 
 # ---------- 2. Butikkernes retter ----------
 SOED = re.compile(r'(skyr|hytteost|banan|havre)pandekage|pandekager? med (æble|bær|syltetøj|kanel|banan|sirup|sukker)|dessert|æblekage|trifli|vafl|smoothie|müsli|grød(?!en)', re.I)
+MAETTENDE = re.compile(r'kartof|ris(?![a-zæøå])|pasta|spaghetti|penne|fusilli|nudler|bulgur|couscous|quinoa|brød|baguette|tortilla|wrap', re.I)
+salat_uden_maet = set()
 FROKOST = re.compile(r'(rejesalat|sild|røget laks|tunsalat|æggesalat).*(rugbrød|madder)|^rugbrød|smørrebrød|^toast|brunch', re.I)
 if retter:
     antal_vt = laes('retter.json').count('"vt"')
@@ -60,6 +62,9 @@ if retter:
             h = f"{kode}: '{r['navn']}'"
             if SOED.search(r['navn']): fejl.append(f'{h} er en sød ret/dessert – kun rigtig aftensmad')
             if FROKOST.search(r['navn']): fejl.append(f'{h} er frokost/morgenmad – kun rigtig aftensmad')
+            # Salatretter skal have noget mættende ved siden af (kartofler, ris, pasta, brød …) for at være et hovedmåltid til 4 – ellers er de frokost
+            if re.search(r'salat', r['navn'], re.I) and not any(MAETTENDE.search(i['navn']) for i in r.get('ingredienser') or []):
+                salat_uden_maet.add(r['navn'])
             if not r.get('billede') or not os.path.exists(os.path.join(ROD, r['billede'])): uden_billede.setdefault(kode, []).append(r['navn'])
             if len(r.get('fremgangsmaade', [])) < 2: fejl.append(f'{h} har under 2 trin i fremgangsmåden')
             if not r.get('ingredienser'): fejl.append(f'{h} har ingen ingredienser'); continue
@@ -80,6 +85,8 @@ if retter:
     # Billeder kan ikke laves i skyen (nøglen findes kun på ejerens pc) – derfor en advarsel, ikke en fejl. Den, der laver billeder lokalt, skal rydde den.
     for kode, L in uden_billede.items():
         advarsler.append(f"{kode}: {len(L)} retter mangler billede (kræver lokal billeder.py): " + '; '.join(L[:3]) + (' …' if len(L) > 3 else ''))
+    if salat_uden_maet:
+        advarsler.append(f"{len(salat_uden_maet)} salatretter har intet mættende tilbehør (kartofler, ris, pasta, brød …) og er måske frokost, ikke aftensmad: " + '; '.join(sorted(salat_uden_maet)))
     for kode, S in uden_ty.items():
         if len(S) > 15: advarsler.append(f"{kode}: {len(S)} ingredienser med tilbud mangler typeoplysning (ty) – indkøbslisten kan vise hele tilbudsgruppen: " + ', '.join(sorted(S)[:5]) + ' …')
     ok.append(f'{tot} butiksretter tjekket')
