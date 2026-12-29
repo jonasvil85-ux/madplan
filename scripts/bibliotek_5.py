@@ -118,9 +118,9 @@ RETTER = [
       "Tortilla wraps with smoked salmon, avocado slices and cucumber with a creamy filling cut in half"),
     r("Kartoffelsalat med røget laks og æg", "Lun kartoffelsalat med røget laks, æg og dild.", 'familie', 'fisk', 'dansk', 30,
       [('røget laks', 250, 'g', 0, 'roeget_laks', 1), ('kartofler', 800, 'g', 0, 'kartofler', 0), ('æg', 4, 'stk', 0, 'aeg', 0), ('creme fraiche', 200, 'g', 0, 'creme_fraiche', 0),
-       ('dild', 1, 'bundt', 0, '', 0), ('citron', 1, 'stk', 0, 'citron', 0), SALT, PEBER],
+       ('dild', 1, 'bundt', 0, '', 0), ('citron', 1, 'stk', 0, 'citron', 0), ('baguette', 1, 'stk', 0, 'baguette', 0), SALT, PEBER],
       ["Kog kartoflerne, og skær dem i tern. Hårdkog æggene.", "Rør creme fraiche med dild, citronsaft, salt og peber.",
-       "Vend kartoflerne med dressingen, og læg laks og æg i både ovenpå."],
+       "Vend kartoflerne med dressingen, og læg laks og æg i både ovenpå.", "Server med baguette i skiver, ristet i ovnen eller brødristeren."],
       "Warm potato salad with smoked salmon, halved boiled eggs and fresh dill on a white plate"),
 
     # ---------------- KALKUN ----------------
