@@ -58,7 +58,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Accept: (1) en test med mindst tre syntetiske tilbudsnavne med de tre former afvises; (2) retter.json og opskrifter.json er byte-identiske efter genbygning; (3) kontrol.py BESTÅET.
   Ikke-mål: priser, ugeforslagets beregning, nye retter.
 
-- [ ] [DATA] [A] To retter, der ligner frokost, bør tjekkes mod "kun rigtig aftensmad" (Ejer 2026-12-27, stikprøve uge 52)
+- [x] [DATA] [A] To retter, der ligner frokost, bør tjekkes mod "kun rigtig aftensmad" (Ejer 2026-12-27, stikprøve uge 52) (SLÅET SAMMEN 2026-12-29 kørsel 2 af kontrollanten som H: ai/2026-12-29-aftensmad-salat f40ad4d, merge 707e5bc – tunsalat med kartofler, kartoffelsalat med baguette, ny salatadvarsel; til Ejeren: rema-35 tun koblet til pålægssalat R135, baguette 6 kr i byggeren mod 20 kr på listen, Kyllingesalat med hytteost og avocado; se ai/rapporter/2026-12-29-kontrol.md, kørsel 2)
   Krav: Min Købmands "Tunsalat med æg og kikærter" (4 dåser tun, baguette, agurk, cherrytomater, ingen varm ret) og Spars "Kartoffelsalat med røget laks og æg" er salater/koldt tilbehør, der i dag foreslås som hovedmåltid til 4. Data-udvikleren vurderer dem og de øvrige retter med "salat" i navnet efter reglen i regler.md (mættende hovedmåltid, ikke frokost): enten gøres de til et mættende aftensmåltid (fx varm kartoffel/ris/pasta og protein i opskriften) eller de tages ud af ugeforslaget.
   Hvorfor: regler.md: "Kun rigtig aftensmad", og Min Købmand har i forvejen kun 46 retter, så hver ret tæller i forslaget.
   Accept: (1) rapporten lister alle retter med "salat" i navnet pr. butik og vurderer dem; (2) de to nævnte er rettet eller udelukket; (3) mindst 40 retter pr. butik bevares (kontrol.py); (4) kontrol.py BESTÅET.

@@ -1,5 +1,27 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-29, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-29-aftensmad-salat.)
+- main fa8e9f4 før kørslen var GRØN: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET. HELBRED GRØN (06:56 UTC). BROWSER GRØN (2026-12-28). Den udgivne sw.js, retter.json og index.html har samme sha1 som main.
+- Intet er udgivet uden kontrol. Ingen tilbagerulning.
+- ai/2026-12-29-gemt-kopi-banner fb0a5f3 har ingen nye commits og er stadig AFVIST (forsøg 1).
+
+**ai/2026-12-29-aftensmad-salat (f40ad4d, klasse H, [DATA] To retter, der ligner frokost) SLÅET SAMMEN** (merge 707e5bc; rul tilbage med `git revert -m 1 707e5bc`).
+- Tunsalaten (Rema og Min Købmand) har fået 600 g lune kartofler. Kartoffelsalaten med røget laks (6 butikker) har fået baguette. Kontrollen har fået en ny advarsel om salatretter uden noget mættende.
+- Alle 4 acceptkriterier er opfyldt. Jeg har selv fundet de samme 14 salatretter, og de er ens i alle butikker.
+- Genbygning på en kopi giver identiske data. Der er 277 vt.
+- Før/efter for 9 butikker er genskabt selv og passer med rapporten. Ugeforslagene og indkøbslisterne er uændrede. Kun de 8 retter stiger: +6 kr for baguette og +9 kr for kartofler.
+- Alle test er BESTÅET: kontrol, regression py og js (byte-identisk), budget, sammenlign, sammenlign_browser, byggertest og daekning.
+- Rød-hold: 4 forsøg, alle OK. Revert-prøven er OK. Dagens 1. H.
+- main efter sammenlægningen: BESTÅET (0 fejl, 17 adv.), og regression er BESTÅET.
+- Til Ejeren (ældre fejl):
+  - Rema-35 kobler "4 dåser tun" til R135, som er pålægssalaten "Tun-, hønse- eller skinkesalat".
+  - Byggeren regner en baguette til 6 kr, men listen regner den til 20 kr.
+  - Kyllingesalat med hytteost og avocado mangler stadig noget mættende.
+  - "kapris" tæller som ris i den nye advarsel.
+- Til brugerprøve: nej.
+- Ikke tjekket: den udgivne side efter sammenlægningen og en rigtig telefon. Billederne viser stadig retterne uden det nye tilbehør.
+- Se ai/rapporter/2026-12-29-kontrol.md, kørsel 2.
+
 **Sidst kontrolleret: 2026-12-29, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-29-gemt-kopi-banner.)
 - main 8e99f67 er GRØN: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET. budget, sammenlign og sammenlign_browser er også BESTÅET. HELBRED GRØN (2026-12-28 22:36 UTC). BROWSER GRØN (2026-12-28). Den udgivne sw.js, retter.json og index.html har samme sha1 som main.
 - Intet er udgivet uden kontrol. Ingen tilbagerulning.
