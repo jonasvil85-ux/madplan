@@ -5,7 +5,7 @@
 - Intet er udgivet uden kontrol. Ingen tilbagerulning.
 - ai/2026-12-29-gemt-kopi-banner fb0a5f3 har ingen nye commits og er stadig AFVIST (forsøg 1).
 
-**ai/2026-12-29-aftensmad-salat (f40ad4d, klasse H, [DATA] To retter, der ligner frokost) SLÅET SAMMEN** (merge 707e5bc; rul tilbage med `git revert -m 1 707e5bc`).
+**ai/2026-12-29-aftensmad-salat (f40ad4d, klasse H, [DATA] To retter, der ligner frokost) SLÅET SAMMEN** (merge 85c92bb; rul tilbage med `git revert -m 1 85c92bb`).
 - Tunsalaten (Rema og Min Købmand) har fået 600 g lune kartofler. Kartoffelsalaten med røget laks (6 butikker) har fået baguette. Kontrollen har fået en ny advarsel om salatretter uden noget mættende.
 - Alle 4 acceptkriterier er opfyldt. Jeg har selv fundet de samme 14 salatretter, og de er ens i alle butikker.
 - Genbygning på en kopi giver identiske data. Der er 277 vt.
