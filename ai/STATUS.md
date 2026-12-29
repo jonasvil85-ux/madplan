@@ -1,5 +1,12 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-29, kørsel 3** (ca. 09:10 UTC, sky, planlagt).
+- main 03272f1 er GRØN: BESTÅET (0 fejl, 19 adv.). Tre af advarslerne er, at browsertestene for sidefod og print-stil IKKE er kørt her, fordi sessionen ikke har Python-Playwright. Regression er BESTÅET (ingen forskel mod facit).
+- HELBRED GRØN (07:20 UTC, begge domæner identiske med main 7678671). BROWSER GRØN (2026-12-29, 0 JS-fejl, ingen vandret scroll, flowet virker).
+- Sammenlægningerne de seneste 3 dage (85c92bb, e4906fd, 8c4d4cb) giver ingen grund til tilbagerulning.
+- Ingen nye commits på ai/-grene siden kørsel 2. ai/2026-12-29-gemt-kopi-banner fb0a5f3 er stadig AFVIST (forsøg 1 af 3). Der er ikke talt noget nyt forsøg. Intet er slået sammen, afvist eller rullet tilbage.
+- Ikke tjekket: browsertestene for sidefod og print-stil, en rigtig telefon. Skærmbillederne er ikke åbnet i denne kørsel.
+
 **Sidst kontrolleret: 2026-12-29, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-29-aftensmad-salat.)
 - main fa8e9f4 før kørslen var GRØN: BESTÅET (0 fejl, 16 adv.), og regression er BESTÅET. HELBRED GRØN (06:56 UTC). BROWSER GRØN (2026-12-28). Den udgivne sw.js, retter.json og index.html har samme sha1 som main.
 - Intet er udgivet uden kontrol. Ingen tilbagerulning.
