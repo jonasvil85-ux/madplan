@@ -3,7 +3,7 @@
 //  - Data (retter.json osv.) og siden selv hentes ALTID fra nettet først, så ugens nye tilbud aldrig er forældede; kun uden net bruges den sidste gemte kopi.
 //  - Billeder og grafik hentes fra gemmen først (de ændrer sig sjældent) og opdateres i baggrunden.
 //  - Kun adresser på samme domæne gemmes. Login (Supabase) og andre eksterne kald røres aldrig.
-const VERSION = 'v6';  // hæv tallet, når gamle gemte kopier skal slettes hos alle (siden genindlæser sig selv, når den nye version overtager)
+const VERSION = 'v7';  // hæv tallet, når gamle gemte kopier skal slettes hos alle (siden genindlæser sig selv, når den nye version overtager)
 const SKAL = `maaltidsjagten-skal-${VERSION}`;      // siden og scripts
 const DATA = `maaltidsjagten-data-${VERSION}`;      // JSON-filer
 const BILLEDER = `maaltidsjagten-billeder-${VERSION}`;
@@ -27,6 +27,8 @@ self.addEventListener('activate', e => {
   })());
 });
 
+const sigTilSiden = async type => { try { for (const k of await self.clients.matchAll()) k.postMessage({ type }); } catch (fejl) { /* ingen besked */ } };  // banneret "Du ser en gemt kopi": kun siden får besked, cachen røres ikke
+
 const netFoerst = async (req, gem, e) => {
   const kopi = await caches.match(req, { ignoreSearch: req.mode === 'navigate' });
   const gammelTekst = kopi && gem === DATA ? kopi.clone().text().catch(() => null) : null;  // tages FØR kopien udleveres (så er dens indhold ikke brugt)
@@ -40,6 +42,7 @@ const netFoerst = async (req, gem, e) => {
       let aendret = false;
       if (gammelTekst) { try { const g = await gammelTekst; aendret = g !== null && g !== (await ny.clone().text()); } catch (fejl) { /* sammenligning mislykkedes: ingen besked */ } }
       await (await caches.open(gem)).put(req, ny.clone());
+      sigTilSiden('data-frisk');  // nettet svarede: en eventuel "gemt kopi"-linje på siden kan skjules
       if (aendret && gavKopi) for (const k of await self.clients.matchAll()) k.postMessage({ type: 'data-nyt' });
     })().catch(() => {}).finally(faerdig);
     return svar;
@@ -47,9 +50,9 @@ const netFoerst = async (req, gem, e) => {
   try {
     // Findes en gemt kopi, ventes højst 5 sekunder på nettet (dårlig dækning i butikken): derefter bruges kopien
     if (!kopi) return await hent;
-    return await Promise.race([hent, new Promise((_, afvis) => setTimeout(() => { gavKopi = true; afvis(new Error('langsomt net')); }, 5000))]);
+    return await Promise.race([hent, new Promise((_, afvis) => setTimeout(() => { gavKopi = true; sigTilSiden('gemt-kopi'); afvis(new Error('langsomt net')); }, 5000))]);
   } catch (fejl) {
-    if (kopi) { gavKopi = true; return kopi; }
+    if (kopi) { gavKopi = true; sigTilSiden('gemt-kopi'); return kopi; }
     if (req.mode === 'navigate') { const forside = await caches.match('/'); if (forside) return forside; }
     throw fejl;
   }
