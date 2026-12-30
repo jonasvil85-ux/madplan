@@ -1,5 +1,21 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-30, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-30-gemt-kopi-banner.)
+- main 8cc8629 før kørslen var GRØN: BESTÅET (0 fejl, 17 adv.), og regression er BESTÅET. HELBRED GRØN (2026-12-29 23:44 UTC). Den udgivne index.html har samme sha1 som main.
+- Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-30-gemt-kopi-banner (264730c, klasse H, [UX] Banner "Du ser en gemt kopi", forsøg 2 af 3) SLÅET SAMMEN** (merge 645996d; rul tilbage med `git revert -m 1 645996d`).
+- Timeren i `netFoerst` ryddes nu. Grenens test fanger fejlen fra forsøg 1, når den køres mod fb0a5f3. sw.js er hævet til v7.
+- Alle 4 acceptkriterier er opfyldt.
+- Alle test er BESTÅET: kontrol, regression py og js (byte-identisk), budget, sammenlign og sammenlign_browser.
+- Før/efter for 9 butikker er genskabt selv. Tallene er ens og passer med rapporten. Kolonnen "Retter" har jeg ikke kunnet genskabe, men ingen data er ændret.
+- Rød-hold: 8 forsøg, alle OK. De dækker onlinebrug i 3×12 s, net på 3,5 s og 9 s, offline, "Prøv igen" 2×, opgradering fra v6 til v7 samt 320 og 1280 px. Revert-prøven er OK. Dagens 1. H.
+- main efter sammenlægningen: BESTÅET (0 fejl, 17 adv.), og regression er BESTÅET.
+- Til Ejeren: listelinjen og højdeovergangen fra designfilen er ikke bygget. Første banner uden net viser ingen dato. `data-frisk` sendes ved enhver hentning.
+- Til brugerprøve: ja ("Forstår du linjen 'Du ser en gemt kopi' i butikken uden dækning, og ved du, om du kan stole på priserne?").
+- Ikke tjekket: rigtig telefon, Safari og Firefox, mørkt tema og den udgivne side efter sammenlægningen.
+- Se ai/rapporter/2026-12-30-kontrol.md.
+
 **Sidst kontrolleret: 2026-12-29, kørsel 3** (ca. 09:10 UTC, sky, planlagt).
 - main 03272f1 er GRØN: BESTÅET (0 fejl, 19 adv.). Tre af advarslerne er, at browsertestene for sidefod og print-stil IKKE er kørt her, fordi sessionen ikke har Python-Playwright. Regression er BESTÅET (ingen forskel mod facit).
 - HELBRED GRØN (07:20 UTC, begge domæner identiske med main 7678671). BROWSER GRØN (2026-12-29, 0 JS-fejl, ingen vandret scroll, flowet virker).

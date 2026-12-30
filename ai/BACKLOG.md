@@ -223,7 +223,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Hvorfor: søgetrafik lander på opskriften og forlader den, hvis næste skridt er uklart. HYPOTESE: tydeligere værdi giver flere klik; kan først vurderes med målingen.
   Accept: (1) alle 193 sider har den nye tekst, (2) ingen priser eller tilbud på siderne, (3) titler, beskrivelser og markup uændrede, (4) `kontrol.py` BESTÅET.
   Ikke-mål: ændre forsiden, tilføje priser, ændre opskrifterne.
-- [ ] [UX] [H] Banner "Du ser en gemt kopi" (AFVIST 2026-12-29, forsøg 1 af 3: ai/2026-12-29-gemt-kopi-banner – banneret vises ved normal onlinebrug efter 5 s, fordi timeren i netFoerst ikke ryddes; se ai/rapporter/2026-12-29-kontrol.md)
+- [x] [UX] [H] Banner "Du ser en gemt kopi" (SLÅET SAMMEN 2026-12-30 af kontrollanten: ai/2026-12-30-gemt-kopi-banner, merge 645996d, forsøg 2. Opfølgning: listelinjen og højdeovergangen fra designfilen mangler, og første banner uden net viser ingen dato – se ai/rapporter/2026-12-30-kontrol.md) (AFVIST 2026-12-29, forsøg 1 af 3: ai/2026-12-29-gemt-kopi-banner – banneret vises ved normal onlinebrug efter 5 s, fordi timeren i netFoerst ikke ryddes; se ai/rapporter/2026-12-29-kontrol.md)
   Krav: når siden er vist fra service workerens cache og ikke fra nettet, forklarer et lille, roligt banner det, med en knap der prøver igen.
   Hvorfor: på netværk, hvor siden er blokeret, ser brugeren forældede data uden at vide det.
   Accept: (1) vises kun ved cache-visning, (2) forsvinder, når frisk data er hentet, (3) rører ikke cache-strategien for billeder, (4) regressionstest består.
