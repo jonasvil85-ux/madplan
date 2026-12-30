@@ -1,5 +1,20 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-30, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-30-rema-tun.)
+- main 7b46847 før kørslen var GRØN: BESTÅET (0 fejl, 17 adv.), og regression er BESTÅET. HELBRED GRØN (07:04 UTC, sw.js v7 på begge domæner). Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-30-rema-tun (25b46af, klasse H, [DATA] Rema-tun og baguettepris) AFVIST – forsøg 1 af 3, indholdsfejl.**
+- Grenen fjerner kun den faste kobling tun → R135 i rema.json.
+- Siden slår typen op efter navnet ('tun|dåse' → 'tun'), og `opskrifter.json` → `typer.tun` er stadig `["R135", "X45"]`. Derfor lægger indkøbslisten for rema-35, rema-12 og rema-49 (kun Rema valgt) stadig "REMA 1000 Tun-, hønse- eller skinkesalat" på, præcis som på main. Det har jeg prøvet i Chromium.
+- Biblioteksretterne mix-6, mix-113 og mix-169 er stadig koblet til R135. Accept (1) er brudt.
+- Kontrol 13 ser kun retter.json.
+- Ret: fjern pålægssalat fra typen `tun` i typekoblingen, udvid kontrol 13 til opskrifter.json, og tilføj en test af selve listen.
+- Ellers er alt BESTÅET: kontrol, regression py og js (byte-identisk), budget, sammenlign og sammenlign_browser.
+- Genbygningen giver identiske data (276 vt), og pris_i_alt pr. butik passer med rapporten. Baguette-delen er i orden.
+- Antal linjer på listen pr. butik mangler i rapporten. Det er procedural og tæller ikke.
+- Se ai/rapporter/2026-12-30-kontrol.md, kørsel 2.
+- Ikke tjekket: revert-prøve, egne ugepriser for 2+0/2+2 og en rigtig telefon.
+
 **Sidst kontrolleret: 2026-12-30, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-30-gemt-kopi-banner.)
 - main 8cc8629 før kørslen var GRØN: BESTÅET (0 fejl, 17 adv.), og regression er BESTÅET. HELBRED GRØN (2026-12-29 23:44 UTC). Den udgivne index.html har samme sha1 som main.
 - Intet er udgivet uden kontrol. Ingen tilbagerulning.
@@ -711,6 +726,7 @@ Bemærk: søgetesten (soeg_browser.js) kræver node-Playwright; uden den giver k
 (ingen – 090801b og 4211735 efterprøvet og rullet tilbage 2026-11-17)
 
 ## Afvist – udvikleren retter
+- ai/2026-12-30-rema-tun (25b46af, forsøg 1 af 3, klasse H, [DATA] Rema-tun og baguettepris): AFVIST 2026-12-30 kørsel 2 – indholdsfejl. Listen køber stadig R135 "Tun-, hønse- eller skinkesalat" til rema-12, rema-35 og rema-49 via typen `tun` (`typFor` → `MIXTYPER.tun` = R135, X45). Biblioteksretterne mix-6, mix-113 og mix-169 er stadig koblet til R135. Ret typekoblingen, og test opskrifter.json og selve listen. Antal linjer pr. butik mangler (procedural, tæller ikke).
 - ai/2026-12-29-gemt-kopi-banner (fb0a5f3, forsøg 1 af 3, klasse H, [UX] Banner "Du ser en gemt kopi"): AFVIST 2026-12-29 kørsel 1 – indholdsfejl. Timeren i `netFoerst` (sw.js) ryddes ikke, så banneret vises ved normal onlinebrug ca. 5 s efter hver indlæsning. Accept (1) er brudt. Ret: `clearTimeout`, når hentningen er færdig, og lad gemt_kopi_browser.js vente mindst 7 s ved onlinebrug.
 - ai/2026-12-25-spis-ude-navn (2485827, forsøg 1 af 3, klasse A, [UX] Spis ude: tilgængeligt navn): AFVIST 2026-12-25 kørsel 1 – indholdsfejl. "Brug forslaget →" klippes ved 360–378 px, fordi `.sim-valg .knap` har `flex: 1 1 0; min-width: 0` (index.html:909). Det sker ikke på main. Accept (1)–(5) er ellers opfyldt.
 - ai/2026-12-15-opskriftsside-overgang (2aec6de, klasse H, [UX] Opskriftsside: overgang til ugens tilbud): AFVIST 2026-12-15 kørsel 2 – procedural, tæller ikke (før/efter-tabellen mangler i rapporten). Indholdet er godkendt; tilføj kun tabellen.
