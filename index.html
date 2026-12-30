@@ -849,6 +849,16 @@ html body #fb-fod a { color: var(--text-1); }
 .uge-besked button { border-color: var(--border); color: var(--text-2); }
 .nyt-linje { padding-bottom: 12px; }  /* afstanden til indholdet ligger INDE i linjens højde, så #sim-plads flyttes højst linjens egen højde */
 .nyt-linje[hidden] { display: none; }
+/* Banner "Du ser en gemt kopi": rolig linje i flowet under toppen (ikke fast), kun når service workeren har leveret en gemt kopi */
+.gemt-kopi { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 12px; padding: 10px 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius, 12px); font-size: 14px; line-height: 1.4; color: var(--text-2); }
+.gemt-kopi[hidden] { display: none; }
+.gemt-kopi svg { flex: none; width: 16px; height: 16px; color: var(--text-3, var(--text-2)); }
+.gemt-kopi .gk-tekst { flex: 1 1 220px; min-width: 0; }
+.gemt-kopi .gk-tekst b { color: var(--text-1, var(--text)); font-weight: 600; }
+.gemt-kopi button { flex: 1 1 100%; min-height: 44px; min-width: 44px; background: transparent; border: 1px solid var(--border); color: var(--text-1, var(--text)); border-radius: 8px; padding: 4px 14px; font-size: 14px; cursor: pointer; }
+.gemt-kopi button:focus-visible { outline: 2px solid var(--valgt); outline-offset: 2px; }
+.gemt-kopi button[aria-disabled="true"] { opacity: .7; cursor: default; }
+@media (min-width: 600px) { .gemt-kopi button { flex: none; margin-left: auto; } }
 .nyt-indre { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius, 12px); padding: 8px 8px 8px 14px; font-size: 14px; line-height: 1.35; color: var(--text-2); }
 .nyt-indre b { color: var(--text-1); }
 .nyt-indre .nyt-tekst { flex: 1 1 150px; min-width: 0; }
@@ -1036,6 +1046,7 @@ html { scrollbar-gutter: stable; }
   </nav>
     <span class="nav-hoejre"><span id="sky-status" class="sky-status"></span><button class="slet-valg" data-sletvalg hidden title="Slet valg" aria-label="Slet valg"><svg class="ikon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 10v6"/><path d="M14 10v6"/></svg> Slet valg</button></span>
   </div>
+  <div id="gemt-kopi" class="gemt-kopi" role="status" aria-live="polite" hidden></div>
   <div id="nyt-siden-sidst" class="nyt-linje" role="status" hidden></div>
   <div id="uge-besked" class="uge-besked" hidden></div>
 
@@ -3263,6 +3274,38 @@ document.addEventListener('keydown', e => {
   }
 });
 
+// ---------- Banner "Du ser en gemt kopi": vises kun, når service workeren selv har meldt, at den leverede en gemt kopi (ikke ud fra navigator.onLine) ----------
+let gemtKopi = false;   // kun i hukommelsen: hænger ikke fast til næste besøg
+let gkTimer = null;
+const gkEl = () => document.getElementById('gemt-kopi');
+function gkTegn(fejl) {
+  const el = gkEl(); if (!el) return;
+  let dag = ''; try { const d = data?.genereret && dato(data.genereret); if (d && !isNaN(d)) dag = d.toLocaleDateString('da-DK', { day: 'numeric', month: 'long' }); } catch (err) { dag = ''; }   // datoen vises kun, hvis den er kendt og gyldig
+  const tekst = dag ? `Tilbud og priser er fra ${esc(dag)}.` : 'Tilbud og priser kan være ældre end i dag.';
+  el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="gk-tekst"><b>Du ser en gemt kopi.</b> ${tekst}${fejl ? ' Ingen forbindelse lige nu. Det du har gemt virker stadig.' : ''}</span><button type="button" data-gk-proev>Prøv igen</button>`;
+  el.hidden = false;
+}
+function gkVis() {
+  if (!gemtKopi) return;
+  if (window.scrollY > 40) { addEventListener('scroll', function f() { if (window.scrollY <= 40) { removeEventListener('scroll', f); gkVis(); } }, { passive: true }); return; }   // ikke midt i en rulning: ingen hop
+  if (gkEl()?.hidden !== false) gkTegn(false);
+}
+function gemtKopiSignal(erKopi) {
+  clearTimeout(gkTimer);
+  gemtKopi = erKopi;
+  if (erKopi) gkVis(); else if (gkEl()) gkEl().hidden = true;
+}
+document.addEventListener('click', async e => {
+  const knap = e.target.closest('[data-gk-proev]'); if (!knap || knap.getAttribute('aria-disabled') === 'true') return;
+  knap.setAttribute('aria-disabled', 'true'); knap.textContent = 'Henter …';
+  let ok = false;
+  try { ok = (await fetch('/sw.js', { cache: 'no-store' })).ok; if (ok) await fetch('/retter.json', { cache: 'no-store' }); } catch (err) { ok = false; }   // /sw.js går altid til nettet; /retter.json udløser arbejderens besked om frisk data
+  if (ok) {
+    const el = gkEl(); el.innerHTML = '<span class="gk-tekst"><b>Opdateret.</b></span>';
+    gkTimer = setTimeout(() => { gemtKopi = false; el.hidden = true; }, 3000);
+  } else gkTegn(true);
+});
+
 // ---------- App: kan installeres på hjemmeskærmen og virker uden net (indkøbssedlen i butikken) ----------
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   const havdeStyring = !!navigator.serviceWorker.controller;  // kun en opdatering, hvis en gammel version styrede siden (ikke første besøg)
@@ -3270,6 +3313,8 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (havdeStyring && !genindlaest) { genindlaest = true; location.reload(); } });  // ny version overtog: hent siden og dataene forfra
   // Fik siden en gemt kopi af tilbuddene (langsomt net), og nyere data er hentet bagefter: genindlæs én gang, så ugens nye retter og aviser vises (valget er gemt)
   navigator.serviceWorker.addEventListener('message', ev => {
+    if (ev.data?.type === 'gemt-kopi') return void gemtKopiSignal(true);
+    if (ev.data?.type === 'data-frisk') return void gemtKopiSignal(false);
     if (ev.data?.type !== 'data-nyt' || genindlaest) return;
     try { const sidst = +sessionStorage.getItem('madplan-data-nyt') || 0; if (Date.now() - sidst < 60000) return; sessionStorage.setItem('madplan-data-nyt', String(Date.now())); } catch (err) { /* uden lager: genindlæs alligevel */ }
     genindlaest = true; location.reload();
