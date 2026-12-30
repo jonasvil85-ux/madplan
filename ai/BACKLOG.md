@@ -45,6 +45,11 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Ikke-mål: ugeforslagets beregning; "oksemedaljon med bacon" i andre butikker (nævnt til opfølgning, ikke her); nye retter.
   Note: 11 af de 16 Kvickly-ingredienser hedder "bacon" eller "bacon i tern/skiver"; "Steff Houlberg bacon" (kvickly-19) og "Tulip bacon" (kvickly-28) er også koblet til K50 og skal rettes.
 
+- [ ] [DATA] [H] Rema-35: "4 dåser tun" må ikke prissættes som pålægssalat, og baguette skal have samme pris på kort og liste (Ejer 2026-12-30, fra Kontrollantens note 2026-12-29 kørsel 2; bekræftet i retter.json: rema-35 ingrediensen tun har tilbud R135 = "Tun-, hønse- eller skinkesalat")
+  Krav: tunsalaten i Rema skal bruge et rigtigt tuntilbud eller normalpris for tun, aldrig et pålægssalat-tilbud. En baguette skal have samme pris i rettens kortpris og på indkøbslisten (i dag skønnes den til 6 kr i byggeren og 20 kr på listen).
+  Hvorfor: forkert vare og pris på listen koster tillid; det er den fejltype, regler.md sætter øverst.
+  Accept: (1) ingen ingrediens i nogen butik med typen tun kobles til et tilbud, hvis navn er en pålægssalat (test over alle tilbudsnavne); (2) kortpris og listepris for baguette er ens i alle retter, der bruger den; (3) før/efter for alle 9 butikker (ugepris 2+2 / 2+0 og antal linjer på listen) i rapporten, kun de berørte retter ændres; (4) kontrol.py og regression py/js BESTÅET; (5) byggerækkefølge byg_retter.py -> byg_opskrifter.py fulgt; tilbagerulning prøvet.
+  Ikke-mål: ugeforslagets beregning, nye retter, kyllingesalaten.
 - [ ] [BACKEND] [H] Ugeforslaget må ikke blive en kartoffeluge (Ejer 2026-12-20, uge 51-gennemgang)
   Krav: i dag indeholder 22 af 50 (Netto) til 57 af 88 (Lidl) retter kartofler; i de store butikker er det ca. 2 ud af 3. Ugeforslaget (2 voksne + 2 børn) skal højst have kartofler som hovedkulhydrat i 2 af 5-7 aftener og have mindst én fisk-, én kødfri og én ris/pasta-ret, hvor butikkens data tillader det.
   Hvorfor: regler.md kræver spændende, forskellige retter og ingen uge med fire brune kartoffelretter.
