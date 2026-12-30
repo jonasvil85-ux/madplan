@@ -1,5 +1,13 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-30, kørsel 3** (ca. 09:10 UTC, sky, planlagt).
+- main 2ff1c95 er GRØN: BESTÅET (0 fejl, 19 adv.), og regression er BESTÅET (ingen forskel mod facit). To af advarslerne er, at browsertestene for sidefod og print-stil IKKE er kørt her (ingen Python-Playwright i sessionen).
+- HELBRED GRØN (07:13 UTC, ca. 2 timer gammel; sw.js v7 på begge domæner, retter.json identisk med main). BROWSER GRØN (2026-12-30, 0 JS-fejl, ingen vandret scroll, flowet virker). Skærmbillederne mob_1_forside og mob_4_trin_3 er åbnet og ser normale ud.
+- Sammenlægningerne de seneste 3 dage (65421aa, 85c92bb, e4906fd) giver ingen grund til tilbagerulning.
+- Ingen nye commits på ai/-grene siden kørsel 2. ai/2026-12-30-rema-tun 25b46af er stadig AFVIST (forsøg 1 af 3); der er ikke talt noget nyt forsøg. Intet er slået sammen, afvist eller rullet tilbage.
+- Til Ejeren (ældre, ikke ny fejl): Lidl-listen viser "COMBINO Fusilli eller penne rigate" – `tilbudVariant()` fjerner kun "suppehorn" fra gruppen "Fusilli, penne rigate eller suppehorn" (facit forventer det). Overvej om listen skal vise én vare, jf. regler.md.
+- Ikke tjekket: browsertestene for sidefod og print-stil, en rigtig telefon.
+
 **Sidst kontrolleret: 2026-12-30, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-30-rema-tun.)
 - main 7b46847 før kørslen var GRØN: BESTÅET (0 fejl, 17 adv.), og regression er BESTÅET. HELBRED GRØN (07:04 UTC, sw.js v7 på begge domæner). Intet er udgivet uden kontrol. Ingen tilbagerulning.
 
