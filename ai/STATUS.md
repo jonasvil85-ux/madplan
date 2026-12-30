@@ -13,7 +13,8 @@
 - main efter sammenlægningen: BESTÅET (0 fejl, 17 adv.), og regression er BESTÅET.
 - Til Ejeren: listelinjen og højdeovergangen fra designfilen er ikke bygget. Første banner uden net viser ingen dato. `data-frisk` sendes ved enhver hentning.
 - Til brugerprøve: ja ("Forstår du linjen 'Du ser en gemt kopi' i butikken uden dækning, og ved du, om du kan stole på priserne?").
-- Ikke tjekket: rigtig telefon, Safari og Firefox, mørkt tema og den udgivne side efter sammenlægningen.
+- Den udgivne side (madplan-blue) er tjekket efter sammenlægningen. Den kører sw.js v7. I Chromium er der intet banner ved onlinebrug efter 8 s, banneret vises uden net, og der er ingen JS-fejl.
+- Ikke tjekket: rigtig telefon, Safari og Firefox samt mørkt tema.
 - Se ai/rapporter/2026-12-30-kontrol.md.
 
 **Sidst kontrolleret: 2026-12-29, kørsel 3** (ca. 09:10 UTC, sky, planlagt).
