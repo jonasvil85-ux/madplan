@@ -51,6 +51,7 @@ OMREGN = {'g': ('g', 1), 'kg': ('g', 1000), 'ml': ('ml', 1), 'cl': ('ml', 10), '
 # ikke ser kunstigt billige ud i prissammenligningen. Basisvarer (salt, olie, mel …) tælles ikke.
 # Mere præcise skøn for almindelige varer (nøgleord i ingrediensnavnet -> kr pr. enhed)
 NORMALPRIS_VARE = [
+    (r'baguette', {'stk': 20}),  # som listen (pris.js: brød/baguette 1 pakke = 20 kr), så kort- og listepris er ens
     (r'syltede', {'g': 0.04}),  # syltede rødbeder/agurker på glas
     (r'kartof', {'g': 0.015}), (r'gulerød|pastinak|rødbede', {'g': 0.015, 'stk': 1.5}),
     (r'hvidløg', {'fed': 0.8, 'stk': 5}), (r'skalotte|løg\b', {'stk': 2}),

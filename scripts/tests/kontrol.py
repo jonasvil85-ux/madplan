@@ -403,6 +403,36 @@ if _dårlige: fejl.append('index.html: aria-label begynder ikke med den synlige 
 elif not any('spis ude' in a.lower() for a, _ in _knapper): fejl.append('index.html: knappen "Spis ude" blev ikke fundet (kontrol 12)')
 else: ok.append('knapper med synlig tekst har tilgængeligt navn, der begynder med teksten')
 
+# ---------- 13. Tun er dåsetun, aldrig pålægssalat; baguette har samme pris på kort og liste (Ejer 2026-12-30, Rema-35) ----------
+_rd = data.get('retter.json') or json_fil('retter.json') or {}
+_tunfejl = []
+for _b, _v in (_rd.get('butikker') or {}).items():
+    _tb = _v.get('tilbud') or {}
+    for _r in _v.get('retter', []):
+        for _i in _r.get('ingredienser', []):
+            if not re.search(r'(?<![a-zæøå])tun(?![a-zæøå])', _i.get('navn', ''), re.I): continue
+            for _t in _i.get('tilbud') or []:
+                _tn = (_tb.get(_t) or {}).get('navn', '')
+                if re.search(r'salat|pålæg|spread', _tn, re.I):
+                    _tunfejl.append(f'{_b}/{_r.get("id")}: {_i["navn"]} -> {_tn}')
+if _tunfejl: fejl.append('tun koblet til pålægssalat: ' + '; '.join(_tunfejl[:5]))
+else: ok.append('ingen tun-ingrediens er koblet til et pålægssalat-tilbud')
+_bg = re.search(r"\(r'baguette', \{'stk': (\d+)\}\)", laes('scripts/byg_retter.py'))
+_pj = re.search(r"baguette[^/\]]*/i, 1, 'pakke', (\d+)\]", laes('pris.js'))
+if not _bg or not _pj or _bg.group(1) != _pj.group(1): fejl.append('baguette: byggerens normalpris (byg_retter.py) og listens (pris.js) er ikke ens eller kan ikke findes')
+else: ok.append('baguette har samme normalpris i byggeren og på listen (' + _bg.group(1) + ' kr)')
+
+# Kantsager for tun-reglen: ordgrænse med æøå, så "tunge", "Tunis" og "tunnel" ikke tæller som tun, og "Tun" og "tun i vand" gør
+_tunre = r'(?<![a-zæøå])tun(?![a-zæøå])'
+_kant = [('tun i vand', True), ('Tun', True), ('tunge', False), ('Tunis', False), ('æbletun', False), ('Tun-, hønse- eller skinkesalat', True)]
+_kantfejl = [n for n, vent in _kant if bool(re.search(_tunre, n, re.I)) != vent]
+# og pålægssalat-navnet fanges, mens "Amanda Rogn eller Tun" og "Tun i vand" ikke gør
+_kantfejl += [n for n, vent in [('REMA 1000 Tun-, hønse- eller skinkesalat', True), ('Amanda Rogn eller Tun', False), ('Tun i vand', False), ('Kyllingepålæg', True)] if bool(re.search(r'salat|pålæg|spread', n, re.I)) != vent]
+# baguette-reglen i byggeren rammer kun baguette (ikke bagværk, brød eller æg) og ignorerer store/små bogstaver
+_kantfejl += [n for n, vent in [('baguette', True), ('XXL brød eller Baguette', True), ('brød', False), ('bagte kartofler', False)] if bool(re.search(r'baguette', n, re.I)) != vent]
+if _kantfejl: fejl.append('kantsager for tun/baguette-reglerne fejler: ' + ', '.join(_kantfejl))
+else: ok.append('kantsager for tun/baguette-reglerne (ordgrænse, æøå, store/små bogstaver)')
+
 print('OK:      ' + '; '.join(ok))
 for a in advarsler[:40]: print('ADVARSEL:', a)
 if len(advarsler) > 40: print(f'… og {len(advarsler) - 40} flere advarsler')
