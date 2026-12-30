@@ -325,6 +325,15 @@ if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests',
 else:
     advarsler.append('node findes ikke her – browsertesten af "Nye tilbud siden sidst" er IKKE kørt')
 
+# Banneret "Du ser en gemt kopi" i Chromium (gemt_kopi_browser.js, node-Playwright): vises kun ved gemt kopi, forsvinder efter "Prøv igen"
+if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'gemt_kopi_browser.js')):
+    p = subprocess.run([shutil.which('node'), os.path.join(ROD, 'scripts', 'tests', 'gemt_kopi_browser.js'), ROD], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600)
+    if p.returncode == 3: advarsler.append('Playwright/Chromium findes ikke i node her – browsertesten af banneret "Du ser en gemt kopi" er IKKE kørt')
+    elif p.returncode: fejl.append('Browsertest af banneret "Du ser en gemt kopi" fejlede:' + chr(10) + chr(10).join((p.stdout + p.stderr).strip().splitlines()[-12:]))
+    else: ok.append('banneret "Du ser en gemt kopi" i Chromium bestået')
+else:
+    advarsler.append('node findes ikke her – browsertesten af banneret "Du ser en gemt kopi" er IKKE kørt')
+
 # "Gode tilbud"-grupperne: rækkefølgen i en åben gruppe ændres ikke ved afkrydsning (gruppe_browser.js, node-Playwright)
 if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'gruppe_browser.js')):
     p = subprocess.run([shutil.which('node'), os.path.join(ROD, 'scripts', 'tests', 'gruppe_browser.js'), ROD], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600)
