@@ -4,7 +4,7 @@
 - main 8cc8629 før kørslen var GRØN: BESTÅET (0 fejl, 17 adv.), og regression er BESTÅET. HELBRED GRØN (2026-12-29 23:44 UTC). Den udgivne index.html har samme sha1 som main.
 - Intet er udgivet uden kontrol. Ingen tilbagerulning.
 
-**ai/2026-12-30-gemt-kopi-banner (264730c, klasse H, [UX] Banner "Du ser en gemt kopi", forsøg 2 af 3) SLÅET SAMMEN** (merge 645996d; rul tilbage med `git revert -m 1 645996d`).
+**ai/2026-12-30-gemt-kopi-banner (264730c, klasse H, [UX] Banner "Du ser en gemt kopi", forsøg 2 af 3) SLÅET SAMMEN** (merge 645996d blev udfladet af `git pull --rebase` til commit 65421aa; rul tilbage med `git revert 65421aa`).
 - Timeren i `netFoerst` ryddes nu. Grenens test fanger fejlen fra forsøg 1, når den køres mod fb0a5f3. sw.js er hævet til v7.
 - Alle 4 acceptkriterier er opfyldt.
 - Alle test er BESTÅET: kontrol, regression py og js (byte-identisk), budget, sammenlign og sammenlign_browser.
