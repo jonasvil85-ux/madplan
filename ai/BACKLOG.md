@@ -7,6 +7,12 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
 
 ## Åbne krav
 
+- [ ] [DATA] [A] Lidl: indkøbslisten må vise én vare, ikke "COMBINO Fusilli eller penne rigate" (Ejer 2026-12-31, fra Kontrollantens note 2026-12-30 kørsel 3)
+  Krav: når en ret bruger pasta fra Lidls gruppetilbud "Fusilli, penne rigate eller suppehorn", skal listen vise den ene pastatype, retten bruger, ikke en "eller"-tekst.
+  Hvorfor: regler.md: listen viser den vare, retten bruger, aldrig tilbuddets gruppetekst.
+  Accept: (1) ingen listelinje i nogen af de 9 butikker indeholder " eller " fra et tilbudsnavn (test over alle butikker); (2) før/efter for 9 butikker (ugepris 2+2 / 2+0 og antal linjer), kun berørte retter ændres; (3) kontrol.py og regression py/js BESTÅET; (4) facit opdateres med begrundelse.
+  Ikke-mål: ugeforslagets beregning, nye retter.
+
 - [x] [UX] [A] Mobil: "Byt ret"-knapperne og butikvalget er for små at ramme (SLÅET SAMMEN 2026-12-24 kørsel 1 af kontrollanten som klasse A: ai/2026-12-24-mobil-tryk-byt-butik cf3decc, merge 8dbbb88; Byt/Spis ude/liste-ikon/butiksfelter 44 px på mobil, desktop uændret; se ai/rapporter/2026-12-24-kontrol.md) (Ejer 2026-12-24; Browser-QA måler 30 tryk-flader under 40 px på mobil, 31 på computer)
   Krav: på mobil (390 px) skal knapperne "Byt [dag]s ret" i ugeforslaget og butikvalgets knapper være mindst 44 px høje og have luft mellem sig. Ingen andre dele af siden røres.
   Hvorfor: en familie vælger butik og bytter retter med tommelfingeren; for små knapper giver fejltryk og irritation. Tallet er målt af Browser-QA hver dag, så det kan følges.
