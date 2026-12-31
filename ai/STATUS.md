@@ -1,5 +1,12 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-31, kørsel 3** (ca. 09:10 UTC, sky, planlagt).
+- main b5b78f4 er GRØN: BESTÅET (0 fejl, 19 adv.), og regression er BESTÅET (ingen forskel mod facit). To af advarslerne er, at browsertestene for sidefod og print-stil IKKE er kørt her (ingen Playwright i Python i sessionen).
+- HELBRED GRØN (06:58 UTC, ca. 2 timer gammel; sw.js v7 på begge domæner, retter.json identisk med main). BROWSER GRØN (2026-12-31, 0 JS-fejl, ingen vandret scroll, flowet virker). Skærmbilledet mob_1_forside er åbnet og ser normalt ud.
+- Den eneste sammenlægning de seneste 3 dage (85c92bb) giver ingen grund til tilbagerulning.
+- Ingen nye commits på ai/-grene siden kørsel 2. ai/2026-12-31-lidl-en-vare aec7389 er stadig AFVIST (forsøg 1 af 3), og ai/2026-12-30-rema-tun 25b46af er stadig AFVIST (forsøg 1 af 3). Der er ikke talt nye forsøg. Intet er slået sammen, afvist eller rullet tilbage.
+- Ikke tjekket: browsertestene for sidefod og print-stil, en rigtig telefon.
+
 **Sidst kontrolleret: 2026-12-31, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-31-lidl-en-vare.)
 - main 8931ca2 er GRØN: BESTÅET (0 fejl, 22 adv.). Advarslerne om node-browsertest er dækket af egne kørsler, som alle er BESTÅET. Regression py og js, budget, sammenlign og sammenlign_browser er BESTÅET.
 - HELBRED GRØN (06:58 UTC). Intet er udgivet uden kontrol. Ingen tilbagerulning.
