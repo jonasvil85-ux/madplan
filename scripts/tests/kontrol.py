@@ -287,6 +287,13 @@ if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests',
     else: ok.append('gode tilbud-grupperne bestået (' + (p.stdout.strip().splitlines() or [''])[-1][:60] + ')')
 elif os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'tilbudsgrupper.js')):
     advarsler.append('node findes ikke her – testen af gode tilbud-grupperne er IKKE kørt')
+# ---------- 9c. Listen viser én vare, aldrig "A eller B" fra et tilbudsnavn (node; se scripts/tests/en_vare.js) ----------
+if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'en_vare.js')):
+    p = subprocess.run([shutil.which('node'), os.path.join(ROD, 'scripts', 'tests', 'en_vare.js'), ROD, os.path.join(ROD, 'scripts', 'tests', 'fixtur')], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300)
+    if p.returncode: fejl.append('Test af "en vare på listen" fejlede:' + chr(10) + chr(10).join((p.stdout + p.stderr).strip().splitlines()[:12]))
+    else: ok.append('en vare på listen bestået (' + (p.stdout.strip().splitlines() or [''])[-1][:90] + ')')
+elif os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'en_vare.js')):
+    advarsler.append('node findes ikke her – testen "en vare på listen" er IKKE kørt')
 if os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'sidefod_browser.py')):
     p = subprocess.run([sys.executable, '-I', os.path.join(ROD, 'scripts', 'tests', 'sidefod_browser.py'), ROD], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=600)
     if p.returncode == 3: advarsler.append('Playwright/Chromium findes ikke her – browsertesten af sidefoden er IKKE kørt')

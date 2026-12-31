@@ -2653,7 +2653,7 @@ const variantFaelles = (a, b) => {
   for (let l = lille.length; l >= 9; l--) for (let i = 0; i + l <= lille.length; i++) if (stor.includes(lille.slice(i, i + l))) return true;
   return false;
 };
-function tilbudVariant(navn, ingNavne, typer, vt) {  // typer/vt: byggeren ved, hvilke dele af overskriften der passer til ingrediensens type (bruges, når ordene ikke afslører det: flæskesteg ~ ribbensteg)
+function tilbudVariantRaa(navn, ingNavne, typer, vt) {  // typer/vt: byggeren ved, hvilke dele af overskriften der passer til ingrediensens type (bruges, når ordene ikke afslører det: flæskesteg ~ ribbensteg)
   const dele = navn.split(/\s*,\s*|\s+eller\s+/i).map(x => x.trim()).filter(Boolean);
   if (dele.length < 2) return navn;
   const delOrd = dele.map(variantOrd);
@@ -2674,6 +2674,13 @@ function tilbudVariant(navn, ingNavne, typer, vt) {  // typer/vt: byggeren ved, 
   if (v.some(x => x.startsWith('-') || x.endsWith('-'))) return navn;  // forkortelser som "varmrøget-" og "-bacon" giver ikke mening alene: så står overskriften, som den er
   return v.length === 1 ? v[0] : v.slice(0, -1).join(', ') + ' eller ' + v[v.length - 1];
 }
+// Listen skal sige ÉN vare: står der stadig flere varianter ("Fusilli eller penne rigate", "Steff Houlberg pølser eller bacon"), vises den første, tilbuddet faktisk dækker (prisen er den samme for alle varianter). Et brudstykke som "kyllingeover-" får sin næste del med skråstreg.
+function enVare(s) {
+  const dele = s.split(/\s*,\s*|\s+eller\s+/i).map(x => x.trim()).filter(Boolean);
+  if (dele.length < 2) return s;
+  return dele[0].endsWith('-') ? dele[0] + '/' + dele[1] : dele[0];
+}
+const tilbudVariant = (navn, ingNavne, typer, vt) => enVare(tilbudVariantRaa(navn, ingNavne, typer, vt));
 const tilbudsOverskrift = v => { const n = tilbudVariant(v.tilbud.navn, v.ingNavne || [v.ingNavn], v.ingTyper, v.tilbud.vt); return v.tilbud.nat && !/natur/i.test(n) ? n + ' (naturel)' : n; };  // flere smagsvarianter (fx jordbær, naturel, vanilje): retten skal bruge naturel
 const tilbudsNavn = v => `${v.antal > 1 ? v.antal + ' × ' : ''}${tilbudsOverskrift(v)}`;
 
