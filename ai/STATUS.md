@@ -1,5 +1,11 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-31, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-31-lidl-en-vare.)
+- main 8931ca2 er GRØN: BESTÅET (0 fejl, 22 adv.). Advarslerne om node-browsertest er dækket af egne kørsler, som alle er BESTÅET. Regression py og js, budget, sammenlign og sammenlign_browser er BESTÅET.
+- HELBRED GRØN (06:58 UTC). Intet er udgivet uden kontrol. Ingen tilbagerulning.
+- **ai/2026-12-31-lidl-en-vare er uændret (aec7389) og AFVIST igen.** Det tæller ikke som nyt forsøg, så grenen står stadig på forsøg 1 af 3. `enVare()` viser stadig blindt den første variant. Se ai/rapporter/2026-12-31-kontrol.md, kørsel 2.
+- Ikke tjekket: rigtig telefon.
+
 **Sidst kontrolleret: 2026-12-31, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-31-lidl-en-vare.)
 - main e59b5ee er GRØN: BESTÅET (0 fejl, 22 adv., heraf 5 node-browsertest, der ikke var kørt før /tmp-installationen), og regression er BESTÅET.
 - HELBRED GRØN (06:38 UTC, sw.js v7 på begge domæner). BROWSER GRØN (2026-12-30).
