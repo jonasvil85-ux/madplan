@@ -1,5 +1,19 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-31, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-31-lidl-en-vare.)
+- main e59b5ee er GRØN: BESTÅET (0 fejl, 22 adv., heraf 5 node-browsertest, der ikke var kørt før /tmp-installationen), og regression er BESTÅET.
+- HELBRED GRØN (06:38 UTC, sw.js v7 på begge domæner). BROWSER GRØN (2026-12-30).
+- Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-31-lidl-en-vare (aec7389, klasse H, [DATA] Lidl: én vare på listen) AFVIST – forsøg 1 af 3, indholdsfejl.**
+- `enVare()` viser altid den første variant, uanset hvilken vare retterne bag linjen bruger.
+- Eksempler: 365 viser "Steff Houlberg pølser", men Pasta carbonara bruger 250 g bacon fra samme tilbud. 365 viser "Coop hakket okse/grøn", men Spanske kødboller bruger hakket svinekød. Netto viser "Kyllingestrimler" til 1 kg kyllingelår. Bilka viser "hakket kyllingekød" til en hel kylling. Kvickly viser "bacon i skiver" til bacon i tern.
+- Det bryder regler.md og kravets "den vare, retten bruger".
+- en_vare.js tjekker kun, at " eller " er væk, og fanger det derfor ikke.
+- Ellers er alt BESTÅET: kontrol (17 adv.), regression py og js, budget, sammenlign, sammenlign_browser og en_vare. Priser og linjetal er uændrede.
+- Se ai/rapporter/2026-12-31-kontrol.md.
+- Ikke tjekket: revert-prøve (afvist), rigtig telefon, live-data.
+
 **Sidst kontrolleret: 2026-12-30, kørsel 3** (ca. 09:10 UTC, sky, planlagt).
 - main 2ff1c95 er GRØN: BESTÅET (0 fejl, 19 adv.), og regression er BESTÅET (ingen forskel mod facit). To af advarslerne er, at browsertestene for sidefod og print-stil IKKE er kørt her (ingen Python-Playwright i sessionen).
 - HELBRED GRØN (07:13 UTC, ca. 2 timer gammel; sw.js v7 på begge domæner, retter.json identisk med main). BROWSER GRØN (2026-12-30, 0 JS-fejl, ingen vandret scroll, flowet virker). Skærmbillederne mob_1_forside og mob_4_trin_3 er åbnet og ser normale ud.

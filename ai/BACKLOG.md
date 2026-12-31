@@ -7,7 +7,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
 
 ## Åbne krav
 
-- [ ] [DATA] [A] Lidl: indkøbslisten må vise én vare, ikke "COMBINO Fusilli eller penne rigate" (Ejer 2026-12-31, fra Kontrollantens note 2026-12-30 kørsel 3)
+- [ ] [DATA] [A] Lidl: indkøbslisten må vise én vare, ikke "COMBINO Fusilli eller penne rigate" (Ejer 2026-12-31, fra Kontrollantens note 2026-12-30 kørsel 3) (AFVIST 2026-12-31 kørsel 1 af kontrollanten, forsøg 1 af 3: ai/2026-12-31-lidl-en-vare aec7389 – `enVare()` viser altid første variant, også når retterne bag linjen bruger en anden (365: "pølser" til carbonaraens bacon, "hakket okse" til svinekød; netto: "kyllingestrimler" til kyllingelår; bilka: "hakket kyllingekød" til hel kylling; kvickly: "bacon i skiver" til bacon i tern); en_vare.js tjekker kun ordet " eller "; se ai/rapporter/2026-12-31-kontrol.md)
   Krav: når en ret bruger pasta fra Lidls gruppetilbud "Fusilli, penne rigate eller suppehorn", skal listen vise den ene pastatype, retten bruger, ikke en "eller"-tekst.
   Hvorfor: regler.md: listen viser den vare, retten bruger, aldrig tilbuddets gruppetekst.
   Accept: (1) ingen listelinje i nogen af de 9 butikker indeholder " eller " fra et tilbudsnavn (test over alle butikker); (2) før/efter for 9 butikker (ugepris 2+2 / 2+0 og antal linjer), kun berørte retter ændres; (3) kontrol.py og regression py/js BESTÅET; (4) facit opdateres med begrundelse.
