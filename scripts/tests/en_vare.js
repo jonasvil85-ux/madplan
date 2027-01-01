@@ -57,14 +57,39 @@ kør(kode, 'index.html');
     tjek(t.navn, f(t.navn, ['pasta', 'kylling', 'bacon'], Object.keys(t.vt || {}), t.vt), `${bk} ${id} med ingrediens`);
   }
   // 2) kanttilfælde
-  const sag = (n, ing, forventet) => { const r = f(n, ing); if (r !== forventet) fejl.push(`kantsag "${n}" -> "${r}" (forventet "${forventet}")`); };
-  sag('COMBINO Fusilli, penne rigate eller suppehorn', ['pasta'], 'COMBINO Fusilli');   // én variant dækket af typen/ingen forskel: første
-  sag('Fusilli ELLER penne', ['pasta'], 'Fusilli');                                       // stort/småt
+  const sag = (n, ing, forventet, ty, vt) => { const r = f(n, ing, ty, vt); if (r !== forventet) fejl.push(`kantsag "${n}" ${JSON.stringify(ing)} -> "${r}" (forventet "${forventet}")`); };
+  sag('COMBINO Fusilli, penne rigate eller suppehorn', ['pasta'], 'COMBINO Fusilli', ['pasta'], { pasta: [0, 1] });  // byggeren: fusilli og penne er begge pasta, ombyttelige: første
+  sag('COMBINO Fusilli, penne rigate eller suppehorn', ['pasta'], 'Pasta');               // ingen afgørelse: retternes egen vare, ikke et tilfældigt valg
+  sag('Fusilli ELLER penne', ['pasta'], 'Pasta');                                         // stort/småt
   sag('Æbler, pærer eller blommer', ['Blommer'], 'blommer');                              // retten bruger en bestemt variant (æøå, stort/småt i ingrediens)
   sag('Kun én vare', ['pasta'], 'Kun én vare');                                           // ingen alternativer: uændret
-  sag('Coop kyllingeover- eller underlår', ['kylling'], 'Coop kyllingeover-/underlår');   // brudstykke
+  sag('Coop kyllingeover- eller underlår', ['kylling'], 'Kylling');                       // brudstykke: aldrig halvt ord
   sag('', [], '');                                                                        // tom tekst
-  sag('Løg, hvidløg og porre eller skalotteløg', [], 'Løg');                              // komma + eller + "og"
+  sag('Løg, hvidløg og porre eller skalotteløg', [], 'Løg');                              // uden ingredienser: første
+  // Retter bag samme linje bruger hver sin variant: begge varer skal stå, ingen må forsvinde (fejlen fra forsøg 1)
+  sag('Steff Houlberg pølser eller bacon', ['pølser', 'bacon i tern'], 'Steff Houlberg pølser og bacon');
+  sag('Steff Houlberg pølser eller bacon', ['bacon i tern'], 'Steff Houlberg bacon'.replace('Steff Houlberg ', ''));
+  sag('Dansk hakket kyllingekød eller stor hel kylling', ['hel kylling', 'hakket kylling'], 'Hel kylling og hakket kylling');  // to ingredienser, hver sin vare
+  sag('Coop bacon i skiver eller i tern', ['bacon i tern'], 'Bacon i tern');             // rettens vare, ikke "skiver"
+  sag('Coop hakket okse/grøn, hakket gris & kalv 4-7% eller hakket kylling 3-6%', ['hakket oksekød', 'hakket svinekød'], 'Coop hakket okse/grøn og hakket gris & kalv 4-7%', ['hakket_okse', 'hakket_gris'], { hakket_okse: [0], hakket_gris: [1], hakket_kylling: [2] });
+  sag('Kyllingestrimler, -underlår eller hakket dansk kyllingekød 7-10%', ['kyllingelår', 'kyllingebryst'], 'Kyllingelår og kyllingebryst', ['kyllingelaar', 'kyllingebryst'], { kyllingebryst: [0], kyllingelaar: [1] });  // "-underlår" er et brudstykke
+  // 3) hele indkøbslisten i alle butikker (familie 2+2): hver ingrediens bag en flervarelinje skal kunne genkendes i det viste navn
+  const lin = kør(`(() => { const res = [];
+    for (const bk of Object.keys(data.butikker)) {
+      state = { ...structuredClone(TOM), voksne: 2, boern: 2, personer: 4, butikker: [bk], butik: bk, butikValgt: true }; nulstilSim();
+      const k = simK(), akt = simAktive(k);
+      state.valgte = akt.map(x => x.r.id); state.koebButikker = simPlan(k).S.slice(); state.mult = planMult(akt);
+      for (const v of byggListe().tilbud) res.push({ bk, navn: v.tilbud.navn, ing: [...v.ingNavne], vises: tilbudsNavn(v) });
+    } return res; })()`, 'liste');
+  const ord = kør('variantOrd', 'o'), faelles = kør('variantFaelles', 'v');
+  let nLin = 0, nFler = 0;
+  for (const l of lin) {
+    nLin++; tjek(l.navn, l.vises, `liste ${l.bk}`);
+    if (!/\seller\s|,/i.test(l.navn) || l.ing.length < 2) continue;
+    nFler++;
+    const vo = ord(l.vises), lc = l.vises.toLowerCase();
+    for (const ing of l.ing) if (!lc.includes(ing.toLowerCase()) && !ord(ing).some(w => vo.some(x => faelles(w, x)))) fejl.push(`liste ${l.bk}: "${l.vises}" dækker ikke ingrediensen "${ing}" (tilbud "${l.navn}")`);
+  }
   if (fejl.length) { console.log('FEJL: en-vare-testen fandt ' + fejl.length + ' fejl:\n' + fejl.slice(0, 15).join('\n')); process.exit(1); }
-  console.log(`BESTÅET: ${antal} tilbudsnavne i ${Object.keys(data.butikker).length} butikker giver aldrig " eller " (og 7 kantsager)`);
+  console.log(`BESTÅET: ${antal} tilbudsnavne i ${Object.keys(data.butikker).length} butikker giver aldrig " eller " (og ${nLin} listelinjer, ${nFler} med flere ingredienser, dækker alle deres ingredienser; 14 kantsager)`);
 })().catch(e => { console.error('FEJL: ' + (e && e.stack || e)); process.exit(2); });

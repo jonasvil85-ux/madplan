@@ -2657,30 +2657,37 @@ function tilbudVariantRaa(navn, ingNavne, typer, vt) {  // typer/vt: byggeren ve
   const dele = navn.split(/\s*,\s*|\s+eller\s+/i).map(x => x.trim()).filter(Boolean);
   if (dele.length < 2) return navn;
   const delOrd = dele.map(variantOrd);
-  let valgt = new Set();
+  let valgt = new Set(), bredt = false;  // bredt: en ingrediens passer lige godt til alle dele ("pasta", "bacon"): den afgør intet
   for (const ing of ingNavne) {  // pr. ingrediens: de varianter, der passer bedst (så to retter med hver sin vare i samme tilbud begge får deres)
     const ord = variantOrd(ing), point = delOrd.map(o => ord.filter(b => o.some(x => variantFaelles(b, x))).length), maks = Math.max(...point);
-    if (maks) point.forEach((pt, i) => { if (pt === maks) valgt.add(i); });
+    if (!maks) continue;
+    const pr = new Set(); point.forEach((pt, i) => { if (pt === maks) pr.add(i); });
+    if (pr.size === dele.length) bredt = true; else pr.forEach(i => valgt.add(i));
   }
-  const fraType = () => { const v = new Set(); if (vt && typer) for (const ty of typer) for (const i of vt[ty] || []) if (i < dele.length) v.add(i); return v; };
-  if (!valgt.size) valgt = fraType();
-  else if (valgt.size === dele.length && !dele.some(d => (d.match(/[a-zæøå]{3,}/gi) || []).length < 2)) {
-    // Uafgjort (ordet "hakket" står i alle delene): byggerens oplysning om ingrediensens type afgør – men ikke når en del er et brudstykke som "i tern" eller "gravad-"
-    const v = fraType();
-    if (v.size && v.size < dele.length) valgt = v;
-  }
-  if (!valgt.size || valgt.size === dele.length) return navn;
+  const fraType = () => { const v = new Set(); if (vt && typer) { const ts = [...typer]; if (!ts.length || ts.some(ty => !(vt[ty] || []).some(i => i < dele.length))) return v; for (const ty of ts) v.add(Math.min(...vt[ty].filter(i => i < dele.length))); } return v; };  // én vare pr. type (pasta: fusilli og penne er ombyttelige); kender byggeren ikke alle ingrediensernes typer, afgør den intet
+  const brudstykke = dele.some(d => (d.match(/[a-zæøå]{3,}/gi) || []).length < 2);
+  if (!valgt.size) {
+    if (!bredt) valgt = fraType();
+    else if (!brudstykke) {  // Uafgjort (ordet "hakket" står i alle delene): byggerens oplysning om ingrediensens type afgør – men ikke når en del er et brudstykke som "i tern" eller "gravad-"
+      const v = fraType();
+      if (v.size && v.size < dele.length) valgt = v;
+    }
+    if (valgt.size === dele.length) valgt = new Set();
+  } else if (bredt) valgt = new Set();  // en ingrediens passer til alle dele, en anden til én: så ved vi ikke, hvad den første skal købes som
+  if (!valgt.size) return navn;
   const v = dele.filter((_, i) => valgt.has(i));
   if (v.some(x => x.startsWith('-') || x.endsWith('-'))) return navn;  // forkortelser som "varmrøget-" og "-bacon" giver ikke mening alene: så står overskriften, som den er
-  return v.length === 1 ? v[0] : v.slice(0, -1).join(', ') + ' eller ' + v[v.length - 1];
+  return v.length === 1 ? v[0] : v.slice(0, -1).join(', ') + ' og ' + v[v.length - 1];  // flere varer, retterne bruger hver sin: begge skal købes ("pølser og bacon")
 }
-// Listen skal sige ÉN vare: står der stadig flere varianter ("Fusilli eller penne rigate", "Steff Houlberg pølser eller bacon"), vises den første, tilbuddet faktisk dækker (prisen er den samme for alle varianter). Et brudstykke som "kyllingeover-" får sin næste del med skråstreg.
-function enVare(s) {
+// Listen skal sige ÉN vare pr. ting, retterne bruger, aldrig tilbuddets gruppetekst med "eller". Kan varianten ikke afgøres af ordene (står der stadig "A eller B"), vises den vare, retterne selv bruger ("bacon i tern"), ikke et tilfældigt valg. Kun uden ingredienser vises første variant; et brudstykke som "kyllingeover-" får sin næste del med skråstreg.
+function enVare(s, ingNavne) {
   const dele = s.split(/\s*,\s*|\s+eller\s+/i).map(x => x.trim()).filter(Boolean);
   if (dele.length < 2) return s;
+  const ing = [...new Set(Array.from(ingNavne || []).map(x => String(x || '').trim()).filter(Boolean))];
+  if (ing.length) { const t = ing.length === 1 ? ing[0] : ing.slice(0, -1).join(', ') + ' og ' + ing[ing.length - 1]; return t[0].toUpperCase() + t.slice(1); }
   return dele[0].endsWith('-') ? dele[0] + '/' + dele[1] : dele[0];
 }
-const tilbudVariant = (navn, ingNavne, typer, vt) => enVare(tilbudVariantRaa(navn, ingNavne, typer, vt));
+const tilbudVariant = (navn, ingNavne, typer, vt) => { const r = tilbudVariantRaa(navn, ingNavne, typer, vt); return r === navn ? enVare(r, ingNavne) : r; };
 const tilbudsOverskrift = v => { const n = tilbudVariant(v.tilbud.navn, v.ingNavne || [v.ingNavn], v.ingTyper, v.tilbud.vt); return v.tilbud.nat && !/natur/i.test(n) ? n + ' (naturel)' : n; };  // flere smagsvarianter (fx jordbær, naturel, vanilje): retten skal bruge naturel
 const tilbudsNavn = v => `${v.antal > 1 ? v.antal + ' × ' : ''}${tilbudsOverskrift(v)}`;
 
