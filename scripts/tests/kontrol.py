@@ -165,6 +165,26 @@ if opskr:
         if uden_print: fejl.append(f'{len(uden_print)} opskriftssider mangler print-stilen (kør scripts/byg_sider.py): ' + '; '.join(uden_print[:3]))
         if seo_fejl: fejl.append(f'{len(seo_fejl)} opskriftssider med dårlig titel/beskrivelse (kør scripts/byg_sider.py): ' + '; '.join(seo_fejl[:3]))
         if not (mangler_side or mangler_sitemap or ugyldig or gammel_tekst or forkert or foraeldrelose or uden_links or seo_fejl or uden_print): ok.append(f'{len(opskr["opskrifter"])} opskriftssider i orden')
+        # Ærlig lastmod (SEO): hver adresse i sitemap har en gyldig dato, ikke i fremtiden, ikke alle ens; Recipe.dateModified er samme dato som siden har i sitemap
+        import datetime as _dt
+        lm = re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]*)</lastmod>', sitemap)
+        antal_url = len(re.findall(r'<loc>', sitemap))
+        lm_fejl = []
+        if len(lm) != antal_url: lm_fejl.append(f'{antal_url - len(lm)} adresser i sitemap.xml mangler <lastmod>')
+        for u, d in lm:
+            try:
+                if _dt.date.fromisoformat(d).isoformat() != d or _dt.date.fromisoformat(d) > _dt.date.today() + _dt.timedelta(days=1): lm_fejl.append(f'{u}: lastmod {d} er i fremtiden')
+            except ValueError:
+                lm_fejl.append(f'{u}: lastmod "{d}" er ikke ÅÅÅÅ-MM-DD')
+        if len(lm) > 10 and len({d for _, d in lm}) < 2: lm_fejl.append('alle lastmod-datoer er ens (de skal være sidens ægte ændringsdato, se sider_datoer.json)')
+        for u, d in lm:
+            if '/opskrift/' in u:
+                sti = u.split('.dk', 1)[1].strip('/') + '/index.html'
+                if os.path.exists(os.path.join(ROD, sti)):
+                    md = re.search(r'"dateModified":"([^"]*)"', laes(sti))
+                    if not md or md.group(1) != d: lm_fejl.append(f'{sti}: dateModified {md.group(1) if md else "mangler"} passer ikke til sitemap ({d})')
+        if lm_fejl: fejl.append(f'{len(lm_fejl)} fejl i lastmod/dateModified (kør scripts/byg_sider.py): ' + '; '.join(lm_fejl[:3]))
+        elif lm: ok.append(f'lastmod på alle {len(lm)} adresser og dateModified på opskriftssiderne i orden')
     except FileNotFoundError:
         fejl.append('sitemap.xml mangler')
 
