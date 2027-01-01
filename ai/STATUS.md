@@ -1,5 +1,12 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2027-01-01, kørsel 3** (ca. 09:10 UTC, sky, planlagt).
+- main 85988ad er GRØN: BESTÅET (0 fejl, 14 adv.), og regression er BESTÅET (ingen forskel mod facit). To af advarslerne er, at browsertestene for sidefod og print-stil IKKE er kørt her (ingen Python-Playwright i sessionen).
+- HELBRED GRØN (07:16 UTC, ca. 2 timer gammel; sw.js v7 på begge domæner, retter.json identisk med main). BROWSER GRØN (2027-01-01, 0 JS-fejl, ingen vandret scroll, flowet virker). Skærmbilledet mob_1_forside er åbnet og ser normalt ud.
+- Ingen sammenlægninger de seneste 3 dage, så der er intet at rulle tilbage.
+- Ingen nye commits på ai/-grene siden kørsel 2. ai/2027-01-01-lidl-en-vare 323b13a er stadig AFVIST (forsøg 2 af 3). ai/2027-01-01-sitemap-lastmod 41b64fd er stadig AFVIST (procedural, tæller ikke). Der er ikke talt nye forsøg. Intet er slået sammen, afvist eller rullet tilbage.
+- Ikke tjekket: browsertestene for sidefod og print-stil, en rigtig telefon.
+
 **Sidst kontrolleret: 2027-01-01, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node; udløst af push på ai/2027-01-01-lidl-en-vare.)
 - main c3d92f8 er GRØN: BESTÅET (0 fejl, 17 adv.). Regression, budget, sammenlign og sammenlign_browser er BESTÅET. HELBRED GRØN (07:07 UTC), og BROWSER GRØN. Den udgivne index.html har samme sha1 som main, og sw.js er v7.
 - Intet er udgivet uden kontrol. Ingen tilbagerulning. ai/2027-01-01-sitemap-lastmod er uændret (41b64fd), så afgørelsen fra kørsel 1 gælder stadig.
