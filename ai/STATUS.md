@@ -1,5 +1,22 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2027-01-01, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node; udløst af push på ai/2027-01-01-lidl-en-vare.)
+- main c3d92f8 er GRØN: BESTÅET (0 fejl, 17 adv.). Regression, budget, sammenlign og sammenlign_browser er BESTÅET. HELBRED GRØN (07:07 UTC), og BROWSER GRØN. Den udgivne index.html har samme sha1 som main, og sw.js er v7.
+- Intet er udgivet uden kontrol. Ingen tilbagerulning. ai/2027-01-01-sitemap-lastmod er uændret (41b64fd), så afgørelsen fra kørsel 1 gælder stadig.
+
+**ai/2027-01-01-lidl-en-vare (323b13a, klasse H) AFVIST – forsøg 2 af 3, indholdsfejl.**
+- Passer én ingrediens til to dele af et tilbud, skriver listen nu "A og B", altså køb begge.
+- Eksempler med de rigtige data:
+  - rema-4 (hakket grisekød) giver "REMA 1000 Hakket dansk oksekød med grønt og Frilandsgris hakket skinkekød".
+  - rema-15 (kylling) giver tre varer.
+  - 365-12 giver "koteletter og nakkekoteletter".
+  - meny-29 giver "TORPEDO REJER og ROYAL GREENLAND REJER".
+- Grenens egen en_vare.js fejler med de rigtige data (2 fejl) og består kun på fixturen.
+- Ældre fejl, som også findes på main: lidl 2+4 viser "2 × eller bayerske pølser".
+- Priser og linjetal er uændrede. Kontrollen er BESTÅET.
+- Næste forsøg er det sidste. Se ai/rapporter/2027-01-01-kontrol.md, kørsel 2.
+- Ikke tjekket: fundene er ikke set i Chromium (kun sidens egen kode i node). Revert-prøven er ikke lavet, og der er ikke tjekket på en rigtig telefon.
+
 **Sidst kontrolleret: 2027-01-01, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2027-01-01-sitemap-lastmod.)
 - main b43865b er GRØN: BESTÅET (0 fejl, 12 adv.), og regression er BESTÅET. HELBRED GRØN (05:14 UTC). BROWSER GRØN (2027-01-01). Den udgivne sitemap.xml, sw.js, index.html og retter.json har samme sha1 som main.
 - Intet er udgivet uden kontrol. Ingen tilbagerulning.
