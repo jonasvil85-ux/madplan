@@ -1,6 +1,6 @@
 # Browser-QA af den udgivne side
 
-Sidst kørt: 2026-12-30 · https://madplan-blue.vercel.app/
+Sidst kørt: 2027-01-01 · https://madplan-blue.vercel.app/
 
 **Resultat: GRØN**
 
@@ -16,7 +16,7 @@ Skrevet af GitHub-handlingen "Browser-QA" (`scripts/tests/browser_tjek.py`) med 
 ### desk (1280 px)
 - Indlæsning (load-hændelsen): under 1 s · største indhold vist: under 1 s
 - Vandret scroll: nej · JavaScript-fejl: 0 · ødelagte billeder: 0 · billeder uden alt: 0
-- Små tryk-flader (under 40 px): 31 – fx 1 butik762 kr445 kr Lidl; 365discount✓; Bilka✓; Byt Fredag: Hjemmelavet pizz; Byt Lørdag: Spanske kødbolle; Byt Mandag: Pølseret med kar; Byt Onsdag: Pasta carbonara; Byt Søndag: Hakkebøf med blø
+- Små tryk-flader (under 40 px): 31 – fx 1 butik777 kr504 kr Netto; 365discount✓; Bilka✓; Byt Fredag: Hjemmelavet pizz; Byt Lørdag: Shawarma-kylling; Byt Mandag: Pasta carbonara ; Byt Onsdag: Biksemad med spe; Byt Søndag: Spanske kødbolle
 - Flow: brug forslaget: ok, trin 2: ok, trin 3: ok, trin 4: ok, trin 5: ok
 - Trin set: butik, retter, liste, tilfoej, seddel
 

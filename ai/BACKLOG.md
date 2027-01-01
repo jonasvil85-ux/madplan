@@ -7,7 +7,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
 
 ## Åbne krav
 
-- [ ] [DATA] [A] Lidl: indkøbslisten må vise én vare, ikke "COMBINO Fusilli eller penne rigate" (Ejer 2026-12-31, fra Kontrollantens note 2026-12-30 kørsel 3)
+- [ ] [DATA] [A] Lidl: indkøbslisten må vise én vare, ikke "COMBINO Fusilli eller penne rigate" (Ejer 2026-12-31, fra Kontrollantens note 2026-12-30 kørsel 3) (AFVIST 2026-12-31 kørsel 1 af kontrollanten, forsøg 1 af 3: ai/2026-12-31-lidl-en-vare aec7389 – `enVare()` viser altid første variant, også når retterne bag linjen bruger en anden (365: "pølser" til carbonaraens bacon, "hakket okse" til svinekød; netto: "kyllingestrimler" til kyllingelår; bilka: "hakket kyllingekød" til hel kylling; kvickly: "bacon i skiver" til bacon i tern); en_vare.js tjekker kun ordet " eller "; se ai/rapporter/2026-12-31-kontrol.md)
   Krav: når en ret bruger pasta fra Lidls gruppetilbud "Fusilli, penne rigate eller suppehorn", skal listen vise den ene pastatype, retten bruger, ikke en "eller"-tekst.
   Hvorfor: regler.md: listen viser den vare, retten bruger, aldrig tilbuddets gruppetekst.
   Accept: (1) ingen listelinje i nogen af de 9 butikker indeholder " eller " fra et tilbudsnavn (test over alle butikker); (2) før/efter for 9 butikker (ugepris 2+2 / 2+0 og antal linjer), kun berørte retter ændres; (3) kontrol.py og regression py/js BESTÅET; (4) facit opdateres med begrundelse.
@@ -218,6 +218,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Krav: `scripts/byg_sider.py` skriver `<lastmod>` (ÅÅÅÅ-MM-DD) på hver adresse i `sitemap.xml`, hentet fra den faktiske ændringsdato for siden (fx git-dato eller filens indhold), ikke dagens dato for alle.
   Hvorfor: sitemap har 196 adresser og ingen lastmod. HYPOTESE: ærlig lastmod hjælper gen-crawl; ingen placering lovet.
   Accept: (1) alle adresser har gyldig `lastmod`, (2) datoerne er ikke alle ens, (3) kontrollen tjekker formatet, (4) `kontrol.py` BESTÅET.
+  TILFØJET (SEO/vækst 2026-12-31, uge 53; hypotese): Recipe-markup på opskriftssiderne får `dateModified` (samme dato som lastmod, ÅÅÅÅ-MM-DD); accept (5) alle 193 sider har gyldig `dateModified`, ingen dato i fremtiden. Ingen placering lovet.
   Ikke-mål: ændre sider, titler eller opskrifter.
 - [ ] [SEO] [A] Samlingssider efter kategori (SEO/vækst 2026-12-10, uge 50; hypotese)
   Krav: efter at titelkravet er bygget, bygger `scripts/byg_sider.py` højst 5 samlingssider (fx `/opskrifter/kylling/`, `/opskrifter/vegetar/`, `/opskrifter/fisk/`, `/opskrifter/svin/`, `/opskrifter/okse/`) ud fra feltet `kategori` i `opskrifter.json`. Hver side har egen `<h1>`, en kort, ærlig indledning på 2–3 sætninger skrevet af holdet (ingen opfundne fakta), og links til alle opskrifter i kategorien med billede, tid og køkken. Oversigten og sitemap linker til dem; opskriftssiderne linker tilbage til deres kategori.

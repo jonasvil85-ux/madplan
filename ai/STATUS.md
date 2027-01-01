@@ -1,5 +1,32 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2026-12-31, kørsel 3** (ca. 09:10 UTC, sky, planlagt).
+- main b5b78f4 er GRØN: BESTÅET (0 fejl, 19 adv.), og regression er BESTÅET (ingen forskel mod facit). To af advarslerne er, at browsertestene for sidefod og print-stil IKKE er kørt her (ingen Playwright i Python i sessionen).
+- HELBRED GRØN (06:58 UTC, ca. 2 timer gammel; sw.js v7 på begge domæner, retter.json identisk med main). BROWSER GRØN (2026-12-31, 0 JS-fejl, ingen vandret scroll, flowet virker). Skærmbilledet mob_1_forside er åbnet og ser normalt ud.
+- Den eneste sammenlægning de seneste 3 dage (85c92bb) giver ingen grund til tilbagerulning.
+- Ingen nye commits på ai/-grene siden kørsel 2. ai/2026-12-31-lidl-en-vare aec7389 er stadig AFVIST (forsøg 1 af 3), og ai/2026-12-30-rema-tun 25b46af er stadig AFVIST (forsøg 1 af 3). Der er ikke talt nye forsøg. Intet er slået sammen, afvist eller rullet tilbage.
+- Ikke tjekket: browsertestene for sidefod og print-stil, en rigtig telefon.
+
+**Sidst kontrolleret: 2026-12-31, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-31-lidl-en-vare.)
+- main 8931ca2 er GRØN: BESTÅET (0 fejl, 22 adv.). Advarslerne om node-browsertest er dækket af egne kørsler, som alle er BESTÅET. Regression py og js, budget, sammenlign og sammenlign_browser er BESTÅET.
+- HELBRED GRØN (06:58 UTC). Intet er udgivet uden kontrol. Ingen tilbagerulning.
+- **ai/2026-12-31-lidl-en-vare er uændret (aec7389) og AFVIST igen.** Det tæller ikke som nyt forsøg, så grenen står stadig på forsøg 1 af 3. `enVare()` viser stadig blindt den første variant. Se ai/rapporter/2026-12-31-kontrol.md, kørsel 2.
+- Ikke tjekket: rigtig telefon.
+
+**Sidst kontrolleret: 2026-12-31, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2026-12-31-lidl-en-vare.)
+- main e59b5ee er GRØN: BESTÅET (0 fejl, 22 adv., heraf 5 node-browsertest, der ikke var kørt før /tmp-installationen), og regression er BESTÅET.
+- HELBRED GRØN (06:38 UTC, sw.js v7 på begge domæner). BROWSER GRØN (2026-12-30).
+- Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2026-12-31-lidl-en-vare (aec7389, klasse H, [DATA] Lidl: én vare på listen) AFVIST – forsøg 1 af 3, indholdsfejl.**
+- `enVare()` viser altid den første variant, uanset hvilken vare retterne bag linjen bruger.
+- Eksempler: 365 viser "Steff Houlberg pølser", men Pasta carbonara bruger 250 g bacon fra samme tilbud. 365 viser "Coop hakket okse/grøn", men Spanske kødboller bruger hakket svinekød. Netto viser "Kyllingestrimler" til 1 kg kyllingelår. Bilka viser "hakket kyllingekød" til en hel kylling. Kvickly viser "bacon i skiver" til bacon i tern.
+- Det bryder regler.md og kravets "den vare, retten bruger".
+- en_vare.js tjekker kun, at " eller " er væk, og fanger det derfor ikke.
+- Ellers er alt BESTÅET: kontrol (17 adv.), regression py og js, budget, sammenlign, sammenlign_browser og en_vare. Priser og linjetal er uændrede.
+- Se ai/rapporter/2026-12-31-kontrol.md.
+- Ikke tjekket: revert-prøve (afvist), rigtig telefon, live-data.
+
 **Sidst kontrolleret: 2026-12-30, kørsel 3** (ca. 09:10 UTC, sky, planlagt).
 - main 2ff1c95 er GRØN: BESTÅET (0 fejl, 19 adv.), og regression er BESTÅET (ingen forskel mod facit). To af advarslerne er, at browsertestene for sidefod og print-stil IKKE er kørt her (ingen Python-Playwright i sessionen).
 - HELBRED GRØN (07:13 UTC, ca. 2 timer gammel; sw.js v7 på begge domæner, retter.json identisk med main). BROWSER GRØN (2026-12-30, 0 JS-fejl, ingen vandret scroll, flowet virker). Skærmbillederne mob_1_forside og mob_4_trin_3 er åbnet og ser normale ud.
