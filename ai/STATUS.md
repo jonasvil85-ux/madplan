@@ -1,5 +1,16 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2027-01-01, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2027-01-01-sitemap-lastmod.)
+- main b43865b er GRØN: BESTÅET (0 fejl, 12 adv.), og regression er BESTÅET. HELBRED GRØN (05:14 UTC). BROWSER GRØN (2027-01-01). Den udgivne sitemap.xml, sw.js, index.html og retter.json har samme sha1 som main.
+- Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2027-01-01-sitemap-lastmod (41b64fd, klasse H, [SEO] Sitemap med ærlig lastmod) AFVIST – procedural, tæller ikke.**
+- Grenen er H, fordi den rører `scripts/byg_sider.py`.
+- Udviklerrapporten mangler før/efter-tal for de 9 butikker (H-punkt 2), som 2026-11-15 og 2026-12-15.
+- Indholdet er godkendt: alle 5 acceptkriterier er opfyldt. Alle test er BESTÅET: kontrol, regression py og js (byte-identisk), budget, sammenlign og sammenlign_browser. Rød-hold: 7 forsøg, alle OK. Revert-prøven er OK. Prøvebygget er idempotent.
+- Ret: sæt tabellen fra ai/rapporter/2027-01-01-kontrol.md ind i udviklerrapporten, og lad resten være uændret. Så kan grenen slås sammen ved næste kørsel.
+- Ikke tjekket: Googles værktøj til struktureret data, rigtig telefon.
+
 **Sidst kontrolleret: 2026-12-31, kørsel 3** (ca. 09:10 UTC, sky, planlagt).
 - main b5b78f4 er GRØN: BESTÅET (0 fejl, 19 adv.), og regression er BESTÅET (ingen forskel mod facit). To af advarslerne er, at browsertestene for sidefod og print-stil IKKE er kørt her (ingen Playwright i Python i sessionen).
 - HELBRED GRØN (06:58 UTC, ca. 2 timer gammel; sw.js v7 på begge domæner, retter.json identisk med main). BROWSER GRØN (2026-12-31, 0 JS-fejl, ingen vandret scroll, flowet virker). Skærmbilledet mob_1_forside er åbnet og ser normalt ud.
