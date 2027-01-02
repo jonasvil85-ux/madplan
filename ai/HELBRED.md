@@ -1,10 +1,10 @@
 # Helbred for den udgivne side
 
-Sidst tjekket: 2027-01-01 23:48 UTC · main: b02e3d7
+Sidst tjekket: 2027-01-02 05:14 UTC · main: a375afc
 
 **Resultat: GRØN**
 
-- https://madplan-blue.vercel.app: **OK** (sw.js v7, 644 retter, retter.json identisk med main, 8/8 billeder hentet)
-- https://www.xn--mltidsjagten-tcb.dk: **OK** (sw.js v7, 644 retter, retter.json identisk med main, 8/8 billeder hentet)
+- https://madplan-blue.vercel.app: **OK** (sw.js v7, 673 retter, retter.json identisk med main, 8/8 billeder hentet)
+- https://www.xn--mltidsjagten-tcb.dk: **OK** (sw.js v7, 673 retter, retter.json identisk med main, 8/8 billeder hentet)
 
 Filen skrives af GitHub-handlingen "Vagtpost" (scripts/tests/live_tjek.py). Rutinerne i skyen kan ikke selv nå siden, så de læser denne fil.
