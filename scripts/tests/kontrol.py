@@ -361,6 +361,14 @@ if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests',
 else:
     advarsler.append('node findes ikke her – browsertesten af tryk-flader er IKKE kørt')
 
+# ---------- 9d. Listen viser én vare, aldrig "A eller B" fra et tilbudsnavn (node; se scripts/tests/en_vare.js) ----------
+if shutil.which('node') and os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'en_vare.js')):
+    p = subprocess.run([shutil.which('node'), os.path.join(ROD, 'scripts', 'tests', 'en_vare.js'), ROD, os.path.join(ROD, 'scripts', 'tests', 'fixtur')], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=300)
+    if p.returncode: fejl.append('Test af "en vare på listen" fejlede:' + chr(10) + chr(10).join((p.stdout + p.stderr).strip().splitlines()[:12]))
+    else: ok.append('en vare på listen bestået (' + (p.stdout.strip().splitlines() or [''])[-1][:90] + ')')
+elif os.path.exists(os.path.join(ROD, 'scripts', 'tests', 'en_vare.js')):
+    advarsler.append('node findes ikke her – testen "en vare på listen" er IKKE kørt')
+
 # ---------- 9c. Kort og indkøbsliste skal vise samme andelår (Kvickly-42, 2026-12-23) ----------
 # Retskortet regner med de tilbud, retten selv er koblet til (retter.json); indkøbslisten vælger blandt ALLE butikkens tilbud af typen
 # (opskrifter.json: typer + tilbud). Står et andelårstilbud fra butikken i typelisten, men ikke på rettens andelår-ingrediens, viser kortet

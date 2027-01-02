@@ -2653,8 +2653,8 @@ const variantFaelles = (a, b) => {
   for (let l = lille.length; l >= 9; l--) for (let i = 0; i + l <= lille.length; i++) if (stor.includes(lille.slice(i, i + l))) return true;
   return false;
 };
-function tilbudVariant(navn, ingNavne, typer, vt) {  // typer/vt: byggeren ved, hvilke dele af overskriften der passer til ingrediensens type (bruges, når ordene ikke afslører det: flæskesteg ~ ribbensteg)
-  const dele = navn.split(/\s*,\s*|\s+eller\s+/i).map(x => x.trim()).filter(Boolean);
+function tilbudVariantRaa(navn, ingNavne, typer, vt) {  // typer/vt: byggeren ved, hvilke dele af overskriften der passer til ingrediensens type (bruges, når ordene ikke afslører det: flæskesteg ~ ribbensteg)
+  const dele = delTilbud(navn);
   if (dele.length < 2) return navn;
   const delOrd = dele.map(variantOrd);
   let valgt = new Set();
@@ -2673,6 +2673,21 @@ function tilbudVariant(navn, ingNavne, typer, vt) {  // typer/vt: byggeren ved, 
   const v = dele.filter((_, i) => valgt.has(i));
   if (v.some(x => x.startsWith('-') || x.endsWith('-'))) return navn;  // forkortelser som "varmrøget-" og "-bacon" giver ikke mening alene: så står overskriften, som den er
   return v.length === 1 ? v[0] : v.slice(0, -1).join(', ') + ' eller ' + v[v.length - 1];
+}
+// Tilbudsnavnet deles ved komma og "eller"; ", eller" er ét skel (ellers står "eller" tilbage som en del). Byggeren (byg_retter.py) deler på samme måde, så delnumrene i vt passer.
+const delTilbud = navn => String(navn || '').split(/\s*,\s*(?:eller\s+)?|\s+eller\s+/i).map(x => x.trim()).filter(Boolean);
+// Listen skal sige ÉN vare, aldrig tilbuddets gruppetekst med "eller". Kan ordene og byggerens typer ikke afgøre det, vises den vare, retterne selv bruger (deres ingrediensnavn); bruger retter bag linjen hver sin vare, står begge med "og" (begge skal købes). Uden ingredienser: første del (et brudstykke som "kyllingeover-" får næste del med skråstreg).
+function enVare(navn, ingNavne) {
+  const dele = delTilbud(navn);
+  if (dele.length < 2) return navn;
+  let ing = [...new Set(Array.from(ingNavne || []).map(x => String(x || '').trim()).filter(x => x && !/\seller\s/i.test(x)))];  // et ingrediensnavn med "eller" ("kyllingeover- eller underlår") er selv en gruppetekst: det bruges ikke
+  ing = ing.filter(x => !ing.some(y => y !== x && y.toLowerCase().includes(x.toLowerCase())));  // "bacon" og "bacon i tern" er samme vare: den mest præcise
+  if (ing.length) { const t = ing.length === 1 ? ing[0] : ing.slice(0, -1).join(', ') + ' og ' + ing[ing.length - 1]; return t[0].toUpperCase() + t.slice(1); }
+  return dele[0].endsWith('-') ? dele[0] + '/' + dele[1] : dele[0];
+}
+function tilbudVariant(navn, ingNavne, typer, vt) {
+  const r = tilbudVariantRaa(navn, ingNavne, typer, vt);
+  return delTilbud(r).length > 1 ? enVare(navn, ingNavne) : r;  // stadig flere varer i teksten: vis den ene vare, retterne bruger
 }
 const tilbudsOverskrift = v => { const n = tilbudVariant(v.tilbud.navn, v.ingNavne || [v.ingNavn], v.ingTyper, v.tilbud.vt); return v.tilbud.nat && !/natur/i.test(n) ? n + ' (naturel)' : n; };  // flere smagsvarianter (fx jordbær, naturel, vanilje): retten skal bruge naturel
 const tilbudsNavn = v => `${v.antal > 1 ? v.antal + ' × ' : ''}${tilbudsOverskrift(v)}`;
