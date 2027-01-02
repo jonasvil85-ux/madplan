@@ -967,48 +967,65 @@
       "auto": true
     },
     {
-      "navn": "Kyllingesalat med hytteost og avocado",
-      "beskrivelse": "Kold salat med strimlet kylling, avocado, tomat og hytteost – frisk og proteinrig.",
-      "kategori": "kylling",
+      "navn": "Tacos med hakket oksekød",
+      "beskrivelse": "Krydret kød i wraps med tomat, agurk, ost og creme fraiche.",
+      "kategori": "okse",
       "koekken": "amerikansk",
       "tid_minutter": 25,
       "spis_tidligt": false,
       "fremgangsmaade": [
-        "Krydr kyllingen med salt og peber, og steg den i 1 spsk olie ved middel varme, ca. 6-8 minutter pr. side, til den er helt gennemstegt (mindst 75 °C). Lad den køle lidt af, og skær den i strimler.",
-        "Skær avocado, tomater og agurk i tern.",
-        "Vend kylling, avocado, tomat og agurk forsigtigt med citronsaft, salt og peber, og læg hytteost ovenpå."
+        "Brun kødet med hakket løg i olie. Tilsæt krydderier og hakkede tomater, og lad det simre i 10 minutter.",
+        "Skær tomat og agurk i tern.",
+        "Varm wraps på en tør pande.",
+        "Fyld med kød, grønt, ost og en klat creme fraiche."
       ],
       "niveau": "student",
       "ingredienser": [
         [
-          "kyllingebryst",
+          "hakket oksekød",
           500,
           "g",
           0,
           [
-            "N63"
+            "N67"
           ]
         ],
         [
-          "hytteost",
-          400,
-          "g",
+          "wraps",
+          1,
+          "pakke",
           0,
           [
-            "N18"
+            "N28"
           ]
         ],
         [
-          "avocado",
-          2,
-          "stk",
+          "hakkede tomater",
+          1,
+          "dåse",
+          0,
+          [
+            "N53"
+          ]
+        ],
+        [
+          "revet ost",
+          150,
+          "g",
           0,
           []
         ],
         [
-          "cherrytomater",
-          250,
+          "creme fraiche",
+          200,
           "g",
+          0,
+          []
+        ],
+        [
+          "tomat",
+          2,
+          "stk",
           0,
           [
             "N6"
@@ -1016,7 +1033,7 @@
         ],
         [
           "agurk",
-          1,
+          0.5,
           "stk",
           0,
           [
@@ -1024,18 +1041,18 @@
           ]
         ],
         [
-          "citron",
+          "løg",
           1,
           "stk",
           0,
           [
-            "N145"
+            "N55"
           ]
         ],
         [
-          "salt og peber",
-          0,
-          "efter smag",
+          "spidskommen og paprika",
+          2,
+          "tsk",
           1,
           []
         ],
@@ -1043,6 +1060,13 @@
           "olie",
           1,
           "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
           1,
           []
         ]
@@ -1531,65 +1555,48 @@
       "auto": true
     },
     {
-      "navn": "Tacos med hakket oksekød",
-      "beskrivelse": "Krydret kød i wraps med tomat, agurk, ost og creme fraiche.",
-      "kategori": "okse",
+      "navn": "Kyllingesalat med hytteost og avocado",
+      "beskrivelse": "Kold salat med strimlet kylling, avocado, tomat og hytteost – frisk og proteinrig.",
+      "kategori": "kylling",
       "koekken": "amerikansk",
       "tid_minutter": 25,
       "spis_tidligt": false,
       "fremgangsmaade": [
-        "Brun kødet med hakket løg i olie. Tilsæt krydderier og hakkede tomater, og lad det simre i 10 minutter.",
-        "Skær tomat og agurk i tern.",
-        "Varm wraps på en tør pande.",
-        "Fyld med kød, grønt, ost og en klat creme fraiche."
+        "Krydr kyllingen med salt og peber, og steg den i 1 spsk olie ved middel varme, ca. 6-8 minutter pr. side, til den er helt gennemstegt (mindst 75 °C). Lad den køle lidt af, og skær den i strimler.",
+        "Skær avocado, tomater og agurk i tern.",
+        "Vend kylling, avocado, tomat og agurk forsigtigt med citronsaft, salt og peber, og læg hytteost ovenpå."
       ],
       "niveau": "student",
       "ingredienser": [
         [
-          "hakket oksekød",
+          "kyllingebryst",
           500,
           "g",
           0,
           [
-            "N67"
+            "N63"
           ]
         ],
         [
-          "wraps",
-          1,
-          "pakke",
-          0,
-          [
-            "N28"
-          ]
-        ],
-        [
-          "hakkede tomater",
-          1,
-          "dåse",
-          0,
-          [
-            "N53"
-          ]
-        ],
-        [
-          "revet ost",
-          150,
+          "hytteost",
+          400,
           "g",
           0,
-          []
+          [
+            "N18"
+          ]
         ],
         [
-          "creme fraiche",
-          200,
-          "g",
-          0,
-          []
-        ],
-        [
-          "tomat",
+          "avocado",
           2,
           "stk",
+          0,
+          []
+        ],
+        [
+          "cherrytomater",
+          250,
+          "g",
           0,
           [
             "N6"
@@ -1597,7 +1604,7 @@
         ],
         [
           "agurk",
-          0.5,
+          1,
           "stk",
           0,
           [
@@ -1605,18 +1612,16 @@
           ]
         ],
         [
-          "løg",
+          "citron",
           1,
           "stk",
           0,
-          [
-            "N55"
-          ]
+          []
         ],
         [
-          "spidskommen og paprika",
-          2,
-          "tsk",
+          "salt og peber",
+          0,
+          "efter smag",
           1,
           []
         ],
@@ -1624,13 +1629,6 @@
           "olie",
           1,
           "spsk",
-          1,
-          []
-        ],
-        [
-          "salt og peber",
-          0,
-          "efter smag",
           1,
           []
         ]
@@ -1723,88 +1721,74 @@
       "auto": true
     },
     {
-      "navn": "Tunsalat med æg og kikærter",
-      "beskrivelse": "Mættende salat med tun, kogte æg, kikærter og agurk, serveret med lune kogte kartofler.",
-      "kategori": "fisk",
+      "navn": "Kyllinggryde med oliven og tomat",
+      "beskrivelse": "Møre kyllingelår i tomatsauce med oliven og hvidløg – serveres med ris.",
+      "kategori": "kylling",
       "koekken": "middelhav",
-      "tid_minutter": 30,
+      "tid_minutter": 50,
       "spis_tidligt": false,
       "fremgangsmaade": [
-        "Kog kartoflerne møre i letsaltet vand (15-20 minutter), og hårdkog æggene i 9 minutter. Skær æg og kartofler i både.",
-        "Skyl kikærterne, og skær agurk og tomater i stykker.",
-        "Vend tun, kikærter, grønt og æg med olie, citronsaft, salt og peber.",
-        "Skær baguetten i skiver, og rist dem i ovnen ved 200 grader i 5-6 minutter, til de er gyldne (eller i brødristeren).",
-        "Server salaten med de lune kartofler og den ristede baguette."
+        "Brun kyllingelårene i olie, og tag dem op.",
+        "Svits løg og hvidløg, tilsæt tomater, oregano og oliven, og læg lårene tilbage.",
+        "Lad gryden simre under låg i 35 minutter.",
+        "Kog risene, og server med saucen."
       ],
-      "niveau": "student",
+      "niveau": "familie",
       "ingredienser": [
         [
-          "tun",
-          4,
-          "dåse",
+          "kyllingelår",
+          1200,
+          "g",
           0,
           [
-            "N35"
+            "N64"
           ]
         ],
         [
-          "kartofler",
-          600,
+          "hakkede tomater",
+          2,
+          "dåse",
+          0,
+          [
+            "N53"
+          ]
+        ],
+        [
+          "oliven",
+          80,
           "g",
           0,
           []
         ],
         [
-          "æg",
-          4,
-          "stk",
-          0,
-          [
-            "N75"
-          ]
-        ],
-        [
-          "kikærter",
-          1,
-          "dåse",
-          0,
-          [
-            "N6"
-          ]
-        ],
-        [
-          "agurk",
-          1,
-          "stk",
-          0,
-          [
-            "N1"
-          ]
-        ],
-        [
-          "cherrytomater",
-          250,
+          "ris",
+          300,
           "g",
-          0,
-          [
-            "N6"
-          ]
-        ],
-        [
-          "baguette",
-          1,
-          "stk",
           0,
           []
         ],
         [
-          "citron",
-          1,
+          "løg",
+          2,
           "stk",
           0,
           [
-            "N145"
+            "N55"
           ]
+        ],
+        [
+          "hvidløg",
+          2,
+          "fed",
+          0,
+          []
+        ],
+        [
+          "oregano",
+          1,
+          "tsk",
+          1,
+          []
         ],
         [
           "olie",
@@ -2169,9 +2153,7 @@
           1,
           "stk",
           0,
-          [
-            "N145"
-          ]
+          []
         ],
         [
           "salt og peber",
@@ -2264,44 +2246,118 @@
       "auto": true
     },
     {
-      "navn": "Kyllinggryde med oliven og tomat",
-      "beskrivelse": "Møre kyllingelår i tomatsauce med oliven og hvidløg – serveres med ris.",
+      "navn": "Kyllingespyd i pita med tzatziki",
+      "beskrivelse": "Kyllingespyd i varmt pitabrød med grønt og tzatziki.",
       "kategori": "kylling",
       "koekken": "middelhav",
-      "tid_minutter": 50,
+      "tid_minutter": 25,
       "spis_tidligt": false,
       "fremgangsmaade": [
-        "Brun kyllingelårene i olie, og tag dem op.",
-        "Svits løg og hvidløg, tilsæt tomater, oregano og oliven, og læg lårene tilbage.",
-        "Lad gryden simre under låg i 35 minutter.",
-        "Kog risene, og server med saucen."
+        "Steg spyddene i 1 spsk olie ved middel varme i 12-15 minutter, og vend dem undervejs, til kødet er helt gennemstegt. Tag kødet af spyddene.",
+        "Riv agurken, og pres væden ud. Rør skyr med agurk, hvidløg, salt og peber til tzatziki.",
+        "Varm pitabrødene, og fyld dem med kød, tomat og tzatziki."
       ],
       "niveau": "familie",
       "ingredienser": [
         [
-          "kyllingelår",
-          1200,
+          "kyllingespyd",
+          600,
           "g",
           0,
           [
-            "N64"
+            "N91"
           ]
         ],
         [
-          "hakkede tomater",
+          "pitabrød",
+          8,
+          "stk",
+          0,
+          [
+            "N51"
+          ]
+        ],
+        [
+          "skyr",
+          250,
+          "g",
+          0,
+          []
+        ],
+        [
+          "agurk",
+          1,
+          "stk",
+          0,
+          [
+            "N1"
+          ]
+        ],
+        [
+          "tomater",
+          2,
+          "stk",
+          0,
+          [
+            "N6"
+          ]
+        ],
+        [
+          "hvidløg",
+          2,
+          "fed",
+          0,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Kikærtecurry med spinat og ris",
+      "beskrivelse": "Cremet curry af kikærter, spinat og kokosmælk – mættende og billig.",
+      "kategori": "vegetar",
+      "koekken": "vegetar",
+      "tid_minutter": 30,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Kog risene. Svits hakket løg og hvidløg med karry i olie.",
+        "Tilsæt tomater, kokosmælk og afdryppede kikærter, og lad det simre i 10 minutter.",
+        "Vend spinaten i, til den falder sammen, og smag til med salt.",
+        "Server med ris."
+      ],
+      "niveau": "student",
+      "ingredienser": [
+        [
+          "kikærter",
           2,
           "dåse",
           0,
           [
-            "N53"
+            "N6"
           ]
         ],
         [
-          "oliven",
-          80,
-          "g",
+          "kokosmælk",
+          400,
+          "ml",
           0,
-          []
+          [
+            "N46"
+          ]
         ],
         [
           "ris",
@@ -2311,8 +2367,24 @@
           []
         ],
         [
+          "frisk spinat",
+          200,
+          "g",
+          0,
+          []
+        ],
+        [
+          "hakkede tomater",
+          1,
+          "dåse",
+          0,
+          [
+            "N53"
+          ]
+        ],
+        [
           "løg",
-          2,
+          1,
           "stk",
           0,
           [
@@ -2327,9 +2399,9 @@
           []
         ],
         [
-          "oregano",
-          1,
-          "tsk",
+          "karry",
+          2,
+          "spsk",
           1,
           []
         ],
@@ -2351,177 +2423,80 @@
       "auto": true
     },
     {
-      "navn": "Ovnbagt græskar med feta og couscous",
-      "beskrivelse": "Sødt bagt græskar med salt feta, rødløg og citronet couscous.",
-      "kategori": "vegetar",
-      "koekken": "vegetar",
-      "tid_minutter": 45,
+      "navn": "Gule ærter med flæsk og pølse",
+      "beskrivelse": "Gammeldags gule ærter med flæsk – vinterens hyggeligste ret.",
+      "kategori": "svin",
+      "koekken": "dansk",
+      "tid_minutter": 90,
       "spis_tidligt": false,
       "fremgangsmaade": [
-        "Tænd ovnen på 200 °C. Skær græskarret i både (skrællen kan spises), vend med olie, honning, spidskommen og salt, og bag i 30 minutter.",
-        "Overhæld couscous med kogende vand (samme mængde), og lad den trække 5 minutter. Vend med citronsaft og olie.",
-        "Anret couscous med græskar, tynde ringe af rødløg og smuldret feta."
+        "Udblød de gule ærter i koldt vand natten over (ca. 10 timer), og si vandet fra.",
+        "Kog ærterne med flæsket i ca. 1,5 liter frisk vand under låg i 1 time, til ærterne er møre. Skum af, og rør jævnligt, så det ikke brænder på.",
+        "Tag flæsket op, og skær det i skiver. Tilsæt gulerødder, selleri og løg i tern, og kog 20 minutter.",
+        "Varm pølserne i suppen de sidste 10 minutter. Smag til med salt og peber.",
+        "Server suppen med flæsk, pølser og sennep."
       ],
       "niveau": "familie",
       "ingredienser": [
         [
-          "græskar (hokkaido)",
-          1,
-          "stk",
+          "flæsk i skiver",
+          400,
+          "g",
           0,
           [
-            "N56"
+            "N59"
           ]
         ],
         [
-          "feta",
-          150,
+          "gule ærter",
+          400,
           "g",
           0,
           []
         ],
         [
-          "couscous",
-          250,
-          "g",
-          0,
-          []
-        ],
-        [
-          "citron",
-          1,
-          "stk",
-          0,
-          [
-            "N145"
-          ]
-        ],
-        [
-          "rødløg",
-          1,
-          "stk",
-          0,
-          []
-        ],
-        [
-          "honning",
-          1,
-          "spsk",
-          1,
-          []
-        ],
-        [
-          "spidskommen",
-          1,
-          "tsk",
-          1,
-          []
-        ],
-        [
-          "olie",
-          1,
-          "spsk",
-          1,
-          []
-        ],
-        [
-          "salt og peber",
-          0,
-          "efter smag",
-          1,
-          []
-        ]
-      ],
-      "auto": true
-    },
-    {
-      "navn": "Tunfrikadeller med kartofler og skyrdressing",
-      "beskrivelse": "Hurtige frikadeller af dåsetun med frisk skyrdressing.",
-      "kategori": "fisk",
-      "koekken": "dansk",
-      "tid_minutter": 35,
-      "spis_tidligt": false,
-      "fremgangsmaade": [
-        "Kog kartoflerne i letsaltet vand i ca. 20 minutter.",
-        "Hæld vandet fra tunen, og tryk den godt tør. Bland tun, æg, rasp, løgpulver, salt og peber til en fars. Lad den hvile 5 minutter, og form frikadeller.",
-        "Steg dem i smør ved middel varme 3-4 minutter på hver side, til de er gyldne og faste.",
-        "Rør skyr med citronsaft og salt, og server."
-      ],
-      "niveau": "student",
-      "ingredienser": [
-        [
-          "tun i vand",
+          "gulerødder",
           3,
-          "dåse",
-          0,
-          [
-            "N35"
-          ]
-        ],
-        [
-          "kartofler",
-          800,
-          "g",
+          "stk",
           0,
           []
         ],
         [
-          "æg",
+          "selleri",
           2,
           "stk",
           0,
-          [
-            "N75"
-          ]
-        ],
-        [
-          "rasp",
-          4,
-          "spsk",
-          1,
           []
         ],
         [
-          "skyr",
-          200,
-          "g",
-          0,
-          []
-        ],
-        [
-          "citron",
+          "løg",
           1,
           "stk",
           0,
           [
-            "N145"
+            "N55"
           ]
         ],
         [
-          "smør",
-          30,
+          "pølser",
+          300,
           "g",
           0,
+          [
+            "N87"
+          ]
+        ],
+        [
+          "sennep",
+          2,
+          "spsk",
+          1,
           []
         ],
         [
           "salt og peber",
           0,
           "efter smag",
-          1,
-          []
-        ],
-        [
-          "løgpulver",
-          1,
-          "tsk",
-          1,
-          []
-        ],
-        [
-          "peber",
-          0.5,
-          "tsk",
           1,
           []
         ]
@@ -2792,23 +2767,22 @@
       "auto": true
     },
     {
-      "navn": "Skyrmarineret kylling med agurkesalat",
-      "beskrivelse": "Mør kylling, marineret i skyr og hvidløg, med frisk agurkesalat og pitabrød.",
+      "navn": "Kylling shawarma-wraps med agurkesalat",
+      "beskrivelse": "Krydret kylling i wraps med yoghurtsauce og frisk agurkesalat.",
       "kategori": "kylling",
       "koekken": "middelhav",
-      "tid_minutter": 35,
+      "tid_minutter": 30,
       "spis_tidligt": false,
       "fremgangsmaade": [
-        "Rør halvdelen af skyren med hvidløg, citronsaft, salt og peber. Vend kyllingen i marinaden, og lad den stå 20 minutter.",
-        "Steg eller grill kyllingen i olie ved middelhøj varme, ca. 6-7 minutter på hver side, til den er gennemstegt (kernetemperatur 75 °C), og lad den hvile 3 minutter, inden den skæres i skiver.",
-        "Hak agurk og tomater, og rør dem med resten af skyren og lidt salt til en salat.",
-        "Varm pitabrødene, og server med kylling og salat."
+        "Vend kyllingestrimler i olie, spidskommen, paprika og salt, og steg dem gennemstegte.",
+        "Rør yoghurt med knust hvidløg og salt.",
+        "Skær agurk i tern. Varm wraps, og fyld med kylling, agurk og yoghurtsauce."
       ],
-      "niveau": "familie",
+      "niveau": "student",
       "ingredienser": [
         [
           "kyllingebryst",
-          700,
+          600,
           "g",
           0,
           [
@@ -2816,11 +2790,13 @@
           ]
         ],
         [
-          "skyr",
-          250,
-          "g",
+          "wraps",
+          8,
+          "stk",
           0,
-          []
+          [
+            "N28"
+          ]
         ],
         [
           "agurk",
@@ -2832,12 +2808,192 @@
           ]
         ],
         [
-          "pitabrød",
+          "yoghurt naturel",
+          200,
+          "g",
+          0,
+          []
+        ],
+        [
+          "hvidløg",
+          2,
+          "fed",
+          0,
+          []
+        ],
+        [
+          "spidskommen",
+          2,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "paprika",
+          2,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Bagt æggekage med spinat, peberfrugt og ost",
+      "beskrivelse": "Luftig æggekage fra ovnen med grønt og ost – god varm og kold.",
+      "kategori": "vegetar",
+      "koekken": "vegetar",
+      "tid_minutter": 55,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Tænd ovnen på 180 °C. Kog kartoflerne, og skær dem i skiver. Steg dem med løg og peberfrugt i olie.",
+        "Pisk æg med mælk, salt og peber. Vend spinat og halvdelen af osten i.",
+        "Fordel kartofler og grønt i et smurt fad, hæld ægblandingen over, og drys med resten af osten.",
+        "Bag i 25-30 minutter, til æggekagen er stivnet og gylden."
+      ],
+      "niveau": "student",
+      "ingredienser": [
+        [
+          "æg",
+          8,
+          "stk",
+          0,
+          [
+            "N75"
+          ]
+        ],
+        [
+          "frisk spinat",
+          150,
+          "g",
+          0,
+          []
+        ],
+        [
+          "peberfrugt",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "revet ost",
+          150,
+          "g",
+          0,
+          []
+        ],
+        [
+          "kartofler",
+          400,
+          "g",
+          0,
+          []
+        ],
+        [
+          "mælk",
+          150,
+          "ml",
+          0,
+          []
+        ],
+        [
+          "løg",
+          1,
+          "stk",
+          0,
+          [
+            "N55"
+          ]
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Tunsalat med æg og kikærter",
+      "beskrivelse": "Mættende salat med tun, kogte æg, kikærter og agurk, serveret med lune kogte kartofler.",
+      "kategori": "fisk",
+      "koekken": "middelhav",
+      "tid_minutter": 30,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Kog kartoflerne møre i letsaltet vand (15-20 minutter), og hårdkog æggene i 9 minutter. Skær æg og kartofler i både.",
+        "Skyl kikærterne, og skær agurk og tomater i stykker.",
+        "Vend tun, kikærter, grønt og æg med olie, citronsaft, salt og peber.",
+        "Skær baguetten i skiver, og rist dem i ovnen ved 200 grader i 5-6 minutter, til de er gyldne (eller i brødristeren).",
+        "Server salaten med de lune kartofler og den ristede baguette."
+      ],
+      "niveau": "student",
+      "ingredienser": [
+        [
+          "tun",
+          4,
+          "dåse",
+          0,
+          [
+            "N35"
+          ]
+        ],
+        [
+          "kartofler",
+          600,
+          "g",
+          0,
+          []
+        ],
+        [
+          "æg",
           4,
           "stk",
           0,
           [
-            "N51"
+            "N75"
+          ]
+        ],
+        [
+          "kikærter",
+          1,
+          "dåse",
+          0,
+          [
+            "N6"
+          ]
+        ],
+        [
+          "agurk",
+          1,
+          "stk",
+          0,
+          [
+            "N1"
           ]
         ],
         [
@@ -2850,115 +3006,17 @@
           ]
         ],
         [
+          "baguette",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
           "citron",
           1,
           "stk",
           0,
-          [
-            "N145"
-          ]
-        ],
-        [
-          "hvidløg",
-          2,
-          "fed",
-          0,
-          []
-        ],
-        [
-          "salt og peber",
-          0,
-          "efter smag",
-          1,
-          []
-        ],
-        [
-          "olie",
-          1,
-          "spsk",
-          1,
-          []
-        ]
-      ],
-      "auto": true
-    },
-    {
-      "navn": "Kikærtecurry med spinat og ris",
-      "beskrivelse": "Cremet curry af kikærter, spinat og kokosmælk – mættende og billig.",
-      "kategori": "vegetar",
-      "koekken": "vegetar",
-      "tid_minutter": 30,
-      "spis_tidligt": false,
-      "fremgangsmaade": [
-        "Kog risene. Svits hakket løg og hvidløg med karry i olie.",
-        "Tilsæt tomater, kokosmælk og afdryppede kikærter, og lad det simre i 10 minutter.",
-        "Vend spinaten i, til den falder sammen, og smag til med salt.",
-        "Server med ris."
-      ],
-      "niveau": "student",
-      "ingredienser": [
-        [
-          "kikærter",
-          2,
-          "dåse",
-          0,
-          [
-            "N6"
-          ]
-        ],
-        [
-          "kokosmælk",
-          400,
-          "ml",
-          0,
-          [
-            "N46"
-          ]
-        ],
-        [
-          "ris",
-          300,
-          "g",
-          0,
-          []
-        ],
-        [
-          "frisk spinat",
-          200,
-          "g",
-          0,
-          []
-        ],
-        [
-          "hakkede tomater",
-          1,
-          "dåse",
-          0,
-          [
-            "N53"
-          ]
-        ],
-        [
-          "løg",
-          1,
-          "stk",
-          0,
-          [
-            "N55"
-          ]
-        ],
-        [
-          "hvidløg",
-          2,
-          "fed",
-          0,
-          []
-        ],
-        [
-          "karry",
-          2,
-          "spsk",
-          1,
           []
         ],
         [
@@ -2972,87 +3030,6 @@
           "salt og peber",
           0,
           "efter smag",
-          1,
-          []
-        ]
-      ],
-      "auto": true
-    },
-    {
-      "navn": "Kyllingespyd i pita med tzatziki",
-      "beskrivelse": "Kyllingespyd i varmt pitabrød med grønt og tzatziki.",
-      "kategori": "kylling",
-      "koekken": "middelhav",
-      "tid_minutter": 25,
-      "spis_tidligt": false,
-      "fremgangsmaade": [
-        "Steg spyddene i 1 spsk olie ved middel varme i 12-15 minutter, og vend dem undervejs, til kødet er helt gennemstegt. Tag kødet af spyddene.",
-        "Riv agurken, og pres væden ud. Rør skyr med agurk, hvidløg, salt og peber til tzatziki.",
-        "Varm pitabrødene, og fyld dem med kød, tomat og tzatziki."
-      ],
-      "niveau": "familie",
-      "ingredienser": [
-        [
-          "kyllingespyd",
-          600,
-          "g",
-          0,
-          [
-            "N91"
-          ]
-        ],
-        [
-          "pitabrød",
-          8,
-          "stk",
-          0,
-          [
-            "N51"
-          ]
-        ],
-        [
-          "skyr",
-          250,
-          "g",
-          0,
-          []
-        ],
-        [
-          "agurk",
-          1,
-          "stk",
-          0,
-          [
-            "N1"
-          ]
-        ],
-        [
-          "tomater",
-          2,
-          "stk",
-          0,
-          [
-            "N6"
-          ]
-        ],
-        [
-          "hvidløg",
-          2,
-          "fed",
-          0,
-          []
-        ],
-        [
-          "salt og peber",
-          0,
-          "efter smag",
-          1,
-          []
-        ],
-        [
-          "olie",
-          1,
-          "spsk",
           1,
           []
         ]
@@ -3079,7 +3056,7 @@
           "g",
           0,
           [
-            "N76"
+            "N78"
           ]
         ],
         [
@@ -3103,9 +3080,7 @@
           1,
           "stk",
           0,
-          [
-            "N145"
-          ]
+          []
         ],
         [
           "frisk spinat",
@@ -3176,9 +3151,7 @@
           1,
           "stk",
           0,
-          [
-            "N145"
-          ]
+          []
         ],
         [
           "hvidløg",
@@ -3197,461 +3170,6 @@
         [
           "olie",
           1,
-          "spsk",
-          1,
-          []
-        ],
-        [
-          "salt og peber",
-          0,
-          "efter smag",
-          1,
-          []
-        ]
-      ],
-      "auto": true
-    },
-    {
-      "navn": "Kokossuppe med rejer og nudler",
-      "beskrivelse": "Duftende suppe med kokosmælk, rejer, champignon og citron.",
-      "kategori": "fisk",
-      "koekken": "asiatisk",
-      "tid_minutter": 25,
-      "spis_tidligt": true,
-      "fremgangsmaade": [
-        "Kog 7 dl vand med bouillon, hvidløg og ingefær.",
-        "Tilsæt kokosmælk og champignon i skiver, og lad det simre i 5 minutter.",
-        "Kog nudlerne separat, og læg dem i dybe tallerkener.",
-        "Kom rejerne i suppen: kogte rejer varmes 1-2 minutter, rå rejer simres 2-3 minutter, til de er lyserøde og faste.",
-        "Smag til med citronsaft, soja, sukker og chili, og øs over nudlerne."
-      ],
-      "niveau": "familie",
-      "ingredienser": [
-        [
-          "rejer",
-          300,
-          "g",
-          0,
-          [
-            "N95"
-          ]
-        ],
-        [
-          "kokosmælk",
-          400,
-          "ml",
-          0,
-          [
-            "N46"
-          ]
-        ],
-        [
-          "nudler",
-          200,
-          "g",
-          0,
-          []
-        ],
-        [
-          "champignon",
-          200,
-          "g",
-          0,
-          []
-        ],
-        [
-          "citron",
-          1,
-          "stk",
-          0,
-          [
-            "N145"
-          ]
-        ],
-        [
-          "hvidløg",
-          2,
-          "fed",
-          0,
-          []
-        ],
-        [
-          "frisk ingefær",
-          20,
-          "g",
-          0,
-          []
-        ],
-        [
-          "hønsebouillon",
-          2,
-          "stk",
-          1,
-          []
-        ],
-        [
-          "chilisauce",
-          1,
-          "tsk",
-          1,
-          []
-        ],
-        [
-          "sojasauce",
-          1,
-          "spsk",
-          1,
-          []
-        ],
-        [
-          "sukker",
-          1,
-          "tsk",
-          1,
-          []
-        ]
-      ],
-      "auto": true
-    },
-    {
-      "navn": "Kyllingespyd med ris og agurkesalat",
-      "beskrivelse": "Grillede kyllingespyd med ris og kølig agurkesalat med skyr.",
-      "kategori": "kylling",
-      "koekken": "middelhav",
-      "tid_minutter": 30,
-      "spis_tidligt": false,
-      "fremgangsmaade": [
-        "Steg eller grill spyddene gennemstegte, ca. 12-15 minutter.",
-        "Kog ris. Rør agurk i tern med skyr, citronsaft og salt.",
-        "Server spyd med ris og agurkesalat."
-      ],
-      "niveau": "familie",
-      "ingredienser": [
-        [
-          "kyllingespyd",
-          600,
-          "g",
-          0,
-          [
-            "N91"
-          ]
-        ],
-        [
-          "ris",
-          300,
-          "g",
-          0,
-          []
-        ],
-        [
-          "agurk",
-          1,
-          "stk",
-          0,
-          [
-            "N1"
-          ]
-        ],
-        [
-          "skyr",
-          200,
-          "g",
-          0,
-          []
-        ],
-        [
-          "citron",
-          1,
-          "stk",
-          0,
-          [
-            "N145"
-          ]
-        ],
-        [
-          "salt og peber",
-          0,
-          "efter smag",
-          1,
-          []
-        ]
-      ],
-      "auto": true
-    },
-    {
-      "navn": "Kartoffelsalat med røget laks og æg",
-      "beskrivelse": "Lun kartoffelsalat med røget laks, æg og dild.",
-      "kategori": "fisk",
-      "koekken": "dansk",
-      "tid_minutter": 30,
-      "spis_tidligt": false,
-      "fremgangsmaade": [
-        "Kog kartoflerne, og skær dem i tern. Hårdkog æggene.",
-        "Rør creme fraiche med dild, citronsaft, salt og peber.",
-        "Vend kartoflerne med dressingen, og læg laks og æg i både ovenpå.",
-        "Server med baguette i skiver, ristet i ovnen eller brødristeren."
-      ],
-      "niveau": "familie",
-      "ingredienser": [
-        [
-          "røget laks",
-          250,
-          "g",
-          0,
-          [
-            "N78"
-          ]
-        ],
-        [
-          "kartofler",
-          800,
-          "g",
-          0,
-          []
-        ],
-        [
-          "æg",
-          4,
-          "stk",
-          0,
-          [
-            "N75"
-          ]
-        ],
-        [
-          "creme fraiche",
-          200,
-          "g",
-          0,
-          []
-        ],
-        [
-          "dild",
-          1,
-          "bundt",
-          0,
-          []
-        ],
-        [
-          "citron",
-          1,
-          "stk",
-          0,
-          [
-            "N145"
-          ]
-        ],
-        [
-          "baguette",
-          1,
-          "stk",
-          0,
-          []
-        ],
-        [
-          "salt og peber",
-          0,
-          "efter smag",
-          1,
-          []
-        ],
-        [
-          "sort peber",
-          1,
-          "tsk",
-          1,
-          []
-        ]
-      ],
-      "auto": true
-    },
-    {
-      "navn": "Shawarma-kyllingelår med gule ris og tomat-agurksalat",
-      "beskrivelse": "Ovnstegte kyllingelår i shawarma-krydderier med gyldne ris, frisk salat og kold hvidløgsdressing.",
-      "kategori": "kylling",
-      "koekken": "middelhav",
-      "tid_minutter": 55,
-      "spis_tidligt": false,
-      "fremgangsmaade": [
-        "Tænd ovnen på 200 grader. Vend kyllingelårene med paprika, spidskommen, 2 spsk olie, saften fra en halv citron og 1 tsk salt.",
-        "Læg dem i et fad med skindsiden op, og steg dem i 40-45 minutter, til skindet er sprødt og kødet er gennemstegt (saften skal være klar, ikke rosa).",
-        "Kog risene efter anvisningen på posen med gurkemeje og lidt salt i vandet, så de bliver gule.",
-        "Skær tomater og agurk i tern og rødløget i tynde skiver. Vend dem med resten af citronsaften, 1 spsk olie og salt.",
-        "Rør yoghurt med knust hvidløg og lidt salt. Server kyllingen på de gule ris med salat og dressing."
-      ],
-      "niveau": "familie",
-      "ingredienser": [
-        [
-          "kyllingelår",
-          1000,
-          "g",
-          0,
-          [
-            "N64"
-          ]
-        ],
-        [
-          "ris",
-          300,
-          "g",
-          0,
-          []
-        ],
-        [
-          "tomater",
-          4,
-          "stk",
-          0,
-          [
-            "N6"
-          ]
-        ],
-        [
-          "agurk",
-          1,
-          "stk",
-          0,
-          [
-            "N1"
-          ]
-        ],
-        [
-          "yoghurt naturel",
-          200,
-          "g",
-          0,
-          []
-        ],
-        [
-          "rødløg",
-          1,
-          "stk",
-          0,
-          [
-            "N55"
-          ]
-        ],
-        [
-          "hvidløg",
-          2,
-          "fed",
-          0,
-          []
-        ],
-        [
-          "citron",
-          1,
-          "stk",
-          0,
-          [
-            "N145"
-          ]
-        ],
-        [
-          "paprika",
-          2,
-          "tsk",
-          1,
-          []
-        ],
-        [
-          "spidskommen",
-          2,
-          "tsk",
-          1,
-          []
-        ],
-        [
-          "gurkemeje",
-          1,
-          "tsk",
-          1,
-          []
-        ],
-        [
-          "olie",
-          1,
-          "spsk",
-          1,
-          []
-        ],
-        [
-          "salt og peber",
-          0,
-          "efter smag",
-          1,
-          []
-        ]
-      ],
-      "auto": true
-    },
-    {
-      "navn": "Gule ærter med flæsk og pølse",
-      "beskrivelse": "Gammeldags gule ærter med flæsk – vinterens hyggeligste ret.",
-      "kategori": "svin",
-      "koekken": "dansk",
-      "tid_minutter": 90,
-      "spis_tidligt": false,
-      "fremgangsmaade": [
-        "Udblød de gule ærter i koldt vand natten over (ca. 10 timer), og si vandet fra.",
-        "Kog ærterne med flæsket i ca. 1,5 liter frisk vand under låg i 1 time, til ærterne er møre. Skum af, og rør jævnligt, så det ikke brænder på.",
-        "Tag flæsket op, og skær det i skiver. Tilsæt gulerødder, selleri og løg i tern, og kog 20 minutter.",
-        "Varm pølserne i suppen de sidste 10 minutter. Smag til med salt og peber.",
-        "Server suppen med flæsk, pølser og sennep."
-      ],
-      "niveau": "familie",
-      "ingredienser": [
-        [
-          "flæsk i skiver",
-          400,
-          "g",
-          0,
-          [
-            "N59"
-          ]
-        ],
-        [
-          "gule ærter",
-          400,
-          "g",
-          0,
-          []
-        ],
-        [
-          "gulerødder",
-          3,
-          "stk",
-          0,
-          []
-        ],
-        [
-          "selleri",
-          2,
-          "stk",
-          0,
-          []
-        ],
-        [
-          "løg",
-          1,
-          "stk",
-          0,
-          [
-            "N55"
-          ]
-        ],
-        [
-          "pølser",
-          300,
-          "g",
-          0,
-          [
-            "N87"
-          ]
-        ],
-        [
-          "sennep",
-          2,
           "spsk",
           1,
           []
@@ -3933,71 +3451,359 @@
       "auto": true
     },
     {
-      "navn": "Mac and cheese med bacon",
-      "beskrivelse": "Pasta i cremet ostesauce med sprød bacon – nem og mættende.",
-      "kategori": "svin",
-      "koekken": "amerikansk",
-      "tid_minutter": 30,
-      "spis_tidligt": false,
+      "navn": "Kokossuppe med rejer og nudler",
+      "beskrivelse": "Duftende suppe med kokosmælk, rejer, champignon og citron.",
+      "kategori": "fisk",
+      "koekken": "asiatisk",
+      "tid_minutter": 25,
+      "spis_tidligt": true,
       "fremgangsmaade": [
-        "Kog pastaen. Kom broccoli i buketter i gryden de sidste 3 minutter.",
-        "Smelt smør, rør mel i, og spæd med mælk til en jævn sauce. Rør osten i, til den er smeltet.",
-        "Steg bacon sprødt.",
-        "Vend pasta og broccoli i saucen, og top med bacon. Bag evt. 10 minutter ved 200 °C for en gylden top."
+        "Kog 7 dl vand med bouillon, hvidløg og ingefær.",
+        "Tilsæt kokosmælk og champignon i skiver, og lad det simre i 5 minutter.",
+        "Kog nudlerne separat, og læg dem i dybe tallerkener.",
+        "Kom rejerne i suppen: kogte rejer varmes 1-2 minutter, rå rejer simres 2-3 minutter, til de er lyserøde og faste.",
+        "Smag til med citronsaft, soja, sukker og chili, og øs over nudlerne."
       ],
-      "niveau": "student",
+      "niveau": "familie",
       "ingredienser": [
         [
-          "bacon i tern",
-          200,
+          "rejer",
+          300,
           "g",
           0,
           [
-            "N89"
+            "N95"
           ]
         ],
         [
-          "pasta",
+          "kokosmælk",
           400,
-          "g",
-          0,
-          [
-            "N99"
-          ]
-        ],
-        [
-          "revet ost",
-          200,
-          "g",
-          0,
-          []
-        ],
-        [
-          "mælk",
-          500,
           "ml",
           0,
-          []
+          [
+            "N46"
+          ]
         ],
         [
-          "smør",
-          40,
+          "nudler",
+          200,
           "g",
           0,
           []
         ],
         [
-          "hvedemel",
-          40,
+          "champignon",
+          200,
           "g",
-          1,
+          0,
           []
         ],
         [
-          "broccoli",
+          "citron",
           1,
           "stk",
           0,
+          []
+        ],
+        [
+          "hvidløg",
+          2,
+          "fed",
+          0,
+          []
+        ],
+        [
+          "frisk ingefær",
+          20,
+          "g",
+          0,
+          []
+        ],
+        [
+          "hønsebouillon",
+          2,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "chilisauce",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "sojasauce",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "sukker",
+          1,
+          "tsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Kyllingespyd med ris og agurkesalat",
+      "beskrivelse": "Grillede kyllingespyd med ris og kølig agurkesalat med skyr.",
+      "kategori": "kylling",
+      "koekken": "middelhav",
+      "tid_minutter": 30,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Steg eller grill spyddene gennemstegte, ca. 12-15 minutter.",
+        "Kog ris. Rør agurk i tern med skyr, citronsaft og salt.",
+        "Server spyd med ris og agurkesalat."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "kyllingespyd",
+          600,
+          "g",
+          0,
+          [
+            "N91"
+          ]
+        ],
+        [
+          "ris",
+          300,
+          "g",
+          0,
+          []
+        ],
+        [
+          "agurk",
+          1,
+          "stk",
+          0,
+          [
+            "N1"
+          ]
+        ],
+        [
+          "skyr",
+          200,
+          "g",
+          0,
+          []
+        ],
+        [
+          "citron",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Kartoffelsalat med røget laks og æg",
+      "beskrivelse": "Lun kartoffelsalat med røget laks, æg og dild.",
+      "kategori": "fisk",
+      "koekken": "dansk",
+      "tid_minutter": 30,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Kog kartoflerne, og skær dem i tern. Hårdkog æggene.",
+        "Rør creme fraiche med dild, citronsaft, salt og peber.",
+        "Vend kartoflerne med dressingen, og læg laks og æg i både ovenpå.",
+        "Server med baguette i skiver, ristet i ovnen eller brødristeren."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "røget laks",
+          250,
+          "g",
+          0,
+          [
+            "N76"
+          ]
+        ],
+        [
+          "kartofler",
+          800,
+          "g",
+          0,
+          []
+        ],
+        [
+          "æg",
+          4,
+          "stk",
+          0,
+          [
+            "N75"
+          ]
+        ],
+        [
+          "creme fraiche",
+          200,
+          "g",
+          0,
+          []
+        ],
+        [
+          "dild",
+          1,
+          "bundt",
+          0,
+          []
+        ],
+        [
+          "citron",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "baguette",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "sort peber",
+          1,
+          "tsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Shawarma-kyllingelår med gule ris og tomat-agurksalat",
+      "beskrivelse": "Ovnstegte kyllingelår i shawarma-krydderier med gyldne ris, frisk salat og kold hvidløgsdressing.",
+      "kategori": "kylling",
+      "koekken": "middelhav",
+      "tid_minutter": 55,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Tænd ovnen på 200 grader. Vend kyllingelårene med paprika, spidskommen, 2 spsk olie, saften fra en halv citron og 1 tsk salt.",
+        "Læg dem i et fad med skindsiden op, og steg dem i 40-45 minutter, til skindet er sprødt og kødet er gennemstegt (saften skal være klar, ikke rosa).",
+        "Kog risene efter anvisningen på posen med gurkemeje og lidt salt i vandet, så de bliver gule.",
+        "Skær tomater og agurk i tern og rødløget i tynde skiver. Vend dem med resten af citronsaften, 1 spsk olie og salt.",
+        "Rør yoghurt med knust hvidløg og lidt salt. Server kyllingen på de gule ris med salat og dressing."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "kyllingelår",
+          1000,
+          "g",
+          0,
+          [
+            "N64"
+          ]
+        ],
+        [
+          "ris",
+          300,
+          "g",
+          0,
+          []
+        ],
+        [
+          "tomater",
+          4,
+          "stk",
+          0,
+          [
+            "N6"
+          ]
+        ],
+        [
+          "agurk",
+          1,
+          "stk",
+          0,
+          [
+            "N1"
+          ]
+        ],
+        [
+          "yoghurt naturel",
+          200,
+          "g",
+          0,
+          []
+        ],
+        [
+          "rødløg",
+          1,
+          "stk",
+          0,
+          [
+            "N55"
+          ]
+        ],
+        [
+          "hvidløg",
+          2,
+          "fed",
+          0,
+          []
+        ],
+        [
+          "citron",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "paprika",
+          2,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "spidskommen",
+          2,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "gurkemeje",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
           []
         ],
         [
@@ -4082,6 +3888,160 @@
           "sort peber",
           1,
           "tsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Mac and cheese med bacon",
+      "beskrivelse": "Pasta i cremet ostesauce med sprød bacon – nem og mættende.",
+      "kategori": "svin",
+      "koekken": "amerikansk",
+      "tid_minutter": 30,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Kog pastaen. Kom broccoli i buketter i gryden de sidste 3 minutter.",
+        "Smelt smør, rør mel i, og spæd med mælk til en jævn sauce. Rør osten i, til den er smeltet.",
+        "Steg bacon sprødt.",
+        "Vend pasta og broccoli i saucen, og top med bacon. Bag evt. 10 minutter ved 200 °C for en gylden top."
+      ],
+      "niveau": "student",
+      "ingredienser": [
+        [
+          "bacon i tern",
+          200,
+          "g",
+          0,
+          [
+            "N89"
+          ]
+        ],
+        [
+          "pasta",
+          400,
+          "g",
+          0,
+          [
+            "N99"
+          ]
+        ],
+        [
+          "revet ost",
+          200,
+          "g",
+          0,
+          []
+        ],
+        [
+          "mælk",
+          500,
+          "ml",
+          0,
+          []
+        ],
+        [
+          "smør",
+          40,
+          "g",
+          0,
+          []
+        ],
+        [
+          "hvedemel",
+          40,
+          "g",
+          1,
+          []
+        ],
+        [
+          "broccoli",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Ovnbagte kyllingelår med rodfrugter",
+      "beskrivelse": "Sprøde kyllingelår bagt på bund af rodfrugter – alt i ét fad.",
+      "kategori": "kylling",
+      "koekken": "dansk",
+      "tid_minutter": 60,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Varm ovnen op til 200 grader. Skær rodfrugterne i både, og vend dem i olie, salt, timian og de let knuste hvidløgsfed med skindet på.",
+        "Læg kyllingelårene ovenpå, og drys dem med salt og peber.",
+        "Bag i 45-50 minutter, til kyllingen er gylden og gennemstegt (kernetemperatur mindst 75 °C, saften skal være klar).",
+        "Server direkte fra fadet."
+      ],
+      "niveau": "student",
+      "ingredienser": [
+        [
+          "kyllingelår",
+          1000,
+          "g",
+          0,
+          [
+            "N64"
+          ]
+        ],
+        [
+          "kartofler",
+          800,
+          "g",
+          0,
+          []
+        ],
+        [
+          "gulerødder",
+          3,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "pastinakker",
+          2,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "hvidløg",
+          3,
+          "fed",
+          0,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "timian",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
           1,
           []
         ]
@@ -4174,138 +4134,39 @@
       "auto": true
     },
     {
-      "navn": "Rejesalat med avocado og brød",
-      "beskrivelse": "Frisk salat med rejer, avocado og citron.",
-      "kategori": "fisk",
+      "navn": "Biksemad med spejlæg og rødbeder",
+      "beskrivelse": "Klassisk biksemad med stegte kartofler, pølser og spejlæg.",
+      "kategori": "svin",
       "koekken": "dansk",
-      "tid_minutter": 20,
+      "tid_minutter": 40,
       "spis_tidligt": false,
       "fremgangsmaade": [
-        "Rør creme fraiche med citronsaft, dild og salt til en dressing.",
-        "Skær avocado i tern, og vend den med rejerne og dressingen.",
-        "Skær baguetten i skiver, og rist dem i ovnen ved 200 grader i 5-6 minutter, til de er gyldne (eller i brødristeren).",
-        "Server salaten med den ristede baguette."
+        "Kog kartoflerne i ca. 15 minutter, og lad dem dampe af og køle lidt af (gerne dagen før). Skær dem i tern.",
+        "Skær pølserne i skiver, og steg dem i halvdelen af smørret i 5-6 minutter, til de er gennemstegte og gyldne. Tag dem op.",
+        "Steg hakket løg og kartoffeltern i resten af smørret i 10-12 minutter, til de er gyldne. Vend pølserne i, og smag til med salt og peber.",
+        "Steg spejlæg, og server biksemaden med æg og rødbeder."
       ],
       "niveau": "student",
       "ingredienser": [
         [
-          "rejer",
+          "pølser",
           400,
           "g",
           0,
           [
-            "N79"
+            "N87"
           ]
-        ],
-        [
-          "avocado",
-          2,
-          "stk",
-          0,
-          []
-        ],
-        [
-          "baguette",
-          1,
-          "stk",
-          0,
-          []
-        ],
-        [
-          "citron",
-          1,
-          "stk",
-          0,
-          [
-            "N145"
-          ]
-        ],
-        [
-          "creme fraiche",
-          100,
-          "ml",
-          0,
-          []
-        ],
-        [
-          "dild",
-          1,
-          "bundt",
-          0,
-          []
-        ],
-        [
-          "salt og peber",
-          0,
-          "efter smag",
-          1,
-          []
-        ]
-      ],
-      "auto": true
-    },
-    {
-      "navn": "Bagt æggekage med spinat, peberfrugt og ost",
-      "beskrivelse": "Luftig æggekage fra ovnen med grønt og ost – god varm og kold.",
-      "kategori": "vegetar",
-      "koekken": "vegetar",
-      "tid_minutter": 55,
-      "spis_tidligt": false,
-      "fremgangsmaade": [
-        "Tænd ovnen på 180 °C. Kog kartoflerne, og skær dem i skiver. Steg dem med løg og peberfrugt i olie.",
-        "Pisk æg med mælk, salt og peber. Vend spinat og halvdelen af osten i.",
-        "Fordel kartofler og grønt i et smurt fad, hæld ægblandingen over, og drys med resten af osten.",
-        "Bag i 25-30 minutter, til æggekagen er stivnet og gylden."
-      ],
-      "niveau": "student",
-      "ingredienser": [
-        [
-          "æg",
-          8,
-          "stk",
-          0,
-          [
-            "N75"
-          ]
-        ],
-        [
-          "frisk spinat",
-          150,
-          "g",
-          0,
-          []
-        ],
-        [
-          "peberfrugt",
-          1,
-          "stk",
-          0,
-          []
-        ],
-        [
-          "revet ost",
-          150,
-          "g",
-          0,
-          []
         ],
         [
           "kartofler",
-          400,
+          800,
           "g",
-          0,
-          []
-        ],
-        [
-          "mælk",
-          150,
-          "ml",
           0,
           []
         ],
         [
           "løg",
-          1,
+          2,
           "stk",
           0,
           [
@@ -4313,16 +4174,39 @@
           ]
         ],
         [
-          "olie",
+          "æg",
+          4,
+          "stk",
+          0,
+          [
+            "N75"
+          ]
+        ],
+        [
+          "syltede rødbeder",
           1,
-          "spsk",
-          1,
+          "glas",
+          0,
+          []
+        ],
+        [
+          "smør",
+          30,
+          "g",
+          0,
           []
         ],
         [
           "salt og peber",
           0,
           "efter smag",
+          1,
+          []
+        ],
+        [
+          "sort peber",
+          1,
+          "tsk",
           1,
           []
         ]
@@ -4544,145 +4428,27 @@
       "auto": true
     },
     {
-      "navn": "Linsedhal med kokosmælk og ris",
-      "beskrivelse": "Cremet indisk linsegryde med kokosmælk, tomat og ingefær – vegetarisk og mættende.",
-      "kategori": "vegetar",
-      "koekken": "asiatisk",
-      "tid_minutter": 40,
+      "navn": "Tunfrikadeller med kartofler og skyrdressing",
+      "beskrivelse": "Hurtige frikadeller af dåsetun med frisk skyrdressing.",
+      "kategori": "fisk",
+      "koekken": "dansk",
+      "tid_minutter": 35,
       "spis_tidligt": false,
       "fremgangsmaade": [
-        "Skyl linserne. Svits hakket løg, hvidløg og ingefær i olie i en gryde i 4 minutter, og rør karry og gurkemeje i.",
-        "Tilsæt linser, hakkede tomater, kokosmælk og 4 dl vand. Kog op, og lad det simre under låg i 20-25 minutter, til linserne er helt møre. Rør jævnligt, og tilsæt lidt vand, hvis den bliver for tyk.",
-        "Kog risene efter anvisningen på posen.",
-        "Vend spinat i dhalen, til den falder sammen. Smag til med salt og citronsaft.",
-        "Server dhalen over ris."
+        "Kog kartoflerne i letsaltet vand i ca. 20 minutter.",
+        "Hæld vandet fra tunen, og tryk den godt tør. Bland tun, æg, rasp, løgpulver, salt og peber til en fars. Lad den hvile 5 minutter, og form frikadeller.",
+        "Steg dem i smør ved middel varme 3-4 minutter på hver side, til de er gyldne og faste.",
+        "Rør skyr med citronsaft og salt, og server."
       ],
       "niveau": "student",
       "ingredienser": [
         [
-          "røde linser",
-          300,
-          "g",
-          0,
-          []
-        ],
-        [
-          "kokosmælk",
-          400,
-          "ml",
-          0,
-          [
-            "N46"
-          ]
-        ],
-        [
-          "hakkede tomater",
-          1,
+          "tun i vand",
+          3,
           "dåse",
           0,
           [
-            "N53"
-          ]
-        ],
-        [
-          "ris",
-          280,
-          "g",
-          0,
-          []
-        ],
-        [
-          "løg",
-          1,
-          "stk",
-          0,
-          [
-            "N55"
-          ]
-        ],
-        [
-          "hvidløg",
-          2,
-          "fed",
-          0,
-          []
-        ],
-        [
-          "ingefær",
-          1,
-          "spsk",
-          1,
-          []
-        ],
-        [
-          "karry",
-          2,
-          "tsk",
-          1,
-          []
-        ],
-        [
-          "gurkemeje",
-          1,
-          "tsk",
-          1,
-          []
-        ],
-        [
-          "spinat",
-          150,
-          "g",
-          0,
-          []
-        ],
-        [
-          "citron",
-          1,
-          "stk",
-          0,
-          [
-            "N145"
-          ]
-        ],
-        [
-          "olie",
-          1,
-          "spsk",
-          1,
-          []
-        ],
-        [
-          "salt og peber",
-          0,
-          "efter smag",
-          1,
-          []
-        ]
-      ],
-      "auto": true
-    },
-    {
-      "navn": "Ovnbagte kyllingelår med rodfrugter",
-      "beskrivelse": "Sprøde kyllingelår bagt på bund af rodfrugter – alt i ét fad.",
-      "kategori": "kylling",
-      "koekken": "dansk",
-      "tid_minutter": 60,
-      "spis_tidligt": false,
-      "fremgangsmaade": [
-        "Varm ovnen op til 200 grader. Skær rodfrugterne i både, og vend dem i olie, salt, timian og de let knuste hvidløgsfed med skindet på.",
-        "Læg kyllingelårene ovenpå, og drys dem med salt og peber.",
-        "Bag i 45-50 minutter, til kyllingen er gylden og gennemstegt (kernetemperatur mindst 75 °C, saften skal være klar).",
-        "Server direkte fra fadet."
-      ],
-      "niveau": "student",
-      "ingredienser": [
-        [
-          "kyllingelår",
-          1000,
-          "g",
-          0,
-          [
-            "N64"
+            "N35"
           ]
         ],
         [
@@ -4693,6 +4459,99 @@
           []
         ],
         [
+          "æg",
+          2,
+          "stk",
+          0,
+          [
+            "N75"
+          ]
+        ],
+        [
+          "rasp",
+          4,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "skyr",
+          200,
+          "g",
+          0,
+          []
+        ],
+        [
+          "citron",
+          1,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "smør",
+          30,
+          "g",
+          0,
+          []
+        ],
+        [
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "løgpulver",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "peber",
+          0.5,
+          "tsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Minestrone med bønner og pasta",
+      "beskrivelse": "Tyk grøntsagssuppe med bønner og små pastaskeller.",
+      "kategori": "vegetar",
+      "koekken": "italiensk",
+      "tid_minutter": 40,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Steg gulerødder og selleri i tern i olie i 5 minutter. Tilsæt tomater, bouillon, oregano og 1 liter vand.",
+        "Kog i 20 minutter, og tilsæt bønner og pasta. Kog yderligere 8 minutter. Smag til med salt og peber.",
+        "Server med revet ost."
+      ],
+      "niveau": "student",
+      "ingredienser": [
+        [
+          "hakkede tomater",
+          2,
+          "dåse",
+          0,
+          [
+            "N53"
+          ]
+        ],
+        [
+          "kidneybønner",
+          1,
+          "dåse",
+          0,
+          [
+            "N6"
+          ]
+        ],
+        [
           "gulerødder",
           3,
           "stk",
@@ -4700,16 +4559,32 @@
           []
         ],
         [
-          "pastinakker",
+          "selleri",
           2,
           "stk",
           0,
           []
         ],
         [
-          "hvidløg",
-          3,
-          "fed",
+          "pasta",
+          150,
+          "g",
+          0,
+          [
+            "N99"
+          ]
+        ],
+        [
+          "bouillon",
+          1,
+          "stk",
+          1,
+          []
+        ],
+        [
+          "Grana Padano",
+          40,
+          "g",
           0,
           []
         ],
@@ -4721,9 +4596,85 @@
           []
         ],
         [
-          "timian",
+          "salt og peber",
+          0,
+          "efter smag",
+          1,
+          []
+        ],
+        [
+          "tørret oregano",
           1,
           "tsk",
+          1,
+          []
+        ]
+      ],
+      "auto": true
+    },
+    {
+      "navn": "Nakkesteaks med coleslaw og ovnkartofler",
+      "beskrivelse": "Saftige nakkesteaks med cremet coleslaw og krydrede ovnkartofler.",
+      "kategori": "svin",
+      "koekken": "amerikansk",
+      "tid_minutter": 45,
+      "spis_tidligt": false,
+      "fremgangsmaade": [
+        "Skær kartoflerne i både, vend dem med olie og paprika, og bag dem ved 220 grader i 35 minutter.",
+        "Riv kål og gulerødder, og vend dem med creme fraiche, 1 spsk eddike, 1 tsk sukker og salt til coleslaw. Lad den trække, mens resten laves.",
+        "Skær nakken i ca. 2 cm tykke steaks, krydr med salt og peber, og steg dem i 1 spsk olie ved middelhøj varme i 4-5 minutter på hver side, til de er gennemstegte.",
+        "Server steaks med coleslaw og kartofler."
+      ],
+      "niveau": "familie",
+      "ingredienser": [
+        [
+          "nakkefilet",
+          800,
+          "g",
+          0,
+          [
+            "N61"
+          ]
+        ],
+        [
+          "hvidkål",
+          400,
+          "g",
+          0,
+          []
+        ],
+        [
+          "gulerødder",
+          2,
+          "stk",
+          0,
+          []
+        ],
+        [
+          "creme fraiche",
+          100,
+          "g",
+          0,
+          []
+        ],
+        [
+          "kartofler",
+          1000,
+          "g",
+          0,
+          []
+        ],
+        [
+          "paprika",
+          1,
+          "tsk",
+          1,
+          []
+        ],
+        [
+          "olie",
+          1,
+          "spsk",
           1,
           []
         ],
@@ -4731,6 +4682,20 @@
           "salt og peber",
           0,
           "efter smag",
+          1,
+          []
+        ],
+        [
+          "eddike",
+          1,
+          "spsk",
+          1,
+          []
+        ],
+        [
+          "sukker",
+          1,
+          "tsk",
           1,
           []
         ]
