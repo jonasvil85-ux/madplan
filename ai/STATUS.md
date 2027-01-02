@@ -1,5 +1,21 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2027-01-02, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2027-01-02-lidl-en-vare.)
+- main 9636771 er GRØN: BESTÅET (0 fejl, 17 adv.), og regression er BESTÅET. HELBRED GRØN (07:23 UTC), og BROWSER GRØN. Den udgivne index.html, sw.js, retter.json og sitemap.xml har samme sha1 som main, så ef3c02c er udgivet uden fejl.
+- Intet er udgivet uden kontrol. Ingen tilbagerulning. Dagens H-pladser: 1 af 3 er brugt.
+
+**ai/2027-01-02-lidl-en-vare (fe074c9, klasse H) AFVIST – forsøg 3 af 3, indholdsfejl. PARKERET, og Ejeren har opgaven.**
+- `enVare()` samler flere ingrediensnavne med "og" på én linje, men antal og pris gælder stadig ét tilbud.
+- Rigtige data, set i Chromium:
+  - kvickly 2+2 giver "2 × Yoghurt naturel, skyr og græsk yoghurt". Det er 3 varer for 2 pakker, og yoghurt naturel er ikke i tilbuddet.
+  - 365 2+0 giver "2 × Hakket svinekød, hakket grise- og kalvekød og medister".
+  - spar 2+0 giver "Skyr og græsk yoghurt" for 1 pakke.
+- Facit viser det samme: kvickly "Rose hel kylling og kyllingebryst" (45 kr), men tilbuddet har ingen hel kylling. 365 "Bacon i tern og pølser" og bilka "Rose hel kylling og hakket kylling" er begge 1 pakke.
+- en_vare.js tjekker hverken antal eller, om varen findes i tilbudsteksten.
+- Ellers er alt BESTÅET: kontrol (0 fejl, 12 adv.), regression, en_vare på fixtur og rigtige data. Priser og linjetal er uændrede.
+- Se ai/rapporter/2027-01-02-kontrol.md, kørsel 2.
+- Ikke tjekket: rigtig telefon og revert-prøve (afvist).
+
 **Sidst kontrolleret: 2027-01-02, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2027-01-01-sitemap-lastmod.)
 - main e09bc5d før kørslen var GRØN: BESTÅET (0 fejl, 12 adv.), og regression, budget, sammenlign og sammenlign_browser er BESTÅET.
 - HELBRED GRØN (06:38 UTC), og BROWSER GRØN (2027-01-02). Den udgivne sw.js, index.html, sitemap.xml og retter.json har samme sha1 som main.
@@ -845,6 +861,7 @@ Bemærk: søgetesten (soeg_browser.js) kræver node-Playwright; uden den giver k
 - ai/2026-11-16-datafejl (4f2dd38, forsøg 1, klasse H; uændret også 2026-11-17 – intet nyt forsøg): før/efter-tal mangler ugepris og indkøbslinjer for de 9 butikker (H-punkt 2); dagens H-plads var brugt (H-punkt 5); accept (1) kun delvist (16 ty-advarsler tilbage). Bygget korrekt (kun tidsstempel ændres ved genbygning).
 
 ## Parkeret – Ejeren har dem (to forsøg brugt)
+- ai/2027-01-02-lidl-en-vare (fe074c9, forsøg 3 af 3, klasse H, [DATA] Lidl: én vare på listen): PARKERET 2027-01-02 kørsel 2 – indholdsfejl. "og"-linjer nævner flere varer end antallet dækker, og nogle varer er ikke i tilbuddet (kvickly skyr/yoghurt naturel, 365 medister, kvickly hel kylling). Afløser ai/2027-01-01-lidl-en-vare (forsøg 2) og ai/2026-12-31-lidl-en-vare (forsøg 1). Forslag: kun varer fra tilbudsteksten, én linje pr. del med eget antal, eller "eller" med en forklaring. Testen skal tjekke antal og tilbudstekst.
 - ai/2026-12-08-kost-trin1 (fa07db3, forsøg 7 på kostvalget, trin 1 "Uden svinekød", klasse H): AFVIST 2026-12-08 kørsel 2 – indholdsfejl, stadig parkeret. Gruppetilbud ("oksekød, hamburgerryg eller hel kylling") fjerner 89 retter uden svin, og gemte valgte retter med svin filtreres ikke ved genindlæsning (`start()`/`gendan()`). Ret: test kun den variant, retten bruger (`tilbudVariant`), og filtrér valgte i `start()`. Afløser ai/2026-12-07-ux.
 - ai/2026-12-07-ux (3fb4f44, forsøg 6 på kostvalget, klasse H): AFVIST 2026-12-07 kørsel 2 – indholdsfejl, parkeret igen. `steg` rammer avistekst ("stegte") og fjerner MENY-vegetarretter, "pulled pork" fanges ikke (rema-17), og en uge med to butikker får færre retter end puljen uden besked. Afløser ai/2026-12-06-ux og ai/2026-12-05-ux.
 - ai/2026-12-05-ux (03efc1a, forsøg 4 på kostvalget = Ejerens ekstra forsøg, klasse H): PARKERET 2026-12-05 kørsel 3. Indholdsfejl: "pepperoni" (og gyros, scampi, serrano) mangler i ordlisterne i kategorier.js. 365-13 "Pizza med pepperoni" bliver vist og foreslået under begge kostvalg, så snart tilbuddets tekst ikke tilfældigvis nævner "skinke". Privatlivet (egen nøgle madplan-kost, intet til Supabase, skyen ændrer aldrig valget) er bestået, og det samme gælder resten. Forslag til Ejeren: et forsøg 5 med kun ordlisterne udvidet og kost.js tjekket uden tilbudstekst. Det skal bygges oven på main efter pris-loft, med før/efter-tal fra live-data. Afløser ai/2026-12-04-ux.
