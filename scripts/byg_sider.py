@@ -3,9 +3,12 @@ oversigten /opskrifter/index.html og sitemap.xml.
 
 Siderne har billede, ingredienser til 4, trin, tid, næring og Recipe-struktureret data (schema.org). De indeholder bevidst ingen priser eller datoer,
 fordi tilbud skifter hver uge og siderne ellers ville blive forældede. Knappen fører til appen, hvor ugens tilbud står.
+Sitemapets <lastmod> og Recipe-feltet dateModified er sidens ægte ændringsdato: sider_datoer.json gemmer et fingeraftryk af hver sides indhold og
+den dato, det sidst ændrede sig (dagens dato kun når indholdet er nyt eller ændret). Den fil skal committes sammen med sitemap.xml.
 Kør EFTER byg_opskrifter.py:   python -I scripts/byg_sider.py
 """
-import html, json, os, re, shutil, sys
+import hashlib, html, json, os, re, shutil, sys
+from datetime import date
 
 sys.stdout.reconfigure(encoding='utf-8')
 ROD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -13,6 +16,33 @@ BASE = 'https://www.xn--mltidsjagten-tcb.dk'
 KOEKKEN = {'dansk': 'Dansk', 'italiensk': 'Italiensk', 'amerikansk': 'Amerikansk', 'asiatisk': 'Asiatisk', 'middelhav': 'Middelhav', 'vegetar': 'Vegetar'}
 NIVEAU = {'student': 'Nem hverdagsmad', 'familie': 'Familiemad', 'weekend': 'Weekendmad'}
 ENHEDER_FLERTAL = {'dåse': 'dåser', 'pakke': 'pakker', 'bundt': 'bundter', 'glas': 'glas'}
+
+
+DATOFIL = 'sider_datoer.json'
+
+
+def indholds_hash(*dele):
+    """Kort, stabil fingeraftryk af det, en side viser (bruges til ærlig lastmod)."""
+    b = json.dumps(dele, sort_keys=True, ensure_ascii=False).encode('utf-8')
+    return hashlib.sha256(b).hexdigest()[:16]
+
+
+def fil_hash(sti):
+    return hashlib.sha256(open(sti, 'rb').read().replace(b'\r\n', b'\n')).hexdigest()[:16]
+
+
+def opdater_datoer(nuvaerende):
+    """nuvaerende: {nøgle: hash}. Gemte datoer bevares, hvis indholdet er uændret; ellers sættes dagens dato.
+    Returnerer {nøgle: 'ÅÅÅÅ-MM-DD'} og skriver sider_datoer.json (kun nøgler, der findes nu)."""
+    sti = os.path.join(ROD, DATOFIL)
+    gammel = json.load(open(sti, encoding='utf-8')) if os.path.exists(sti) else {}
+    idag = date.today().isoformat()
+    ny = {}
+    for k, h in nuvaerende.items():
+        g = gammel.get(k)
+        ny[k] = {'hash': h, 'dato': g['dato'] if g and g.get('hash') == h else idag}
+    open(sti, 'w', encoding='utf-8', newline='\n').write(json.dumps(ny, sort_keys=True, ensure_ascii=False, indent=0) + '\n')
+    return {k: v['dato'] for k, v in ny.items()}
 
 
 def slug(navn):
@@ -162,6 +192,15 @@ def main():
     for mappe in ('opskrift', 'opskrifter'):
         shutil.rmtree(os.path.join(ROD, mappe), ignore_errors=True)
     sorteret = sorted(opskr, key=lambda o: o['navn'].lower())
+    hashes = {'/': fil_hash(os.path.join(ROD, 'index.html')), '/privatlivspolitik.html': fil_hash(os.path.join(ROD, 'privatlivspolitik.html'))}
+    for o in sorteret:
+        # kun det, siden viser (ikke tilbudskoblinger, som skifter hver uge)
+        hashes[f'/opskrift/{slugs[o["navn"]]}/'] = indholds_hash(
+            [o.get(f) for f in ('navn', 'beskrivelse', 'niveau', 'kategori', 'koekken', 'tid_minutter', 'fremgangsmaade', 'billede')],
+            [ingrediens(i) for i in o['ingredienser']], naering.get(o['id']))
+    datoer = opdater_datoer(hashes)
+    nyeste = max(datoer[k] for k in datoer if k.startswith('/opskrift/'))
+    datoer['/opskrifter/'] = nyeste
     urls = [BASE + '/', BASE + '/opskrifter/', BASE + '/privatlivspolitik.html']
     for o in sorteret:
         s = slugs[o['navn']]
@@ -178,7 +217,7 @@ def main():
         valgte = [lignende[(start + k) % len(lignende)] for k in range(min(4, len(lignende)))]
         ings = [ingrediens(i) for i in o['ingredienser']]
         beskr = lav_beskrivelse(o['beskrivelse'], o['tid_minutter'])
-        ld_recipe = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': o['navn'], 'description': o['beskrivelse'], 'inLanguage': 'da',
+        ld_recipe = {'@context': 'https://schema.org', '@type': 'Recipe', 'name': o['navn'], 'description': o['beskrivelse'], 'inLanguage': 'da', 'dateModified': datoer[kanon],
                      'author': {'@type': 'Organization', 'name': 'Måltidsjagten', 'url': BASE + '/'}, 'recipeYield': '4 portioner',
                      'totalTime': f"PT{o['tid_minutter']}M", 'recipeCategory': 'Aftensmad', 'recipeCuisine': koek,
                      'recipeIngredient': ings, 'recipeInstructions': [{'@type': 'HowToStep', 'text': t} for t in o['fremgangsmaade']]}
@@ -235,7 +274,7 @@ def main():
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for u in urls:
         fr = 'daily' if u.endswith('.dk/') else ('yearly' if 'privatliv' in u else 'monthly')
-        xml += f'  <url><loc>{u}</loc><changefreq>{fr}</changefreq></url>\n'
+        xml += f'  <url><loc>{u}</loc><lastmod>{datoer[u[len(BASE):]]}</lastmod><changefreq>{fr}</changefreq></url>\n'
     xml += '</urlset>\n'
     open(os.path.join(ROD, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(xml)
     print(f'{len(sorteret)} opskriftssider + oversigt, sitemap med {len(urls)} adresser')
