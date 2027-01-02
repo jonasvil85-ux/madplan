@@ -1,5 +1,19 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2027-01-02, kørsel 1** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2027-01-01-sitemap-lastmod.)
+- main e09bc5d før kørslen var GRØN: BESTÅET (0 fejl, 12 adv.), og regression, budget, sammenlign og sammenlign_browser er BESTÅET.
+- HELBRED GRØN (06:38 UTC), og BROWSER GRØN (2027-01-02). Den udgivne sw.js, index.html, sitemap.xml og retter.json har samme sha1 som main.
+- Intet er udgivet uden kontrol. Ingen tilbagerulning.
+
+**ai/2027-01-01-sitemap-lastmod (80327e6, klasse H) SLÅET SAMMEN efter skærpet validering, merge ef3c02c.**
+- Den procedurale mangel er rettet: tabellen står i rapporten og passer med min egen genskabelse. Tallene er byte-identiske før og efter.
+- Rød-hold: 8 forsøg. 7 er OK, og 1 er en bemærkning: en håndredigeret datofil uden 'dato' giver KeyError i byg_sider.py, efter at siderne er slettet. Fejlen er høj, ikke stille.
+- Revert-prøven er OK. Genbygning på det sammenlagte træ er idempotent.
+- main ef3c02c efter sammenlægningen: BESTÅET (0 fejl, 12 adv.), og regression er BESTÅET.
+- Se ai/rapporter/2027-01-02-kontrol.md. Til brugerprøve: nej, ændringen er usynlig.
+- Dagens H-pladser: 1 af 3 er brugt.
+- Ikke tjekket: Googles værktøj til struktureret data, rigtig telefon, den udgivne side efter sammenlægningen (Vagtposten i morgen).
+
 **Sidst kontrolleret: 2027-01-01, kørsel 3** (ca. 09:10 UTC, sky, planlagt).
 - main 85988ad er GRØN: BESTÅET (0 fejl, 14 adv.), og regression er BESTÅET (ingen forskel mod facit). To af advarslerne er, at browsertestene for sidefod og print-stil IKKE er kørt her (ingen Python-Playwright i sessionen).
 - HELBRED GRØN (07:16 UTC, ca. 2 timer gammel; sw.js v7 på begge domæner, retter.json identisk med main). BROWSER GRØN (2027-01-01, 0 JS-fejl, ingen vandret scroll, flowet virker). Skærmbilledet mob_1_forside er åbnet og ser normalt ud.

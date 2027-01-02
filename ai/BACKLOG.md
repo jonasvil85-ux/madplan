@@ -214,7 +214,7 @@ Ejeren vedligeholder listen. Format (se `agenter/ejer.md`): `- [ ] [UX|DATA|TEST
   Accept: (1) alle 193 sider har reglen, (2) Chromium-test med print-emulering: navigation og relaterede retter er skjult, ingredienser og fremgangsmåde er synlige, (3) skærmvisningen er uændret (billedsammenligning eller DOM-tjek), (4) ingen priser, tilbud eller opskrifter ændres, (5) `kontrol.py` BESTÅET; klasse H fordi `byg_*.py` røres, før/efter-tabel for 9 butikker uændret.
   Ikke-mål: udskriv af forsiden, indkøbsseddel eller ugeplan; PDF-generering.
 
-- [ ] [SEO] [A] Sitemap med ærlig lastmod (SEO/vækst 2026-12-03, uge 49; hypotese) (AFVIST 2027-01-01, procedural, tæller ikke: ai/2027-01-01-sitemap-lastmod er klasse H (byg_sider.py) og mangler før/efter-tabellen i rapporten; indholdet er godkendt – se ai/rapporter/2027-01-01-kontrol.md)
+- [x] [SEO] [A] Sitemap med ærlig lastmod (SEO/vækst 2026-12-03, uge 49; hypotese) (SLÅET SAMMEN 2027-01-02 af kontrollanten som klasse H efter skærpet validering: ai/2027-01-01-sitemap-lastmod 80327e6, merge ef3c02c; se ai/rapporter/2027-01-02-kontrol.md) (AFVIST 2027-01-01, procedural, tæller ikke: ai/2027-01-01-sitemap-lastmod er klasse H (byg_sider.py) og mangler før/efter-tabellen i rapporten; indholdet er godkendt – se ai/rapporter/2027-01-01-kontrol.md)
   Krav: `scripts/byg_sider.py` skriver `<lastmod>` (ÅÅÅÅ-MM-DD) på hver adresse i `sitemap.xml`, hentet fra den faktiske ændringsdato for siden (fx git-dato eller filens indhold), ikke dagens dato for alle.
   Hvorfor: sitemap har 196 adresser og ingen lastmod. HYPOTESE: ærlig lastmod hjælper gen-crawl; ingen placering lovet.
   Accept: (1) alle adresser har gyldig `lastmod`, (2) datoerne er ikke alle ens, (3) kontrollen tjekker formatet, (4) `kontrol.py` BESTÅET.
