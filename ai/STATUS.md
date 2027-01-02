@@ -1,5 +1,10 @@
 # Status for AI-holdet
 
+**Sidst kontrolleret: 2027-01-02, kørsel 3** (planlagt 09:00-kørsel i skyen, uden browser.)
+- main 2c191f4 er GRØN: BESTÅET (0 fejl, 14 adv.), og regression er BESTÅET (ingen forskel mod facit). HELBRED GRØN (07:34 UTC, under 8 timer gammel), og BROWSER GRØN (2027-01-02).
+- Ingen nye grene siden kørsel 2. ai/2027-01-02-lidl-en-vare er uændret (fe074c9) og forbliver parkeret hos Ejeren. Ingen sammenlægning, ingen tilbagerulning. Dagens H-pladser: 1 af 3 er brugt.
+- Ikke tjekket: den udgivne side direkte (skyen har ikke adgang; Vagtposten og Browser-QA er læst), rigtig telefon.
+
 **Sidst kontrolleret: 2027-01-02, kørsel 2** (GitHub Actions med Chromium, Python-Playwright og node 20; node-Playwright lå midlertidigt i /tmp, så alle browsertest er kørt. Udløst af push på ai/2027-01-02-lidl-en-vare.)
 - main 9636771 er GRØN: BESTÅET (0 fejl, 17 adv.), og regression er BESTÅET. HELBRED GRØN (07:23 UTC), og BROWSER GRØN. Den udgivne index.html, sw.js, retter.json og sitemap.xml har samme sha1 som main, så ef3c02c er udgivet uden fejl.
 - Intet er udgivet uden kontrol. Ingen tilbagerulning. Dagens H-pladser: 1 af 3 er brugt.
